@@ -1,5 +1,5 @@
 {
- "count": 38,
+ "count": 60,
  "sections": [
   {
    "key": "concepts",
@@ -120,7 +120,36 @@
      "dark": "img/03_protocols/how_a_protocol_runs.dark.png",
      "width": 1920,
      "height": 2704,
-     "sources": []
+     "sources": [
+      {
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+       "path": "host/jspe.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/jspe.py"
+      },
+      {
+       "path": "docs/PROGRAMS_BY_PROTOCOL.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS_BY_PROTOCOL.md"
+      },
+      {
+       "path": "docs/FPGA_MANUAL_ARTY_S7.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/FPGA_MANUAL_ARTY_S7.md"
+      },
+      {
+       "path": "docs/PROGRAMS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+      },
+      {
+       "path": "docs/spec/PINS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+      },
+      {
+       "path": "docs/HOST_INTERFACE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+      }
+     ]
     },
     {
      "id": "cleo_load",
@@ -424,6 +453,240 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/src/jspe_eth_rx.v"
       }
      ]
+    },
+    {
+     "id": "bridge_uart_spi",
+     "title": "Bridge UART RX → SPI controller TX (bridge_uart_spi.s on E1 and E0)",
+     "description": "",
+     "bullets": [
+      "Rate: SPI byte period P = 9·BIT + 3·CSDLY + 36 clk; no drop while P ≤ 10·UBIT (BIT ≤ 6 at 3.57 Mbaud). A slower SPI side drops bytes once the ring fills: first drop near byte 307, 117, 68 at BIT 8, 12, 20.",
+      "Status: ISS and RTL in lockstep: sw/tests/test_bridge.py (ISS), test/test_bridge.py (RTL); scenarios/bridge_uart_spi.yaml runs on the ISS; not run on hardware."
+     ],
+     "light": "img/03_protocols/bridge_uart_spi.light.png",
+     "dark": "img/03_protocols/bridge_uart_spi.dark.png",
+     "width": 1920,
+     "height": 2620,
+     "sources": [
+      {
+       "path": "docs/spec/programs/bridge_uart_spi.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/bridge_uart_spi.s"
+      },
+      {
+       "path": "docs/spec/programs/bridge_design.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/bridge_design.md"
+      },
+      {
+       "path": "docs/spec/MEMMAP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/MEMMAP.md"
+      },
+      {
+       "path": "host/examples/bridge.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/examples/bridge.py"
+      },
+      {
+       "path": "docs/PROGRAMS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+      },
+      {
+       "path": "docs/spec/PINS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+      },
+      {
+       "path": "docs/HOST_INTERFACE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+      }
+     ]
+    },
+    {
+     "id": "bridge_i2c_uart",
+     "title": "Bridge I2C target write → UART TX (bridge_i2c_uart.s on E0 and E1)",
+     "description": "",
+     "bullets": [
+      "Rate: 38.8 kB/s at 400 kHz, 9.96 kB/s at 100 kHz (12-byte writes with START, address, STOP; UBIT 50). SMBus: each stretch < 25 ms needs > 400 baud; 32 bytes in 25 ms need > 13 kbaud.",
+      "Status: ISS and RTL in lockstep: sw/tests/test_bridge.py (ISS), test/test_bridge.py (RTL); host/examples/bridge.py BRIDGE = \"i2c_uart\" not run on hardware."
+     ],
+     "light": "img/03_protocols/bridge_i2c_uart.light.png",
+     "dark": "img/03_protocols/bridge_i2c_uart.dark.png",
+     "width": 1920,
+     "height": 2640,
+     "sources": [
+      {
+       "path": "docs/spec/programs/bridge_i2c_uart.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/bridge_i2c_uart.s"
+      },
+      {
+       "path": "docs/spec/programs/bridge_design.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/bridge_design.md"
+      },
+      {
+       "path": "docs/spec/MEMMAP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/MEMMAP.md"
+      },
+      {
+       "path": "host/examples/bridge.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/examples/bridge.py"
+      },
+      {
+       "path": "docs/PROGRAMS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+      },
+      {
+       "path": "docs/spec/PINS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+      },
+      {
+       "path": "docs/HOST_INTERFACE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+      }
+     ]
+    },
+    {
+     "id": "monitor",
+     "title": "SPI monitor: two engines listen, no pad is driven (spi_mon.s on E0 and E1)",
+     "description": "",
+     "bullets": [
+      "Rates: SCK 12.5 MHz in simulation (bench ≤ 8 MHz until measured). The host link sets the sustained rate: SCK ≤ 830 kHz at B = 16, ≤ 3.3 MHz with the PIO link; faster traffic is lossless in bursts, then evt 63 LOST.",
+      "Other monitors: uart_mon.s (two lines on two engines), i2c_mon.s, usb_sniff.s, i2c_busw.s, can2b.s LISTEN=1: the same shape, inputs only.",
+      "Status: ISS and RTL in lockstep (test/test_monitor.py, sw/tests/test_mon1.py); not run on hardware."
+     ],
+     "light": "img/03_protocols/monitor.light.png",
+     "dark": "img/03_protocols/monitor.dark.png",
+     "width": 1920,
+     "height": 2256,
+     "sources": [
+      {
+       "path": "docs/spec/programs/spi_mon.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/spi_mon.s"
+      },
+      {
+       "path": "docs/spec/programs/monitor_design.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/monitor_design.md"
+      },
+      {
+       "path": "formal/RESULTS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/formal/RESULTS.md"
+      },
+      {
+       "path": "host/monitor.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/monitor.py"
+      },
+      {
+       "path": "docs/PROGRAMS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+      },
+      {
+       "path": "docs/spec/PINS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+      },
+      {
+       "path": "docs/HOST_INTERFACE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+      }
+     ]
+    },
+    {
+     "id": "fault_injection",
+     "title": "Fault injection: a fault word per engine, written by the host, read by the engine (uart_tx.s FAULTS=1)",
+     "description": "",
+     "bullets": [
+      "Other programs: Same word, other faults: i2c_tgt.s NACK, longer stretch, not addressed, SDA low; spi_tgt.s XOR mask or bit slip on a response byte; can.s CRC error. Hot-unplug needs no program: PAD enable = 0.",
+      "Cost: uart_tx.s FAULTS=1: 29 words + the fault word, BIT ≥ 46 clk (≤ 1.08 Mbaud); default images are byte-identical.",
+      "Status: Simulation: ISS, and the UART faults also RTL in lockstep; not run against a real device."
+     ],
+     "light": "img/03_protocols/fault_injection.light.png",
+     "dark": "img/03_protocols/fault_injection.dark.png",
+     "width": 1920,
+     "height": 2720,
+     "sources": [
+      {
+       "path": "docs/spec/programs/fault_design.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/fault_design.md"
+      },
+      {
+       "path": "docs/spec/programs/uart_tx.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/uart_tx.s"
+      },
+      {
+       "path": "host/fault.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/fault.py"
+      },
+      {
+       "path": "scenarios/fault_campaign_uart.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scenarios/fault_campaign_uart.yaml"
+      },
+      {
+       "path": "docs/PROGRAMS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+      },
+      {
+       "path": "docs/spec/PINS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+      },
+      {
+       "path": "docs/HOST_INTERFACE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+      }
+     ]
+    },
+    {
+     "id": "memory_data",
+     "title": "Data in program memory: tables, buffers, rings and the feeder",
+     "description": "",
+     "bullets": [
+      "Per-image regions: Below MEM_DATA = 422, sized by -D TOP and the options: i2c_eeprom 158–421, spi_flash 277–421, 10BASE-T RX ring 294–421, spi_mwt 320–383, i2c_regs 358–421, eth_tx.s frame buffer FBUF; the assembler rejects overlaps.",
+      "Programs: Index rows drawn here: uart_echo, lin_resp, spi_3wt, spi_mwt, spi_flash, i2c_eeprom, i2c_regs, mii_tx, mdio_phy, swd_dp, em4100.",
+      "Status: Simulation (ISS, RTL); uart_echo ran on the Arty S7-25 FPGA board; nothing on silicon."
+     ],
+     "light": "img/03_protocols/memory_data.light.png",
+     "dark": "img/03_protocols/memory_data.dark.png",
+     "width": 1920,
+     "height": 2688,
+     "sources": [
+      {
+       "path": "docs/spec/MEMMAP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/MEMMAP.md"
+      },
+      {
+       "path": "docs/spec/programs/i2c_eeprom.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_eeprom.s"
+      },
+      {
+       "path": "docs/spec/programs/i2c_regs.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_regs.s"
+      },
+      {
+       "path": "docs/spec/programs/spi_flash.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/spi_flash.s"
+      },
+      {
+       "path": "docs/spec/programs/lin_resp.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/lin_resp.s"
+      },
+      {
+       "path": "docs/spec/programs/eth_tx.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/eth_tx.s"
+      },
+      {
+       "path": "docs/spec/programs/rx_ring.inc",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/rx_ring.inc"
+      },
+      {
+       "path": "fpga/programs/uart_echo.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/fpga/programs/uart_echo.s"
+      },
+      {
+       "path": "docs/PROGRAMS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+      },
+      {
+       "path": "docs/spec/PINS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+      },
+      {
+       "path": "docs/HOST_INTERFACE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+      }
+     ]
     }
    ]
   },
@@ -588,12 +851,13 @@
       "The runner rejects a broken setup before loading anything, for example a pad with two owners or a clock mismatch.",
       "make scenario S=scenarios/<name>.yaml runs it on the ISS; BACKEND=rtl runs the RTL in lockstep with the ISS for scenarios that list rtl (uart_echo, can_uart).",
       "BACKEND=board writes a JSON plan and the .bin for host/scenario_board.py, so the same file can drive a bench with a TT demo board (example setup: not run on hardware).",
-      "Seven scenarios ship in scenarios/: uart_echo, can_uart, bridge_uart_spi, fault_campaign_uart, meter, uart_monitor, usb_enum."
+      "Seven scenarios ship in scenarios/: uart_echo, can_uart, bridge_uart_spi, fault_campaign_uart, meter, uart_monitor, usb_enum.",
+      "The verification view of the same runner, with its tests and the board backend's limits: [diagram 21, scenario runner](04_verification/v21_scenario.light.svg)."
      ],
      "light": "img/02_applications/hil_ci.light.png",
      "dark": "img/02_applications/hil_ci.dark.png",
      "width": 1920,
-     "height": 1552,
+     "height": 1608,
      "sources": [
       {
        "path": "docs/HOST_INTERFACE.md",
@@ -621,17 +885,17 @@
    "items": [
     {
      "id": "v01_lint",
-     "title": "1 · Lint: Verilator reads every RTL file with all warnings on",
+     "title": "1 · Lint and structure: Verilator and yosys read every RTL file",
      "description": "",
      "bullets": [
-      "Proves: The RTL passes Verilator -Wall (DECLFILENAME off) in both memory builds.",
-      "Does not prove: Anything about behaviour: it is a static check of the source text.",
-      "Where: make lint and make check run on a PC."
+      "Proves: No lint or style warnings; no combinational loops, no multiple or missing drivers, no latches.",
+      "Does not prove: Anything about behaviour: both are static checks of the source text.",
+      "Where: make check runs both on a PC; CI's verify workflow runs make struct in its formal job (D547)."
      ],
      "light": "img/04_verification/v01_lint.light.png",
      "dark": "img/04_verification/v01_lint.dark.png",
      "width": 1920,
-     "height": 1020,
+     "height": 1536,
      "sources": [
       {
        "path": "docs/VERIFICATION.md",
@@ -640,6 +904,10 @@
       {
        "path": "Makefile",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/Makefile"
+      },
+      {
+       "path": ".github/workflows/verify.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/.github/workflows/verify.yaml"
       }
      ]
     },
@@ -672,17 +940,17 @@
     },
     {
      "id": "v03_iss_tests",
-     "title": "3 · ISS and toolchain tests: every program against independent bus models",
+     "title": "3 · ISS and toolchain tests: all 112 programs against independent bus models",
      "description": "",
      "bullets": [
-      "Proves: Every program meets its protocol timing in the ISS, against models that share no code with it.",
+      "Proves: Each of the 112 programs meets the protocol timing its tests check in the ISS, against models that share no code with it.",
       "Slow tests: The other 8 slow tests pass locally, outside CI (VERIFICATION.md 2).",
       "Does not prove: That the RTL does the same (lockstep checks that); a timing rule that the ISS and a model both misread stays hidden."
      ],
      "light": "img/04_verification/v03_iss_tests.light.png",
      "dark": "img/04_verification/v03_iss_tests.dark.png",
      "width": 1920,
-     "height": 1568,
+     "height": 1604,
      "sources": [
       {
        "path": "docs/VERIFICATION.md",
@@ -710,7 +978,7 @@
      "light": "img/04_verification/v04_bounds.light.png",
      "dark": "img/04_verification/v04_bounds.dark.png",
      "width": 1920,
-     "height": 1856,
+     "height": 1892,
      "sources": [
       {
        "path": "docs/VERIFICATION.md",
@@ -732,12 +1000,12 @@
      "description": "",
      "bullets": [
       "Proves: Each of the 9 blocks behaves as ARCH.md says at its ports, in the cases the tests drive.",
-      "Does not prove: Blocks without a block test (jspe_mem, alu, timer, shift, epins, seq; the Ethernet helpers): engine lockstep, the eth_rx tests, system tests and formal cover them (VERIFICATION.md 7). Nor the glue between blocks."
+      "Does not prove: Blocks without a block test (jspe_mem, alu, timer, shift, epins, seq; the Ethernet helpers): engine lockstep, the eth_rx tests, system tests and formal cover them (VERIFICATION.md 7); the three Ethernet helpers are proven only inside the eth_rx proof. Nor the glue between blocks."
      ],
      "light": "img/04_verification/v05_block_tests.light.png",
      "dark": "img/04_verification/v05_block_tests.dark.png",
      "width": 1920,
-     "height": 1364,
+     "height": 1400,
      "sources": [
       {
        "path": "docs/VERIFICATION.md",
@@ -814,7 +1082,7 @@
      "description": "",
      "bullets": [
       "History: The first ISS run of RND2 found 32 failures; all were root-caused (D283).",
-      "Proves: RND1: the glue between blocks matches the ISS on random code. RND2: the programs meet their headers under random traffic.",
+      "Proves: RND1: the glue between blocks matches the ISS on random code. RND2: those 84 programs meet their headers under random traffic.",
       "Does not prove: RND2 at RTL for protocols other than UART, SPI and I2C; random code is not a protocol; the shared reading of the spec."
      ],
      "light": "img/04_verification/v08_random.light.png",
@@ -856,7 +1124,7 @@
      "light": "img/04_verification/v09_coverage.light.png",
      "dark": "img/04_verification/v09_coverage.dark.png",
      "width": 1920,
-     "height": 1884,
+     "height": 2004,
      "sources": [
       {
        "path": "docs/COVERAGE.md",
@@ -869,6 +1137,558 @@
       {
        "path": "docs/spec/protocol_tests.yaml",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/protocol_tests.yaml"
+      }
+     ]
+    },
+    {
+     "id": "v10_formal",
+     "title": "10 · Formal: every block proven against properties from the spec",
+     "description": "",
+     "bullets": [
+      "Top level: From any state, reset reaches the reset values with no X, and no pad drives until the host enables it.",
+      "Proves: The properties hold in every reachable state of each block, not only in the states the tests visit.",
+      "Does not prove: Programs or protocols (no protocol is proven); properties nobody wrote (diagram 11 checks the written ones bite); the SRAM beyond the PDK behavioural model."
+     ],
+     "light": "img/04_verification/v10_formal.light.png",
+     "dark": "img/04_verification/v10_formal.dark.png",
+     "width": 1920,
+     "height": 1592,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "formal/RESULTS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/formal/RESULTS.md"
+      },
+      {
+       "path": "formal/PLAN.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/formal/PLAN.md"
+      },
+      {
+       "path": "formal/",
+       "url": "https://github.com/NotCleo/JS-PE/tree/main/formal/"
+      }
+     ]
+    },
+    {
+     "id": "v11_mutation",
+     "title": "11 · Mutation: do the formal properties catch real faults?",
+     "description": "",
+     "bullets": [
+      "Proves: The properties detect real faults in the RTL: 327 of 332, and the other 5 change nothing observable.",
+      "Does not prove: That faults nobody thought of would be caught: the mutants are hand-written."
+     ],
+     "light": "img/04_verification/v11_mutation.light.png",
+     "dark": "img/04_verification/v11_mutation.dark.png",
+     "width": 1920,
+     "height": 1408,
+     "sources": [
+      {
+       "path": "docs/MUTATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/MUTATION.md"
+      },
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "scripts/mutate.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/mutate.py"
+      },
+      {
+       "path": "formal/mutants/",
+       "url": "https://github.com/NotCleo/JS-PE/tree/main/formal/mutants/"
+      }
+     ]
+    },
+    {
+     "id": "v12_gate_level",
+     "title": "12 · Gate level: the system tests on the post-layout netlist",
+     "description": "",
+     "bullets": [
+      "X power-up: On the Gate 2 netlist, 164 of 167 pass with GL_RAND=0 (3 X-pessimism fails); not rerun on 7d1918a (D439, D441).",
+      "Proves: Synthesis and layout did not change behaviour in anything the system tests exercise.",
+      "Does not prove: Timing (no delays here: SDF, diagram 13), untested logic (equivalence, diagram 14), or anything analog."
+     ],
+     "light": "img/04_verification/v12_gate_level.light.png",
+     "dark": "img/04_verification/v12_gate_level.dark.png",
+     "width": 1920,
+     "height": 1656,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "test/Makefile",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/Makefile"
+      },
+      {
+       "path": "test/gl_rand.v",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/gl_rand.v"
+      },
+      {
+       "path": "CI run 50574104214",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/50574104214"
+      }
+     ]
+    },
+    {
+     "id": "v13_sdf",
+     "title": "13 · SDF simulation: the netlist with slow-corner delays",
+     "description": "",
+     "bullets": [
+      "Proves: Function, setup, hold and pulse width hold at slow-corner delays on every path these tests toggle.",
+      "Does not prove: Paths the tests do not toggle (STA is the sign-off: +2.059 ns, diagram 15), glitches shorter than a gate delay, other corners, pads, board or metastability."
+     ],
+     "light": "img/04_verification/v13_sdf.light.png",
+     "dark": "img/04_verification/v13_sdf.dark.png",
+     "width": 1920,
+     "height": 1592,
+     "sources": [
+      {
+       "path": "docs/SDF_SIM.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SDF_SIM.md"
+      },
+      {
+       "path": ".github/workflows/sdf.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/.github/workflows/sdf.yaml"
+      },
+      {
+       "path": "test/sdf_check.v",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/sdf_check.v"
+      },
+      {
+       "path": "test/sdf_cases.v",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/sdf_cases.v"
+      },
+      {
+       "path": "CI run 49666909540",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/49666909540"
+      }
+     ]
+    },
+    {
+     "id": "v14_neteq",
+     "title": "14 · Netlist equivalence: the post-route netlist computes the RTL",
+     "description": "",
+     "bullets": [
+      "Proves: The netlist computes the same function as the RTL in every output and every register, for every input, with no depth limit.",
+      "Does not prove: The SRAM macro (PDK model, gate level only); a misreading that yosys shares in synthesis and here; layout = netlist (that is LVS); timing (STA, SDF)."
+     ],
+     "light": "img/04_verification/v14_neteq.light.png",
+     "dark": "img/04_verification/v14_neteq.dark.png",
+     "width": 1920,
+     "height": 1740,
+     "sources": [
+      {
+       "path": "docs/NETLIST_EQUIV.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/NETLIST_EQUIV.md"
+      },
+      {
+       "path": "scripts/neteq.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/neteq.py"
+      },
+      {
+       "path": ".github/workflows/neteq.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/.github/workflows/neteq.yaml"
+      },
+      {
+       "path": "CI run 49625708540",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/49625708540"
+      }
+     ]
+    },
+    {
+     "id": "v15_signoff",
+     "title": "15 · Physical sign-off: timing, layout checks, power",
+     "description": "",
+     "bullets": [
+      "Rating: 50 MHz rated; Fmax ≈ 55.7 MHz is an estimate from the slack, not a run (D370).",
+      "Proves: The layout meets timing at three corners, matches its netlist and passes the foundry and Tiny Tapeout checks.",
+      "Does not prove: That the chip works: there is no silicon. The IR drop by hand is a worst-case estimate; pads, package and board are not modelled."
+     ],
+     "light": "img/04_verification/v15_signoff.light.png",
+     "dark": "img/04_verification/v15_signoff.dark.png",
+     "width": 1920,
+     "height": 1900,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "CI run 49389605957",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/49389605957"
+      }
+     ]
+    },
+    {
+     "id": "v16_power",
+     "title": "16 · Power from real workloads, and IR drop",
+     "description": "",
+     "bullets": [
+      "Proves: Activity-based power at two corners: the two 50 MHz loads are within 4.2 % of the flow's figure; the grid drop is within budget with 2× margin.",
+      "Does not prove: Glitch power (zero-delay simulation: logic is a lower bound), the fast corner, the TT multiplexer, pads and board, di/dt or decap. No silicon."
+     ],
+     "light": "img/04_verification/v16_power.light.png",
+     "dark": "img/04_verification/v16_power.dark.png",
+     "width": 1920,
+     "height": 2176,
+     "sources": [
+      {
+       "path": "docs/POWER.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/POWER.md"
+      },
+      {
+       "path": "docs/IR_DROP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/IR_DROP.md"
+      },
+      {
+       "path": ".github/workflows/power.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/.github/workflows/power.yaml"
+      },
+      {
+       "path": "test/power_gl.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/power_gl.py"
+      },
+      {
+       "path": "scripts/power.tcl",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/power.tcl"
+      },
+      {
+       "path": "CI run 49619252415",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/49619252415"
+      },
+      {
+       "path": "CI run 49389605957",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/49389605957"
+      }
+     ]
+    },
+    {
+     "id": "v17_margin",
+     "title": "17 · Timing margin: sweep two parameters, compare with the predicted boundary",
+     "description": "",
+     "bullets": [
+      "Proves: The programs sample right across the stated clock error and timing, and the assembler's static bounds are never optimistic.",
+      "UART: 907 (BIT 50) and 214 (BIT 16) predicted points, 0 fail; BIT 50 passes −4.8 .. +5.5 % sender error.",
+      "SPI: The derived boundary (CS lead ≥ 7, SCK period ≥ 10 clk) equals the measurement at 315 of 315 points.",
+      "CAN: No proven pass region: at 70 % −1.80 .. +2.30 % against −2.10 .. +2.60 % in theory; supported sample point 47–77 %.",
+      "Does not prove: Pad, wire or transceiver delay (ISS pad levels), worst-case CAN frames (max stuffing: −1.25 .. +1.5 %), the RTL. Simulation only."
+     ],
+     "light": "img/04_verification/v17_margin.light.png",
+     "dark": "img/04_verification/v17_margin.dark.png",
+     "width": 1920,
+     "height": 1788,
+     "sources": [
+      {
+       "path": "docs/MARGIN.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/MARGIN.md"
+      },
+      {
+       "path": "docs/spec/margin_design.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/margin_design.md"
+      },
+      {
+       "path": "scripts/margin.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/margin.py"
+      },
+      {
+       "path": "sw/tests/models.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/tests/models.py"
+      }
+     ]
+    },
+    {
+     "id": "v18_sigrok",
+     "title": "18 · sigrok cross-check: third-party decoders read the RTL pads",
+     "description": "",
+     "bullets": [
+      "Proves: An independent decoder reads the data the tests assert at the RTL pads, in every family that has a decoder; the 12 fails are decoder limits.",
+      "Does not prove: Families without a decoder (Manchester, 10BASE-T, SENT, SpaceWire, ...), PS/2 host-to-device frames, the netlist or the silicon."
+     ],
+     "light": "img/04_verification/v18_sigrok.light.png",
+     "dark": "img/04_verification/v18_sigrok.dark.png",
+     "width": 1920,
+     "height": 1768,
+     "sources": [
+      {
+       "path": "docs/SIGROK.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SIGROK.md"
+      },
+      {
+       "path": "docs/spec/sigrok_check.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/sigrok_check.md"
+      },
+      {
+       "path": "scripts/sigrok_run.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/sigrok_run.py"
+      },
+      {
+       "path": "test/sigrok_hook.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/sigrok_hook.py"
+      },
+      {
+       "path": "test/tb.v",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/tb.v"
+      }
+     ]
+    },
+    {
+     "id": "v19a_openocd",
+     "title": "19a · Interop: unmodified OpenOCD debugs Cleo over JTAG and SWD",
+     "description": "",
+     "bullets": [
+      "Slow host: The host answers each AP request 40 000 clk (0.8 ms) late: OpenOCD gets WAIT, clears the overrun flag through ABORT and retries.",
+      "Proves: OpenOCD's own JTAG and ADIv5 state machines accept Cleo's TAP and DP programs, including WAIT and overrun recovery.",
+      "Does not prove: Adapter speeds (OpenOCD's speed setting does nothing here); a chip or an RP2350. Two multidrop DPs need ORUN=0, and then a WAIT breaks a session."
+     ],
+     "light": "img/04_verification/v19a_openocd.light.png",
+     "dark": "img/04_verification/v19a_openocd.dark.png",
+     "width": 1920,
+     "height": 1656,
+     "sources": [
+      {
+       "path": "docs/INTEROP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTEROP.md"
+      },
+      {
+       "path": "test/interop_openocd.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/interop_openocd.py"
+      },
+      {
+       "path": ".github/workflows/interop.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/.github/workflows/interop.yaml"
+      }
+     ]
+    },
+    {
+     "id": "v19b_usbip",
+     "title": "19b · Interop: the Linux kernel enumerates Cleo's USB device over USB/IP",
+     "description": "",
+     "bullets": [
+      "Simulators: Kernel attach with the ISS only (the RTL is too slow for 5 s); make interop-usbip-rtl: the same enumeration by a client, RTL = ISS every clock.",
+      "Proves: An unmodified Linux USB stack enumerates the device whose packet layer usb_ls.s implements.",
+      "Does not prove: HID driver binding (not checked), OUT data stages (STALL), keep-alive and suspend, a slower runner (it can miss the 5 s), silicon."
+     ],
+     "light": "img/04_verification/v19b_usbip.light.png",
+     "dark": "img/04_verification/v19b_usbip.dark.png",
+     "width": 1920,
+     "height": 1732,
+     "sources": [
+      {
+       "path": "docs/INTEROP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTEROP.md"
+      },
+      {
+       "path": "scripts/usbip_cleo.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/usbip_cleo.py"
+      },
+      {
+       "path": "sw/tests/usb_host.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/tests/usb_host.py"
+      },
+      {
+       "path": "CI run 48482964318",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/48482964318"
+      }
+     ]
+    },
+    {
+     "id": "v19c_arp_tap",
+     "title": "19c · Interop: Linux resolves Cleo's address with ARP over a TAP device",
+     "description": "",
+     "bullets": [
+      "Kernel setting: ARP gives up after 3 probes 1 s apart and the RTL needs 3.6–6.0 s per exchange, so CI sets retrans_time_ms = 120 000 on tap0; kernel code unchanged.",
+      "Proves: An unmodified Linux network stack accepts the reply that the RX block, the host and eth_tx.s produce, byte for byte with a good FCS.",
+      "Does not prove: Link pulses or a PHY's link check (the clock runs only per frame), the host's own reply time, frames over 126 bytes, silicon."
+     ],
+     "light": "img/04_verification/v19c_arp_tap.light.png",
+     "dark": "img/04_verification/v19c_arp_tap.dark.png",
+     "width": 1920,
+     "height": 1820,
+     "sources": [
+      {
+       "path": "docs/INTEROP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTEROP.md"
+      },
+      {
+       "path": "docs/spec/arp_tap_design.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/arp_tap_design.md"
+      },
+      {
+       "path": "test/interop_arp_rtl.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/interop_arp_rtl.py"
+      },
+      {
+       "path": "CI run 49995903953",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/49995903953"
+      }
+     ]
+    },
+    {
+     "id": "v20_pio_model",
+     "title": "20 · PIO host link: checked on a PIO model that two references agree with",
+     "description": "",
+     "bullets": [
+      "Proves: host/jspe.py's PIO link and the chip's link agree at 4 clk per bit, on a PIO model two independent references agree with.",
+      "Does not prove: A real RP2350: link pins above GPIO31, the USB CDC rate and the on-board parse rate are open bench checks. Emulated only."
+     ],
+     "light": "img/04_verification/v20_pio_model.light.png",
+     "dark": "img/04_verification/v20_pio_model.dark.png",
+     "width": 1920,
+     "height": 1808,
+     "sources": [
+      {
+       "path": "docs/HOST_INTERFACE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+      },
+      {
+       "path": "docs/spec/pio_link_design.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pio_link_design.md"
+      },
+      {
+       "path": "sw/pio_emu.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/pio_emu.py"
+      },
+      {
+       "path": "sw/tests/test_pio_link.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/tests/test_pio_link.py"
+      },
+      {
+       "path": "test/test.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test.py"
+      },
+      {
+       "path": "scripts/pio_check_pico.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/pio_check_pico.py"
+      }
+     ]
+    },
+    {
+     "id": "v21_scenario",
+     "title": "21 · Scenario runner: one YAML file, checked, then run on the ISS, the RTL or a board",
+     "description": "",
+     "bullets": [
+      "Tests: sw/tests/test_scenario.py: all 7 files pass on the ISS, mutated expects fail, each conflict rule rejects; test/test_scenario.py runs uart_echo.yaml on the RTL.",
+      "Proves: One file describes a bench, the same expectations run on the ISS and the RTL, and conflicting setups are refused before loading.",
+      "Does not prove: The board backend (not run on hardware), or anything a scenario does not state as an expectation."
+     ],
+     "light": "img/04_verification/v21_scenario.light.png",
+     "dark": "img/04_verification/v21_scenario.dark.png",
+     "width": 1920,
+     "height": 1820,
+     "sources": [
+      {
+       "path": "docs/HOST_INTERFACE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+      },
+      {
+       "path": "docs/spec/scenario_design.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/scenario_design.md"
+      },
+      {
+       "path": "host/scenario.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/scenario.py"
+      },
+      {
+       "path": "host/scenario_board.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/scenario_board.py"
+      },
+      {
+       "path": "scenarios/",
+       "url": "https://github.com/NotCleo/JS-PE/tree/main/scenarios/"
+      },
+      {
+       "path": "sw/tests/test_scenario.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/tests/test_scenario.py"
+      },
+      {
+       "path": "test/test_scenario.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test_scenario.py"
+      }
+     ]
+    },
+    {
+     "id": "v22_trial",
+     "title": "22 · Flexibility trial: five protocols drawn by a public beacon, on the frozen chip",
+     "description": "",
+     "bullets": [
+      "Time: Started 1 h 30 min into the box; about 3 h 50 min in all, review included; first passing versions after 20–31 min.",
+      "CI: On main, 15 of the 191 system tests in test run 50590445576 are trial tests.",
+      "Proves: Protocols nobody chose ran on the frozen chip with only new programs, models and tests, at ISS, RTL and gate level.",
+      "Does not prove: Hardware (nothing ran on a board); static timing (no .deadline in the five programs); em4100 and qi ran time-scaled at RTL and GL."
+     ],
+     "light": "img/04_verification/v22_trial.light.png",
+     "dark": "img/04_verification/v22_trial.dark.png",
+     "width": 1920,
+     "height": 1892,
+     "sources": [
+      {
+       "path": "docs/FLEXIBILITY_TRIAL.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/FLEXIBILITY_TRIAL.md"
+      },
+      {
+       "path": "sw/trial/draw.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/trial/draw.py"
+      },
+      {
+       "path": "CI run 50590445576",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/50590445576"
+      },
+      {
+       "path": "CI run 49389605957",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/49389605957"
+      }
+     ]
+    },
+    {
+     "id": "v23_fpga",
+     "title": "23 · FPGA board run: the frozen RTL on an Arty S7-25 with real pins",
+     "description": "",
+     "bullets": [
+      "Who: Reported by a team member on 2026-12-18: one Arty S7-25 at 50 MHz; the manual's \"expected\" values come from simulation.",
+      "Proves: The frozen RTL works in real hardware: real pins, the real host protocol, signals that standard decoders accept.",
+      "Does not prove: The chip's speed, power or pads (different technology), the SRAM macro (the FPGA has its own memory), Ethernet or USB on a cable, the Arty A7-100T."
+     ],
+     "light": "img/04_verification/v23_fpga.light.png",
+     "dark": "img/04_verification/v23_fpga.dark.png",
+     "width": 1920,
+     "height": 1668,
+     "sources": [
+      {
+       "path": "docs/FPGA_MANUAL_ARTY_S7.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/FPGA_MANUAL_ARTY_S7.md"
+      },
+      {
+       "path": "fpga/handover/arty_s7_25/SHA256SUMS",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/fpga/handover/arty_s7_25/SHA256SUMS"
+      },
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      }
+     ]
+    },
+    {
+     "id": "v24_overview",
+     "title": "24 · Every method, by the layer it checks",
+     "description": "",
+     "bullets": [
+      "Shared weak point: ISS and RTL come from one reading of the spec; independent bus models, formal properties and reviews are the counterweight.",
+      "Does not prove: That the chip works (no silicon), anything analog, Ethernet or USB on a real link, measured timing margins."
+     ],
+     "light": "img/04_verification/v24_overview.light.png",
+     "dark": "img/04_verification/v24_overview.dark.png",
+     "width": 1920,
+     "height": 2912,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
       }
      ]
     }
