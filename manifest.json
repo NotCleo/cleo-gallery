@@ -1,5 +1,5 @@
 {
- "count": 26,
+ "count": 23,
  "sections": [
   {
    "key": "concepts",
@@ -13,19 +13,27 @@
      "dark": "img/01_concepts/four_cases.dark.png",
      "width": 1840,
      "height": 1220,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTERFACING.md",
-     "source_path": "docs/INTERFACING.md"
+     "sources": [
+      {
+       "path": "docs/INTERFACING.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTERFACING.md"
+      }
+     ]
     },
     {
      "id": "hard_ip_setup",
      "title": "Hard IP: mode setup",
-     "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode, interrupt and buffer registers, then sets the enable bit.",
+     "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode registers (speed, framing, controller or target), interrupt and buffer settings, then sets the enable bit.",
      "light": "img/01_concepts/hard_ip_setup.light.png",
      "dark": "img/01_concepts/hard_ip_setup.dark.png",
      "width": 1840,
      "height": 1316,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/WRITEUP.md",
-     "source_path": "docs/WRITEUP.md"
+     "sources": [
+      {
+       "path": "docs/WRITEUP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WRITEUP.md"
+      }
+     ]
     },
     {
      "id": "hard_ip_tx",
@@ -35,8 +43,12 @@
      "dark": "img/01_concepts/hard_ip_tx.dark.png",
      "width": 1840,
      "height": 1464,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/WRITEUP.md",
-     "source_path": "docs/WRITEUP.md"
+     "sources": [
+      {
+       "path": "docs/WRITEUP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WRITEUP.md"
+      }
+     ]
     },
     {
      "id": "hard_ip_rx",
@@ -46,8 +58,12 @@
      "dark": "img/01_concepts/hard_ip_rx.dark.png",
      "width": 1840,
      "height": 1464,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/WRITEUP.md",
-     "source_path": "docs/WRITEUP.md"
+     "sources": [
+      {
+       "path": "docs/WRITEUP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WRITEUP.md"
+      }
+     ]
     },
     {
      "id": "cleo_case_a",
@@ -57,20 +73,34 @@
      "dark": "img/01_concepts/cleo_case_a.dark.png",
      "width": 1840,
      "height": 1772,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTERFACING.md",
-     "source_path": "docs/INTERFACING.md"
+     "sources": [
+      {
+       "path": "docs/INTERFACING.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTERFACING.md"
+      }
+     ]
     },
     {
      "id": "cleo_case_b",
      "title": "Case 4: hard IP and physical interface missing — Cleo plus a breakout Pmod",
-     "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and a Cleo program does framing, Manchester and CRC.",
+     "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and Cleo does the rest: eth_tx.s Manchester-codes frames from memory, the jspe_eth_rx block decodes them and checks CRC-32.",
      "light": "img/01_concepts/cleo_case_b.light.png",
      "dark": "img/01_concepts/cleo_case_b.dark.png",
      "width": 1840,
      "height": 1952,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/ETHERNET_PMOD.md",
-     "source_path": "docs/ETHERNET_PMOD.md"
-    },
+     "sources": [
+      {
+       "path": "docs/ETHERNET_PMOD.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ETHERNET_PMOD.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "how_it_runs",
+   "title": "How a protocol runs",
+   "items": [
     {
      "id": "cleo_load",
      "title": "Cleo: how a protocol program is loaded and started",
@@ -79,8 +109,12 @@
      "dark": "img/01_concepts/cleo_load.dark.png",
      "width": 1920,
      "height": 1812,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md",
-     "source_path": "docs/HOST_INTERFACE.md"
+     "sources": [
+      {
+       "path": "docs/HOST_INTERFACE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+      }
+     ]
     },
     {
      "id": "cleo_tx",
@@ -90,8 +124,12 @@
      "dark": "img/01_concepts/cleo_tx.dark.png",
      "width": 1920,
      "height": 1624,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md",
-     "source_path": "docs/ARCHITECTURE.md"
+     "sources": [
+      {
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+      }
+     ]
     },
     {
      "id": "cleo_rx",
@@ -101,47 +139,12 @@
      "dark": "img/01_concepts/cleo_rx.dark.png",
      "width": 1920,
      "height": 1532,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md",
-     "source_path": "docs/ARCHITECTURE.md"
-    }
-   ]
-  },
-  {
-   "key": "use_cases",
-   "title": "Use cases",
-   "items": [
-    {
-     "id": "four_uses",
-     "title": "Four ways to use Cleo in a test setup",
-     "description": "Four ways to use Cleo in a test setup: fake sensor with faults, protocol tester, bridge between two buses, and listen-only bus logger.",
-     "light": "img/02_use_cases/four_uses.light.png",
-     "dark": "img/02_use_cases/four_uses.dark.png",
-     "width": 1520,
-     "height": 2380,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/README.md",
-     "source_path": "README.md"
-    },
-    {
-     "id": "test_methods",
-     "title": "Testing a sensor driver without Cleo",
-     "description": "Testing a sensor driver without Cleo: a RAM stub has no timing, and a real sensor with an analyzer cannot misbehave on demand. A programmable fake can do both.",
-     "light": "img/02_use_cases/test_methods.light.png",
-     "dark": "img/02_use_cases/test_methods.dark.png",
-     "width": 1520,
-     "height": 2100,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_tgt.s",
-     "source_path": "docs/spec/programs/i2c_tgt.s"
-    },
-    {
-     "id": "linux_driver",
-     "title": "Testing a Linux I2C sensor driver with Cleo as the sensor",
-     "description": "A Linux I2C sensor driver tested end to end: Cleo plays the sensor, stretches SCL or injects a fault, and the error travels back up the driver stack.",
-     "light": "img/02_use_cases/linux_driver.light.png",
-     "dark": "img/02_use_cases/linux_driver.dark.png",
-     "width": 1520,
-     "height": 2156,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_tgt.s",
-     "source_path": "docs/spec/programs/i2c_tgt.s"
+     "sources": [
+      {
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+      }
+     ]
     }
    ]
   },
@@ -157,8 +160,12 @@
      "dark": "img/03_protocols/jtag_ctrl.dark.png",
      "width": 1920,
      "height": 1944,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/jtag_ctrl.s",
-     "source_path": "docs/spec/programs/jtag_ctrl.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/jtag_ctrl.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/jtag_ctrl.s"
+      }
+     ]
     },
     {
      "id": "uart",
@@ -168,8 +175,16 @@
      "dark": "img/03_protocols/uart.dark.png",
      "width": 1920,
      "height": 2240,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/uart_tx.s",
-     "source_path": "docs/spec/programs/uart_tx.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/uart_tx.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/uart_tx.s"
+      },
+      {
+       "path": "docs/spec/programs/uart_rx.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/uart_rx.s"
+      }
+     ]
     },
     {
      "id": "spi_ctrl",
@@ -179,8 +194,12 @@
      "dark": "img/03_protocols/spi_ctrl.dark.png",
      "width": 1920,
      "height": 2088,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/spi_ctrl.s",
-     "source_path": "docs/spec/programs/spi_ctrl.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/spi_ctrl.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/spi_ctrl.s"
+      }
+     ]
     },
     {
      "id": "spi_tgt",
@@ -190,8 +209,12 @@
      "dark": "img/03_protocols/spi_tgt.dark.png",
      "width": 1920,
      "height": 2104,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/spi_tgt.s",
-     "source_path": "docs/spec/programs/spi_tgt.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/spi_tgt.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/spi_tgt.s"
+      }
+     ]
     },
     {
      "id": "i2c_ctrl",
@@ -201,8 +224,12 @@
      "dark": "img/03_protocols/i2c_ctrl.dark.png",
      "width": 1920,
      "height": 2060,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_ctrl.s",
-     "source_path": "docs/spec/programs/i2c_ctrl.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/i2c_ctrl.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_ctrl.s"
+      }
+     ]
     },
     {
      "id": "i2c_tgt",
@@ -212,8 +239,12 @@
      "dark": "img/03_protocols/i2c_tgt.dark.png",
      "width": 1920,
      "height": 2208,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_tgt.s",
-     "source_path": "docs/spec/programs/i2c_tgt.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/i2c_tgt.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_tgt.s"
+      }
+     ]
     },
     {
      "id": "swd_host",
@@ -223,8 +254,12 @@
      "dark": "img/03_protocols/swd_host.dark.png",
      "width": 1920,
      "height": 1952,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/swd_host.s",
-     "source_path": "docs/spec/programs/swd_host.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/swd_host.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/swd_host.s"
+      }
+     ]
     },
     {
      "id": "mdio_ctrl",
@@ -234,8 +269,12 @@
      "dark": "img/03_protocols/mdio_ctrl.dark.png",
      "width": 1920,
      "height": 1952,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/mdio_ctrl.s",
-     "source_path": "docs/spec/programs/mdio_ctrl.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/mdio_ctrl.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/mdio_ctrl.s"
+      }
+     ]
     },
     {
      "id": "can",
@@ -245,41 +284,57 @@
      "dark": "img/03_protocols/can.dark.png",
      "width": 1920,
      "height": 2476,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/can2b.s",
-     "source_path": "docs/spec/programs/can2b.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/can2b.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/can2b.s"
+      }
+     ]
     },
     {
      "id": "ws2812",
      "title": "WS2812 / SK6812 LEDs (ws2812.s on E0)",
-     "description": "WS2812 / SK6812 LED strip (9 words): each bit is high for 0.35 or 0.7 us, then low for the rest of 1.25 us.",
+     "description": "WS2812 (9 words): 1.26 us bits, high 0.42 us for 0 or 0.84 us for 1. SK6812 with QUAD=1 (10 words): 1.2 us bits, high 0.30 or 0.60 us.",
      "light": "img/03_protocols/ws2812.light.png",
      "dark": "img/03_protocols/ws2812.dark.png",
      "width": 1920,
      "height": 1892,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/ws2812.s",
-     "source_path": "docs/spec/programs/ws2812.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/ws2812.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/ws2812.s"
+      }
+     ]
     },
     {
      "id": "manchester",
      "title": "Manchester TX and RX (manchester.s: TX on E0, RX on E1)",
-     "description": "Manchester on two engines: TX sends two half-bits per bit, MSB first; RX finds the start-of-frame delimiter and decodes each bit mid-period.",
+     "description": "Manchester on two engines: TX sends two half-bits per bit, MSB first; RX locks on the mid-bit edge and samples 3/4 of a bit later.",
      "light": "img/03_protocols/manchester.light.png",
      "dark": "img/03_protocols/manchester.dark.png",
      "width": 1920,
      "height": 2096,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/manchester.s",
-     "source_path": "docs/spec/programs/manchester.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/manchester.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/manchester.s"
+      }
+     ]
     },
     {
      "id": "usb_ls",
      "title": "USB 2.0 low-speed device (usb_ls.s: TX on E0, RX on E1)",
-     "description": "USB 2.0 low-speed device: RX resyncs on every edge, destuffs and checks CRC-16; TX sends NRZI with bit stuffing and replies within 6.5 bit times.",
+     "description": "USB 2.0 low-speed device: RX resyncs on every edge, destuffs and checks CRC-16; TX sends NRZI with bit stuffing and replies in about 3 bit times (USB allows 6.5).",
      "light": "img/03_protocols/usb_ls.light.png",
      "dark": "img/03_protocols/usb_ls.dark.png",
      "width": 1920,
      "height": 2616,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/usb_ls.s",
-     "source_path": "docs/spec/programs/usb_ls.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/usb_ls.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/usb_ls.s"
+      }
+     ]
     },
     {
      "id": "eth_tx",
@@ -289,8 +344,12 @@
      "dark": "img/03_protocols/eth_tx.dark.png",
      "width": 1920,
      "height": 2292,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/eth_tx.s",
-     "source_path": "docs/spec/programs/eth_tx.s"
+     "sources": [
+      {
+       "path": "docs/spec/programs/eth_tx.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/eth_tx.s"
+      }
+     ]
     },
     {
      "id": "eth_rx",
@@ -300,16 +359,20 @@
      "dark": "img/03_protocols/eth_rx.dark.png",
      "width": 1920,
      "height": 2316,
-     "source": "https://github.com/NotCleo/JS-PE/blob/main/src/jspe_eth_rx.v",
-     "source_path": "src/jspe_eth_rx.v"
+     "sources": [
+      {
+       "path": "src/jspe_eth_rx.v",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/src/jspe_eth_rx.v"
+      }
+     ]
     }
    ]
-  },
-  {
-   "key": "verification",
-   "title": "Verification",
-   "items": []
   }
  ],
- "video": "video/cleo_diagrams.mp4"
+ "video": {
+  "src": "video/cleo_diagrams.mp4",
+  "poster": "video/poster.jpg",
+  "diagrams": 15,
+  "seconds": 150
+ }
 }

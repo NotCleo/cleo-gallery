@@ -1,32 +1,195 @@
 {
  "repo": "https://github.com/NotCleo/JS-PE/blob/main/",
- "sections": [["concepts", "Concepts"], ["use_cases", "Use cases"], ["protocols", "Protocols"], ["verification", "Verification"]],
+ "sections": [
+  [
+   "concepts",
+   "Concepts"
+  ],
+  [
+   "how_it_runs",
+   "How a protocol runs"
+  ],
+  [
+   "protocols",
+   "Protocols"
+  ],
+  [
+   "applications",
+   "Applications"
+  ],
+  [
+   "verification",
+   "Verification"
+  ]
+ ],
+ "folder_section": {
+  "use_cases": "applications"
+ },
+ "exclude": [
+  "four_uses",
+  "test_methods",
+  "linux_driver"
+ ],
+ "highlights": [
+  "four_cases",
+  "cleo_case_a",
+  "cleo_case_b",
+  "cleo_load",
+  "cleo_tx",
+  "cleo_rx",
+  "uart",
+  "spi_ctrl",
+  "i2c_ctrl",
+  "i2c_tgt",
+  "jtag_ctrl",
+  "can",
+  "usb_ls",
+  "eth_tx",
+  "eth_rx"
+ ],
+ "seconds": 10,
  "diagrams": {
-  "four_cases": {"source": "docs/INTERFACING.md", "description": "Four boards, from \"IP and line parts present\" to \"both missing\". Cleo replaces the missing protocol IP; a breakout Pmod adds missing line parts."},
-  "hard_ip_setup": {"source": "docs/WRITEUP.md", "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode, interrupt and buffer registers, then sets the enable bit."},
-  "hard_ip_tx": {"source": "docs/WRITEUP.md", "description": "Sending through hard IP: bytes go into a FIFO or by DMA, the block's state machine frames and times each bit, an interrupt asks for more."},
-  "hard_ip_rx": {"source": "docs/WRITEUP.md", "description": "Receiving through hard IP: the block finds the frame start, samples and checks each bit, and hands bytes to the CPU through a FIFO or DMA."},
-  "cleo_case_a": {"source": "docs/INTERFACING.md", "description": "Line parts present, IP missing: the host loads a protocol program into Cleo, then sends and receives plain bytes over the host link."},
-  "cleo_case_b": {"source": "docs/ETHERNET_PMOD.md", "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and a Cleo program does framing, Manchester and CRC."},
-  "cleo_load": {"source": "docs/HOST_INTERFACE.md", "description": "Loading a program: assemble on the PC, then the RP2350 syncs the link, writes and reads back memory, sets the pads and starts the engines together."},
-  "cleo_tx": {"source": "docs/ARCHITECTURE.md", "description": "Transmit path inside the chip: host bytes enter an engine's FIFO, and a guarded instruction changes the pad in the clock its timer or event fires."},
-  "cleo_rx": {"source": "docs/ARCHITECTURE.md", "description": "Receive path inside the chip: pad edges pass a 2-FF synchronizer, the engine samples bits into its shifter, and bytes and events return to the host."},
-  "four_uses": {"source": "README.md", "description": "Four ways to use Cleo in a test setup: fake sensor with faults, protocol tester, bridge between two buses, and listen-only bus logger."},
-  "test_methods": {"source": "docs/spec/programs/i2c_tgt.s", "description": "Testing a sensor driver without Cleo: a RAM stub has no timing, and a real sensor with an analyzer cannot misbehave on demand. A programmable fake can do both."},
-  "linux_driver": {"source": "docs/spec/programs/i2c_tgt.s", "description": "A Linux I2C sensor driver tested end to end: Cleo plays the sensor, stretches SCL or injects a fault, and the error travels back up the driver stack."},
-  "jtag_ctrl": {"source": "docs/spec/programs/jtag_ctrl.s", "description": "JTAG controller on one engine (23 words): the host sends header and data bytes, the engine clocks TCK, TMS and TDI, and returns sampled TDO bytes."},
-  "uart": {"source": "docs/spec/programs/uart_tx.s", "description": "UART on two engines: uart_tx.s sends start, 5-9 data bits, parity and stop; uart_rx.s finds the start edge and samples each bit mid-period."},
-  "spi_ctrl": {"source": "docs/spec/programs/spi_ctrl.s", "description": "SPI controller on one engine (17-21 words): modes 0-3 and 1-16-bit words, one held instruction pair per byte."},
-  "spi_tgt": {"source": "docs/spec/programs/spi_tgt.s", "description": "SPI target with a register table (12 words plus table): the engine waits for CS and SCK edges and answers from the table in memory."},
-  "i2c_ctrl": {"source": "docs/spec/programs/i2c_ctrl.s", "description": "I2C controller on one engine (41-42 words): START, address and data bytes, ACK and STOP, waiting while the target stretches SCL."},
-  "i2c_tgt": {"source": "docs/spec/programs/i2c_tgt.s", "description": "I2C target, Cleo as the sensor (32 words): matches its address, ACKs, and stretches SCL until the host has supplied the reply."},
-  "swd_host": {"source": "docs/spec/programs/swd_host.s", "description": "Arm SWD host on one engine (68 words): request, turnaround, ACK, data with parity and line reset, driven by host/debug.py."},
-  "mdio_ctrl": {"source": "docs/spec/programs/mdio_ctrl.s", "description": "MDIO station for clause 22 and 45 (48 words): preamble, start, opcode, PHY and register address, turnaround and 16 data bits."},
-  "can": {"source": "docs/spec/programs/can2b.s", "description": "CAN 2.0A/B node with a transceiver: bit stuffing, CRC-15 and arbitration on transmit; sync, sample point, destuffing and checks on receive."},
-  "ws2812": {"source": "docs/spec/programs/ws2812.s", "description": "WS2812 / SK6812 LED strip (9 words): each bit is high for 0.35 or 0.7 us, then low for the rest of 1.25 us."},
-  "manchester": {"source": "docs/spec/programs/manchester.s", "description": "Manchester on two engines: TX sends two half-bits per bit, MSB first; RX finds the start-of-frame delimiter and decodes each bit mid-period."},
-  "usb_ls": {"source": "docs/spec/programs/usb_ls.s", "description": "USB 2.0 low-speed device: RX resyncs on every edge, destuffs and checks CRC-16; TX sends NRZI with bit stuffing and replies within 6.5 bit times."},
-  "eth_tx": {"source": "docs/spec/programs/eth_tx.s", "description": "10BASE-T transmit (31 words at 40 MHz): jspe_feed streams the frame from memory, the engine Manchester-codes it and sends link pulses between frames."},
-  "eth_rx": {"source": "src/jspe_eth_rx.v", "description": "10BASE-T receive in a hardware block: squelch, clock recovery and Manchester decoding, SFD and CRC-32 check, frames written into a memory ring."}
+  "four_cases": {
+   "description": "Four boards, from \"IP and line parts present\" to \"both missing\". Cleo replaces the missing protocol IP; a breakout Pmod adds missing line parts.",
+   "sources": [
+    "docs/INTERFACING.md"
+   ]
+  },
+  "hard_ip_setup": {
+   "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode registers (speed, framing, controller or target), interrupt and buffer settings, then sets the enable bit.",
+   "sources": [
+    "docs/WRITEUP.md"
+   ]
+  },
+  "hard_ip_tx": {
+   "description": "Sending through hard IP: bytes go into a FIFO or by DMA, the block's state machine frames and times each bit, an interrupt asks for more.",
+   "sources": [
+    "docs/WRITEUP.md"
+   ]
+  },
+  "hard_ip_rx": {
+   "description": "Receiving through hard IP: the block finds the frame start, samples and checks each bit, and hands bytes to the CPU through a FIFO or DMA.",
+   "sources": [
+    "docs/WRITEUP.md"
+   ]
+  },
+  "cleo_case_a": {
+   "description": "Line parts present, IP missing: the host loads a protocol program into Cleo, then sends and receives plain bytes over the host link.",
+   "sources": [
+    "docs/INTERFACING.md"
+   ]
+  },
+  "cleo_case_b": {
+   "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and Cleo does the rest: eth_tx.s Manchester-codes frames from memory, the jspe_eth_rx block decodes them and checks CRC-32.",
+   "sources": [
+    "docs/ETHERNET_PMOD.md"
+   ]
+  },
+  "cleo_load": {
+   "description": "Loading a program: assemble on the PC, then the RP2350 syncs the link, writes and reads back memory, sets the pads and starts the engines together.",
+   "section": "how_it_runs",
+   "sources": [
+    "docs/HOST_INTERFACE.md"
+   ]
+  },
+  "cleo_tx": {
+   "description": "Transmit path inside the chip: host bytes enter an engine's FIFO, and a guarded instruction changes the pad in the clock its timer or event fires.",
+   "section": "how_it_runs",
+   "sources": [
+    "docs/ARCHITECTURE.md"
+   ]
+  },
+  "cleo_rx": {
+   "description": "Receive path inside the chip: pad edges pass a 2-FF synchronizer, the engine samples bits into its shifter, and bytes and events return to the host.",
+   "section": "how_it_runs",
+   "sources": [
+    "docs/ARCHITECTURE.md"
+   ]
+  },
+  "jtag_ctrl": {
+   "description": "JTAG controller on one engine (23 words): the host sends header and data bytes, the engine clocks TCK, TMS and TDI, and returns sampled TDO bytes.",
+   "sources": [
+    "docs/spec/programs/jtag_ctrl.s"
+   ]
+  },
+  "uart": {
+   "description": "UART on two engines: uart_tx.s sends start, 5-9 data bits, parity and stop; uart_rx.s finds the start edge and samples each bit mid-period.",
+   "sources": [
+    "docs/spec/programs/uart_tx.s",
+    "docs/spec/programs/uart_rx.s"
+   ]
+  },
+  "spi_ctrl": {
+   "description": "SPI controller on one engine (17-21 words): modes 0-3 and 1-16-bit words, one held instruction pair per byte.",
+   "sources": [
+    "docs/spec/programs/spi_ctrl.s"
+   ]
+  },
+  "spi_tgt": {
+   "description": "SPI target with a register table (12 words plus table): the engine waits for CS and SCK edges and answers from the table in memory.",
+   "sources": [
+    "docs/spec/programs/spi_tgt.s"
+   ]
+  },
+  "i2c_ctrl": {
+   "description": "I2C controller on one engine (41-42 words): START, address and data bytes, ACK and STOP, waiting while the target stretches SCL.",
+   "sources": [
+    "docs/spec/programs/i2c_ctrl.s"
+   ]
+  },
+  "i2c_tgt": {
+   "description": "I2C target, Cleo as the sensor (32 words): matches its address, ACKs, and stretches SCL until the host has supplied the reply.",
+   "sources": [
+    "docs/spec/programs/i2c_tgt.s"
+   ]
+  },
+  "swd_host": {
+   "description": "Arm SWD host on one engine (68 words): request, turnaround, ACK, data with parity and line reset, driven by host/debug.py.",
+   "sources": [
+    "docs/spec/programs/swd_host.s"
+   ]
+  },
+  "mdio_ctrl": {
+   "description": "MDIO station for clause 22 and 45 (48 words): preamble, start, opcode, PHY and register address, turnaround and 16 data bits.",
+   "sources": [
+    "docs/spec/programs/mdio_ctrl.s"
+   ]
+  },
+  "can": {
+   "description": "CAN 2.0A/B node with a transceiver: bit stuffing, CRC-15 and arbitration on transmit; sync, sample point, destuffing and checks on receive.",
+   "sources": [
+    "docs/spec/programs/can2b.s"
+   ]
+  },
+  "ws2812": {
+   "description": "WS2812 (9 words): 1.26 us bits, high 0.42 us for 0 or 0.84 us for 1. SK6812 with QUAD=1 (10 words): 1.2 us bits, high 0.30 or 0.60 us.",
+   "sources": [
+    "docs/spec/programs/ws2812.s"
+   ]
+  },
+  "manchester": {
+   "description": "Manchester on two engines: TX sends two half-bits per bit, MSB first; RX locks on the mid-bit edge and samples 3/4 of a bit later.",
+   "sources": [
+    "docs/spec/programs/manchester.s"
+   ]
+  },
+  "usb_ls": {
+   "description": "USB 2.0 low-speed device: RX resyncs on every edge, destuffs and checks CRC-16; TX sends NRZI with bit stuffing and replies in about 3 bit times (USB allows 6.5).",
+   "sources": [
+    "docs/spec/programs/usb_ls.s"
+   ]
+  },
+  "eth_tx": {
+   "description": "10BASE-T transmit (31 words at 40 MHz): jspe_feed streams the frame from memory, the engine Manchester-codes it and sends link pulses between frames.",
+   "sources": [
+    "docs/spec/programs/eth_tx.s"
+   ]
+  },
+  "eth_rx": {
+   "description": "10BASE-T receive in a hardware block: squelch, clock recovery and Manchester decoding, SFD and CRC-32 check, frames written into a memory ring.",
+   "sources": [
+    "src/jspe_eth_rx.v"
+   ]
+  }
  }
 }

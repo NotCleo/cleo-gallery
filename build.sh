@@ -4,7 +4,8 @@
 # SRC = JS-PE's diagrams/ folder (default ../JS-PE/diagrams: PNGs in build/, list in _registry.json),
 #       or an unzipped cleo_diagrams.zip (PNGs in png/, list from DIAGRAMS.md).
 # Needs python3 and an ffmpeg with libx264 and drawtext (FFMPEG=/path/to/ffmpeg to choose one).
-# Titles, descriptions and source links can be overridden per diagram in gallery.json.
+# gallery.json: sections, per-diagram section, description and source links, excluded diagrams, video highlights.
+# JS-PE's diagrams/ lives on its "diagrams" branch until merged: point SRC at a checkout of that branch.
 set -euo pipefail
 cd "$(dirname "$0")"
 SRC=${1:-../JS-PE/diagrams}
@@ -66,16 +67,17 @@ def exists_in_jspe(path):
         return None
     return subprocess.run(["git", "-C", jspe, "cat-file", "-e", f"origin/main:{path}"], capture_output=True).returncode == 0
 
-reg = registry()
+reg = [r for r in registry() if r["name"] not in cfg.get("exclude", [])]
 shutil.rmtree("img", ignore_errors=True)
 order = [k for k, _ in cfg["sections"]]
 sections = {k: dict(key=k, title=t, items=[]) for k, t in cfg["sections"]}
 video, warn = [], []
 for r in reg:
+    o = over.get(r["name"], {})
     key = re.sub(r"^\d+_", "", r["folder"])
+    key = o.get("section") or cfg.get("folder_section", {}).get(key, key)
     if key not in sections:
         sections[key] = dict(key=key, title=key.replace("_", " ").capitalize(), items=[]); order.append(key)
-    o = over.get(r["name"], {})
     light, dark = find_png(r["folder"], r["name"], "light"), find_png(r["folder"], r["name"], "dark")
     if not light:
         warn.append(f"{r['folder']}/{r['name']}: no light PNG, skipped"); continue
@@ -84,38 +86,45 @@ for r in reg:
     for th, p in (("light", light), ("dark", dark or light)):
         out[th] = f"img/{r['folder']}/{r['name']}.{th}.png"
         shutil.copyfile(p, out[th])
-    path = o.get("source") or r.get("source")
-    if not path:
-        m = re.search(r"\b(\w+\.s)\b", r["title"])
-        path = f"docs/spec/programs/{m.group(1)}" if m else ""
-    if path and exists_in_jspe(path) is False:
-        warn.append(f"{r['name']}: source {path} is not on JS-PE main")
+    paths = o.get("sources") or ([r["source"]] if r.get("source") else []) or \
+        [f"docs/spec/programs/{p}" for p in dict.fromkeys(re.findall(r"\b(\w+\.s)\b", r["title"]))]
+    for path in paths:
+        if exists_in_jspe(path) is False:
+            warn.append(f"{r['name']}: source {path} is not on JS-PE main")
     w, h = size(out["light"])
     title = o.get("title") or r["title"]
     sections[key]["items"].append(dict(id=r["name"], title=title, description=o.get("description") or r.get("description") or first_step(r),
                                        light=out["light"], dark=out["dark"], width=w, height=h,
-                                       source=cfg["repo"] + path if path else "", source_path=path))
-    video.append((out["light"], title))
-manifest = dict(count=len(video), sections=[sections[k] for k in order], video="video/cleo_diagrams.mp4")
+                                       sources=[dict(path=p, url=cfg["repo"] + p) for p in paths]))
+    video.append((r["name"], out["light"], title))
+manifest_count = len(video)
+hl = cfg.get("highlights") or [v[0] for v in video]
+video = sorted((v for v in video if v[0] in hl), key=lambda v: hl.index(v[0]))
+warn += [f"highlight {n} not found" for n in hl if n not in {v[0] for v in video}]
+manifest = dict(count=manifest_count, sections=[sections[k] for k in order if sections[k]["items"]],
+                video=dict(src="video/cleo_diagrams.mp4", poster="video/poster.jpg", diagrams=len(video), seconds=cfg.get("seconds", 10) * len(video)))
 json.dump(manifest, open("manifest.json", "w"), indent=1, ensure_ascii=False)
 os.makedirs("build", exist_ok=True)
 with open("build/video.tsv", "w") as f:
-    for png, title in video:
+    for _, png, title in video:
         f.write(f"{png}\t{title}\n")
-print(f"{len(video)} diagrams: " + ", ".join(f"{s['title']} {len(s['items'])}" for s in manifest["sections"]))
+open("build/seconds", "w").write(str(cfg.get("seconds", 10)))
+print(f"{manifest_count} diagrams: " + ", ".join(f"{s['title']} {len(s['items'])}" for s in manifest["sections"]) + f"; video {len(video)}")
 print("\n".join(warn) or "no warnings")
 PY
 
-# video: 5 s per diagram, 1920x1080 on the page background, title on top
+# video: the highlights, SEC s each, 1920x1080 on the page background, title on top
+SEC=$(cat build/seconds)
 rm -rf build/seg && mkdir -p build/seg video
 i=0
 while IFS=$'\t' read -r png title; do
   i=$((i + 1)); n=$(printf %03d $i)
   printf '%s' "$title" > build/seg/$n.txt
-  "$FFMPEG" -nostdin -v error -y -loop 1 -framerate 25 -t 5 -i "$png" -f lavfi -i "color=c=0x$BG:s=1920x1080:r=25:d=5" \
+  "$FFMPEG" -nostdin -v error -y -loop 1 -framerate 25 -t $SEC -i "$png" -f lavfi -i "color=c=0x$BG:s=1920x1080:r=25:d=$SEC" \
     -filter_complex "[0:v]scale=w=1840:h=920:force_original_aspect_ratio=decrease[fg];[1:v][fg]overlay=x=(W-w)/2:y=140+(920-h)/2,drawtext=fontfile='$FONT':textfile=build/seg/$n.txt:expansion=none:fontsize=38:fontcolor=0x$FG:x=(w-text_w)/2:y=62,format=yuv420p" \
-    -t 5 -r 25 -c:v libx264 -preset veryfast -crf 28 -tune stillimage build/seg/$n.mp4
+    -t $SEC -r 25 -c:v libx264 -preset veryfast -crf 28 -tune stillimage build/seg/$n.mp4
   echo "file '$n.mp4'" >> build/seg/list.txt
 done < build/video.tsv
 "$FFMPEG" -nostdin -v error -y -f concat -safe 0 -i build/seg/list.txt -c copy -movflags +faststart video/cleo_diagrams.mp4
+"$FFMPEG" -nostdin -v error -y -ss 1 -i video/cleo_diagrams.mp4 -frames:v 1 -vf scale=1280:-2 -q:v 4 video/poster.jpg
 echo "video/cleo_diagrams.mp4: $i diagrams, $(du -k video/cleo_diagrams.mp4 | cut -f1) kB"
