@@ -1,5 +1,5 @@
 {
- "count": 32,
+ "count": 38,
  "sections": [
   {
    "key": "concepts",
@@ -518,7 +518,7 @@
       "bridge_uart_spi.s: a UART stream (E1) becomes SPI writes (E0), buffered in a 32-slot ring in program memory (words 480–511).",
       "bridge_i2c_uart.s: an I2C controller writes to Cleo's target address (E0) and every byte goes out on UART TX (E1) through a one-word mailbox; SCL stretching is the back-pressure.",
       "Pick the rates so the output side keeps up: the program headers give the sustained limits and when the first byte is dropped.",
-      "host/examples/bridge.py and scenarios/bridge_uart_spi.yaml show both setups.",
+      "host/examples/bridge.py shows both; scenarios/bridge_uart_spi.yaml runs the UART → SPI bridge.",
       "Example setup: tested in simulation only."
      ],
      "light": "img/02_applications/protocol_bridge.light.png",
@@ -581,12 +581,12 @@
     },
     {
      "id": "hil_ci",
-     "title": "Hardware-in-the-loop CI: one scenario file, three backends",
+     "title": "Scenario files: one YAML, run on ISS and RTL in CI, board plan ready",
      "description": "",
      "bullets": [
       "Write one YAML per test: programs and -D options, engines, the pins the RP2350 or a Pmod drives, stimulus (host writes, faults, a seeded campaign, partner models) and what to expect.",
       "The runner rejects a broken setup before loading anything, for example a pad with two owners or a clock mismatch.",
-      "Run it on every push: make scenario S=scenarios/<name>.yaml on the ISS, BACKEND=rtl for the RTL in lockstep with the ISS.",
+      "make scenario S=scenarios/<name>.yaml runs it on the ISS; BACKEND=rtl runs the RTL in lockstep with the ISS for scenarios that list rtl (uart_echo, can_uart).",
       "BACKEND=board writes a JSON plan and the .bin for host/scenario_board.py, so the same file can drive a bench with a TT demo board (example setup: not run on hardware).",
       "Seven scenarios ship in scenarios/: uart_echo, can_uart, bridge_uart_spi, fault_campaign_uart, meter, uart_monitor, usb_enum."
      ],
@@ -624,14 +624,14 @@
      "title": "1 · Lint: Verilator reads every RTL file with all warnings on",
      "description": "",
      "bullets": [
-      "Proves: The RTL passes Verilator -Wall with no warning in both memory builds (VERIFICATION.md 2: no latches, no combinational loops).",
+      "Proves: The RTL passes Verilator -Wall (DECLFILENAME off) in both memory builds.",
       "Does not prove: Anything about behaviour: it is a static check of the source text.",
       "Where: make lint and make check run on a PC."
      ],
      "light": "img/04_verification/v01_lint.light.png",
      "dark": "img/04_verification/v01_lint.dark.png",
      "width": 1920,
-     "height": 1056,
+     "height": 1020,
      "sources": [
       {
        "path": "docs/VERIFICATION.md",
@@ -676,12 +676,13 @@
      "description": "",
      "bullets": [
       "Proves: Every program meets its protocol timing in the ISS, against models that share no code with it.",
+      "Slow tests: The other 8 slow tests pass locally, outside CI (VERIFICATION.md 2).",
       "Does not prove: That the RTL does the same (lockstep checks that); a timing rule that the ISS and a model both misread stays hidden."
      ],
      "light": "img/04_verification/v03_iss_tests.light.png",
      "dark": "img/04_verification/v03_iss_tests.dark.png",
      "width": 1920,
-     "height": 1512,
+     "height": 1568,
      "sources": [
       {
        "path": "docs/VERIFICATION.md",
@@ -694,6 +695,180 @@
       {
        "path": "CI run 48608906344",
        "url": "https://github.com/NotCleo/JS-PE/actions/runs/48608906344"
+      }
+     ]
+    },
+    {
+     "id": "v04_bounds",
+     "title": "4 · Static arming bound against the ISS sweep",
+     "description": "",
+     "bullets": [
+      "First step: Also swept on all 256 slot maps in the ISS, and in RTL lockstep on 0x00, 0x24, 0x90 (D297).",
+      "Proves: An event spaced more than the stated bound after the previous one finds its guard armed, in every swept map and phase.",
+      "Does not prove: Other maps for steps after the first, or traffic outside a program's stated contract (.assume); ISS only, except the first step."
+     ],
+     "light": "img/04_verification/v04_bounds.light.png",
+     "dark": "img/04_verification/v04_bounds.dark.png",
+     "width": 1920,
+     "height": 1856,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "docs/ISA_REFERENCE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ISA_REFERENCE.md"
+      },
+      {
+       "path": "sw/tests/test_bounds.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/tests/test_bounds.py"
+      }
+     ]
+    },
+    {
+     "id": "v05_block_tests",
+     "title": "5 · RTL block tests: one cocotb test file per block",
+     "description": "",
+     "bullets": [
+      "Proves: Each of the 9 blocks behaves as ARCH.md says at its ports, in the cases the tests drive.",
+      "Does not prove: Blocks without a block test (jspe_mem, alu, timer, shift, epins, seq; the Ethernet helpers): engine lockstep, the eth_rx tests, system tests and formal cover them (VERIFICATION.md 7). Nor the glue between blocks."
+     ],
+     "light": "img/04_verification/v05_block_tests.light.png",
+     "dark": "img/04_verification/v05_block_tests.dark.png",
+     "width": 1920,
+     "height": 1364,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "test/unit/",
+       "url": "https://github.com/NotCleo/JS-PE/tree/main/test/unit/"
+      },
+      {
+       "path": ".github/workflows/test.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/.github/workflows/test.yaml"
+      }
+     ]
+    },
+    {
+     "id": "v06_engine_lockstep",
+     "title": "6 · Engine lockstep: one RTL engine against the ISS, clock by clock",
+     "description": "",
+     "bullets": [
+      "Size: Default 16 seeds x 5 000 clk; full run 48608906344: 250 random seeds + 62 with undefined words x 20 000 clk, 6.24 M clk, 12/12 tests.",
+      "Proves: The RTL engine equals the ISS engine, internal state included, on these traces.",
+      "Does not prove: That the ISS is right (one reading of the spec), or the other blocks and their glue (system lockstep, diagram 7)."
+     ],
+     "light": "img/04_verification/v06_engine_lockstep.light.png",
+     "dark": "img/04_verification/v06_engine_lockstep.dark.png",
+     "width": 1920,
+     "height": 1612,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "test/unit/jspe_engine/test_jspe_engine.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/unit/jspe_engine/test_jspe_engine.py"
+      },
+      {
+       "path": "CI run 48608906344",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/48608906344"
+      }
+     ]
+    },
+    {
+     "id": "v07_system_lockstep",
+     "title": "7 · System lockstep: the whole chip against the ISS at the pads",
+     "description": "",
+     "bullets": [
+      "Proves: The whole chip, host link and all four engines, matches the ISS at the pads every clock, and the protocols are right on the pads by models that share no code with the ISS.",
+      "Does not prove: That the spec was read right (one reading), the netlist (gate level, later diagrams), or anything analog at the pads."
+     ],
+     "light": "img/04_verification/v07_system_lockstep.light.png",
+     "dark": "img/04_verification/v07_system_lockstep.dark.png",
+     "width": 1920,
+     "height": 1596,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "test/test.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test.py"
+      },
+      {
+       "path": "test/",
+       "url": "https://github.com/NotCleo/JS-PE/tree/main/test/"
+      }
+     ]
+    },
+    {
+     "id": "v08_random",
+     "title": "8 · Random regression: random programs (RND1) and random protocol traffic (RND2)",
+     "description": "",
+     "bullets": [
+      "History: The first ISS run of RND2 found 32 failures; all were root-caused (D283).",
+      "Proves: RND1: the glue between blocks matches the ISS on random code. RND2: the programs meet their headers under random traffic.",
+      "Does not prove: RND2 at RTL for protocols other than UART, SPI and I2C; random code is not a protocol; the shared reading of the spec."
+     ],
+     "light": "img/04_verification/v08_random.light.png",
+     "dark": "img/04_verification/v08_random.dark.png",
+     "width": 1920,
+     "height": 1888,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "docs/COVERAGE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/COVERAGE.md"
+      },
+      {
+       "path": "test/test.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test.py"
+      },
+      {
+       "path": "test/test_rnd.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test_rnd.py"
+      },
+      {
+       "path": "sw/tests/test_rnd.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/tests/test_rnd.py"
+      }
+     ]
+    },
+    {
+     "id": "v09_coverage",
+     "title": "9 · Coverage: what the tests and proofs reach",
+     "description": "",
+     "bullets": [
+      "Unhit lines: The 2 unhit lines are unreachable defaults of the link state machines (VERIFICATION.md 7).",
+      "Proves: Which lines, branches, covers and protocol rows the tests reach.",
+      "Does not prove: That what is reached is checked correctly; ISS functional coverage bins are planned, not collected."
+     ],
+     "light": "img/04_verification/v09_coverage.light.png",
+     "dark": "img/04_verification/v09_coverage.dark.png",
+     "width": 1920,
+     "height": 1884,
+     "sources": [
+      {
+       "path": "docs/COVERAGE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/COVERAGE.md"
+      },
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "docs/spec/protocol_tests.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/protocol_tests.yaml"
       }
      ]
     }
