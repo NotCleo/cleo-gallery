@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleo diagram gallery</title>
+<meta name="description" content="Numbered flow diagrams of Cleo, a programmable protocol emulator chip: concepts, use cases, protocols and verification.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f3f0; --card: #ffffff; --text: #1f1e1d; --muted: #5f5d58; --line: #dedcd6; --accent: #b5532c; --hover: #e9e7e1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151413; --card: #1f1e1d; --text: #ecebe8; --muted: #a8a59e; --line: #34322f; --accent: #e08a62; --hover: #2a2826; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 40px; max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+  nav { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 28px 0 40px; font-size: 14px; }
+  nav .brand { font-weight: 700; font-size: 17px; margin: 0 0 4px; }
+  nav .sub { color: var(--muted); margin: 0 0 20px; }
+  nav h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 20px 0 6px; }
+  nav h2 a { color: inherit; text-decoration: none; }
+  nav ol { list-style: none; margin: 0; padding: 0; }
+  nav li a { display: block; padding: 4px 10px; margin-left: -10px; border-radius: 6px; color: var(--text); text-decoration: none; }
+  nav li a:hover { background: var(--hover); }
+  nav li a.on { background: var(--hover); color: var(--accent); font-weight: 600; }
+  nav .empty { color: var(--muted); font-style: italic; }
+  main { padding: 28px 0 80px; min-width: 0; }
+  header h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  header p { color: var(--muted); margin: 0 0 6px; max-width: 70ch; }
+  section > h2 { font-size: 22px; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  figure { margin: 0 0 32px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  figcaption { margin-top: 14px; }
+  figcaption h3 { font-size: 18px; margin: 0 0 4px; }
+  figcaption p { margin: 0 0 6px; color: var(--muted); max-width: 80ch; }
+  figcaption .links { font-size: 14px; }
+  figcaption .links a { margin-right: 16px; }
+  .note { color: var(--muted); font-style: italic; }
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; gap: 0; }
+    nav { position: static; max-height: none; padding-bottom: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Diagram index">
+    <p class="brand">Cleo diagrams</p>
+    <p class="sub"><a href="https://github.com/NotCleo/JS-PE">NotCleo/JS-PE</a></p>
+    <div id="index"></div>
+  </nav>
+  <main>
+    <header>
+      <h1>Cleo diagram gallery</h1>
+      <p>Numbered flow diagrams of Cleo, a programmable protocol emulator chip: blocks, arrows and numbered steps on the arrows. The theme follows your system's light or dark setting.</p>
+      <p id="meta"></p>
+    </header>
+    <div id="gallery"><p class="note">Loading manifest.json ...</p></div>
+  </main>
+</div>
+<script>
+const el = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  for (const k of kids) e.append(k);
+  return e;
+};
+
+fetch("manifest.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(m => {
+  const index = document.getElementById("index"), gallery = document.getElementById("gallery");
+  gallery.replaceChildren();
+  const meta = document.getElementById("meta");
+  meta.append(`${m.count} diagrams. `);
+  if (m.video) meta.append(el("a", { href: m.video, textContent: "Video of all diagrams (MP4)" }));
+  const links = new Map();
+  for (const s of m.sections) {
+    index.append(el("h2", {}, el("a", { href: "#" + s.key, textContent: s.title })));
+    const sec = el("section", { id: s.key }, el("h2", { textContent: s.title }));
+    if (!s.items.length) {
+      index.append(el("p", { className: "empty", textContent: "none yet" }));
+      sec.append(el("p", { className: "note", textContent: "No diagrams in this section yet." }));
+    }
+    const ol = el("ol");
+    for (const d of s.items) {
+      const a = el("a", { href: "#" + d.id, textContent: d.title });
+      links.set(d.id, a);
+      ol.append(el("li", {}, a));
+      const pic = el("picture", {},
+        el("source", { media: "(prefers-color-scheme: dark)", srcset: d.dark }),
+        el("img", { src: d.light, alt: d.title, width: d.width, height: d.height, loading: "lazy", decoding: "async" }));
+      const cap = el("figcaption", {}, el("h3", { textContent: d.title }), el("p", { textContent: d.description }));
+      const l = el("div", { className: "links" });
+      if (d.source) l.append(el("a", { href: d.source, textContent: "source: " + d.source_path }));
+      l.append(el("a", { href: d.light, textContent: "PNG (light)" }), el("a", { href: d.dark, textContent: "PNG (dark)" }));
+      cap.append(l);
+      sec.append(el("figure", { id: d.id }, pic, cap));
+    }
+    if (s.items.length) index.append(ol);
+    gallery.append(sec);
+  }
+  const seen = new Set();
+  const io = new IntersectionObserver(es => {
+    for (const e of es) e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id);
+    const first = [...document.querySelectorAll("figure")].find(f => seen.has(f.id));
+    links.forEach((a, id) => a.classList.toggle("on", first && id === first.id));
+  }, { rootMargin: "-10% 0px -60% 0px" });
+  document.querySelectorAll("figure").forEach(f => io.observe(f));
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}).catch(err => {
+  document.getElementById("gallery").replaceChildren(el("p", { className: "note",
+    textContent: "Could not load manifest.json (" + err.message + "). Open the page over http, e.g. python3 -m http.server." }));
+});
+</script>
+</body>
+</html>
