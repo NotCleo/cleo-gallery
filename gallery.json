@@ -22,14 +22,8 @@
    "Verification"
   ]
  ],
- "folder_section": {
-  "use_cases": "applications"
- },
- "exclude": [
-  "four_uses",
-  "test_methods",
-  "linux_driver"
- ],
+ "folder_section": {},
+ "exclude": [],
  "highlights": [
   "four_cases",
   "cleo_case_a",
@@ -190,6 +184,10 @@
    "sources": [
     "src/jspe_eth_rx.v"
    ]
+  },
+  "how_a_protocol_runs": {
+   "section": "how_it_runs",
+   "order": -1
   }
  }
 }

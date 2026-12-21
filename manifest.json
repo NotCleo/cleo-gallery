@@ -1,5 +1,5 @@
 {
- "count": 23,
+ "count": 32,
  "sections": [
   {
    "key": "concepts",
@@ -9,10 +9,11 @@
      "id": "four_cases",
      "title": "When Cleo helps: hard IP and physical interface present or missing",
      "description": "Four boards, from \"IP and line parts present\" to \"both missing\". Cleo replaces the missing protocol IP; a breakout Pmod adds missing line parts.",
+     "bullets": [],
      "light": "img/01_concepts/four_cases.light.png",
      "dark": "img/01_concepts/four_cases.dark.png",
      "width": 1840,
-     "height": 1220,
+     "height": 1256,
      "sources": [
       {
        "path": "docs/INTERFACING.md",
@@ -24,6 +25,7 @@
      "id": "hard_ip_setup",
      "title": "Hard IP: mode setup",
      "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode registers (speed, framing, controller or target), interrupt and buffer settings, then sets the enable bit.",
+     "bullets": [],
      "light": "img/01_concepts/hard_ip_setup.light.png",
      "dark": "img/01_concepts/hard_ip_setup.dark.png",
      "width": 1840,
@@ -39,6 +41,7 @@
      "id": "hard_ip_tx",
      "title": "Hard IP: transmit",
      "description": "Sending through hard IP: bytes go into a FIFO or by DMA, the block's state machine frames and times each bit, an interrupt asks for more.",
+     "bullets": [],
      "light": "img/01_concepts/hard_ip_tx.light.png",
      "dark": "img/01_concepts/hard_ip_tx.dark.png",
      "width": 1840,
@@ -54,6 +57,7 @@
      "id": "hard_ip_rx",
      "title": "Hard IP: receive",
      "description": "Receiving through hard IP: the block finds the frame start, samples and checks each bit, and hands bytes to the CPU through a FIFO or DMA.",
+     "bullets": [],
      "light": "img/01_concepts/hard_ip_rx.light.png",
      "dark": "img/01_concepts/hard_ip_rx.dark.png",
      "width": 1840,
@@ -69,6 +73,7 @@
      "id": "cleo_case_a",
      "title": "Case 3: hard IP missing, physical interface present — Cleo fills the IP",
      "description": "Line parts present, IP missing: the host loads a protocol program into Cleo, then sends and receives plain bytes over the host link.",
+     "bullets": [],
      "light": "img/01_concepts/cleo_case_a.light.png",
      "dark": "img/01_concepts/cleo_case_a.dark.png",
      "width": 1840,
@@ -84,10 +89,11 @@
      "id": "cleo_case_b",
      "title": "Case 4: hard IP and physical interface missing — Cleo plus a breakout Pmod",
      "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and Cleo does the rest: eth_tx.s Manchester-codes frames from memory, the jspe_eth_rx block decodes them and checks CRC-32.",
+     "bullets": [],
      "light": "img/01_concepts/cleo_case_b.light.png",
      "dark": "img/01_concepts/cleo_case_b.dark.png",
      "width": 1840,
-     "height": 1952,
+     "height": 1988,
      "sources": [
       {
        "path": "docs/ETHERNET_PMOD.md",
@@ -102,9 +108,25 @@
    "title": "How a protocol runs",
    "items": [
     {
+     "id": "how_a_protocol_runs",
+     "title": "How a protocol runs on Cleo (any program, any engine)",
+     "description": "",
+     "bullets": [
+      "Per protocol: Three things change: the program (.s file and -D options), the pads (PAD owner, pin, open drain, invert) and the external parts (docs/spec/PINS.md section 5).",
+      "Which program: Every program and its pads: the index under Protocols in DIAGRAMS.md (131 rows of docs/PROGRAMS_BY_PROTOCOL.md).",
+      "Status: All programs run in simulation (ISS, RTL); 11 functions ran on an Arty S7-25 FPGA board; nothing has run on silicon."
+     ],
+     "light": "img/03_protocols/how_a_protocol_runs.light.png",
+     "dark": "img/03_protocols/how_a_protocol_runs.dark.png",
+     "width": 1920,
+     "height": 2704,
+     "sources": []
+    },
+    {
      "id": "cleo_load",
      "title": "Cleo: how a protocol program is loaded and started",
      "description": "Loading a program: assemble on the PC, then the RP2350 syncs the link, writes and reads back memory, sets the pads and starts the engines together.",
+     "bullets": [],
      "light": "img/01_concepts/cleo_load.light.png",
      "dark": "img/01_concepts/cleo_load.dark.png",
      "width": 1920,
@@ -120,6 +142,7 @@
      "id": "cleo_tx",
      "title": "Cleo: transmit path inside the chip",
      "description": "Transmit path inside the chip: host bytes enter an engine's FIFO, and a guarded instruction changes the pad in the clock its timer or event fires.",
+     "bullets": [],
      "light": "img/01_concepts/cleo_tx.light.png",
      "dark": "img/01_concepts/cleo_tx.dark.png",
      "width": 1920,
@@ -135,6 +158,7 @@
      "id": "cleo_rx",
      "title": "Cleo: receive path inside the chip",
      "description": "Receive path inside the chip: pad edges pass a 2-FF synchronizer, the engine samples bits into its shifter, and bytes and events return to the host.",
+     "bullets": [],
      "light": "img/01_concepts/cleo_rx.light.png",
      "dark": "img/01_concepts/cleo_rx.dark.png",
      "width": 1920,
@@ -156,6 +180,7 @@
      "id": "jtag_ctrl",
      "title": "JTAG controller (jtag_ctrl.s)",
      "description": "JTAG controller on one engine (23 words): the host sends header and data bytes, the engine clocks TCK, TMS and TDI, and returns sampled TDO bytes.",
+     "bullets": [],
      "light": "img/03_protocols/jtag_ctrl.light.png",
      "dark": "img/03_protocols/jtag_ctrl.dark.png",
      "width": 1920,
@@ -171,6 +196,9 @@
      "id": "uart",
      "title": "UART TX and RX (uart_tx.s on E0, uart_rx.s on E1)",
      "description": "UART on two engines: uart_tx.s sends start, 5-9 data bits, parity and stop; uart_rx.s finds the start edge and samples each bit mid-period.",
+     "bullets": [
+      "Limits at 50 MHz: TX 4.5 Mbaud, RX 3.3 Mbaud 8N1 (program bounds). RS-485, LIN, DMX512, MIDI, IrDA use the same pads with uart_frm.s, uart_brk.s and related programs."
+     ],
      "light": "img/03_protocols/uart.light.png",
      "dark": "img/03_protocols/uart.dark.png",
      "width": 1920,
@@ -190,6 +218,9 @@
      "id": "spi_ctrl",
      "title": "SPI controller (spi_ctrl.s on E0)",
      "description": "SPI controller on one engine (17-21 words): modes 0-3 and 1-16-bit words, one held instruction pair per byte.",
+     "bullets": [
+      "Rates at 50 MHz: 6.25 MHz read/write, 8.3 MHz write-only, 12.5 MHz with the solo slot map. WL > 8 adds 3 words. NCS=4 adds open-drain chip selects on uio[4], uio[5], uio[6]."
+     ],
      "light": "img/03_protocols/spi_ctrl.light.png",
      "dark": "img/03_protocols/spi_ctrl.dark.png",
      "width": 1920,
@@ -205,6 +236,9 @@
      "id": "spi_tgt",
      "title": "SPI target with a register table (spi_tgt.s on E0)",
      "description": "SPI target with a register table (12 words plus table): the engine waits for CS and SCK edges and answers from the table in memory.",
+     "bullets": [
+      "Timing rule: CS high ≥ 500 ns between transfers, first sampling edge ≥ 140 ns after CS falls, SCK ≤ 4 MHz (2 MHz is the requirement; about 6 MHz in the solo slot map). The host can rewrite the table while the bus is idle."
+     ],
      "light": "img/03_protocols/spi_tgt.light.png",
      "dark": "img/03_protocols/spi_tgt.dark.png",
      "width": 1920,
@@ -220,10 +254,13 @@
      "id": "i2c_ctrl",
      "title": "I2C controller (i2c_ctrl.s on E0)",
      "description": "I2C controller on one engine (41-42 words): START, address and data bytes, ACK and STOP, waiting while the target stretches SCL.",
+     "bullets": [
+      "Rates: 100 and 400 kHz; Fast-mode Plus controller 0.83 MHz. RECOV=1 adds bus recovery (up to 9 SCL pulses, then STOP)."
+     ],
      "light": "img/03_protocols/i2c_ctrl.light.png",
      "dark": "img/03_protocols/i2c_ctrl.dark.png",
      "width": 1920,
-     "height": 2060,
+     "height": 2096,
      "sources": [
       {
        "path": "docs/spec/programs/i2c_ctrl.s",
@@ -235,6 +272,9 @@
      "id": "i2c_tgt",
      "title": "I2C target: Cleo plays the sensor (i2c_tgt.s on E0)",
      "description": "I2C target, Cleo as the sensor (32 words): matches its address, ACKs, and stretches SCL until the host has supplied the reply.",
+     "bullets": [
+      "Fault build: -D FAULTS=1 adds a fault word per engine: NACK chosen ACK slots, stretch SCL, ignore its address, or hold SDA low. Options: TEN (10-bit address), GC (general call), PEC (SMBus CRC)."
+     ],
      "light": "img/03_protocols/i2c_tgt.light.png",
      "dark": "img/03_protocols/i2c_tgt.dark.png",
      "width": 1920,
@@ -250,6 +290,7 @@
      "id": "swd_host",
      "title": "SWD host (swd_host.s on E0)",
      "description": "Arm SWD host on one engine (68 words): request, turnaround, ACK, data with parity and line reset, driven by host/debug.py.",
+     "bullets": [],
      "light": "img/03_protocols/swd_host.light.png",
      "dark": "img/03_protocols/swd_host.dark.png",
      "width": 1920,
@@ -265,6 +306,7 @@
      "id": "mdio_ctrl",
      "title": "MDIO station, clause 22 and 45 (mdio_ctrl.s on E0)",
      "description": "MDIO station for clause 22 and 45 (48 words): preamble, start, opcode, PHY and register address, turnaround and 16 data bits.",
+     "bullets": [],
      "light": "img/03_protocols/mdio_ctrl.light.png",
      "dark": "img/03_protocols/mdio_ctrl.dark.png",
      "width": 1920,
@@ -280,6 +322,9 @@
      "id": "can",
      "title": "CAN 2.0A/B node with a transceiver (can2b.s, XCVR=1)",
      "description": "CAN 2.0A/B node with a transceiver: bit stuffing, CRC-15 and arbitration on transmit; sync, sample point, destuffing and checks on receive.",
+     "bullets": [
+      "Without a transceiver: Bench build: one open-drain wire on uio[4] with a 2.2 kΩ pull-up, the RP2350 as the other node. LISTEN=1 runs E1 alone and drives no pad. The ACK slot is driven by E0 from E1's result."
+     ],
      "light": "img/03_protocols/can.light.png",
      "dark": "img/03_protocols/can.dark.png",
      "width": 1920,
@@ -295,10 +340,14 @@
      "id": "ws2812",
      "title": "WS2812 / SK6812 LEDs (ws2812.s on E0)",
      "description": "WS2812 (9 words): 1.26 us bits, high 0.42 us for 0 or 0.84 us for 1. SK6812 with QUAD=1 (10 words): 1.2 us bits, high 0.30 or 0.60 us.",
+     "bullets": [
+      "SK6812: QUAD=1: 10 words, bit 1.2 µs, high 0.30 or 0.60 µs, 4 bytes per RGBW LED, a pause ≥ 80 µs latches.",
+      "Short strips: A few LEDs run straight from the 3.3 V pad without the buffer."
+     ],
      "light": "img/03_protocols/ws2812.light.png",
      "dark": "img/03_protocols/ws2812.dark.png",
      "width": 1920,
-     "height": 1892,
+     "height": 1948,
      "sources": [
       {
        "path": "docs/spec/programs/ws2812.s",
@@ -310,6 +359,7 @@
      "id": "manchester",
      "title": "Manchester TX and RX (manchester.s: TX on E0, RX on E1)",
      "description": "Manchester on two engines: TX sends two half-bits per bit, MSB first; RX locks on the mid-bit edge and samples 3/4 of a bit later.",
+     "bullets": [],
      "light": "img/03_protocols/manchester.light.png",
      "dark": "img/03_protocols/manchester.dark.png",
      "width": 1920,
@@ -325,6 +375,9 @@
      "id": "usb_ls",
      "title": "USB 2.0 low-speed device (usb_ls.s: TX on E0, RX on E1)",
      "description": "USB 2.0 low-speed device: RX resyncs on every edge, destuffs and checks CRC-16; TX sends NRZI with bit stuffing and replies in about 3 bit times (USB allows 6.5).",
+     "bullets": [
+      "Rule: No host command with a reply while the bus is active: a reply holds the chip → host link and the 4-entry FIFO would overflow. Line levels are read on the RP2350's own GPIOs instead."
+     ],
      "light": "img/03_protocols/usb_ls.light.png",
      "dark": "img/03_protocols/usb_ls.dark.png",
      "width": 1920,
@@ -340,6 +393,9 @@
      "id": "eth_tx",
      "title": "10BASE-T transmit (eth_tx.s on E0, fed from memory by jspe_feed)",
      "description": "10BASE-T transmit (31 words at 40 MHz): jspe_feed streams the frame from memory, the engine Manchester-codes it and sends link pulses between frames.",
+     "bullets": [
+      "Clock and status: 10BASE-T runs at clk = 40 MHz. The FCS (CRC-32) is in the frame written by the host. Simulation only; the analog Pmod is unbuilt."
+     ],
      "light": "img/03_protocols/eth_tx.light.png",
      "dark": "img/03_protocols/eth_tx.dark.png",
      "width": 1920,
@@ -355,6 +411,9 @@
      "id": "eth_rx",
      "title": "10BASE-T receive (hardware block jspe_eth_rx, frames into a memory ring)",
      "description": "10BASE-T receive in a hardware block: squelch, clock recovery and Manchester decoding, SFD and CRC-32 check, frames written into a memory ring.",
+     "bullets": [
+      "Without an engine: Reception is a fixed hardware block: no engine, no FIFO. Engines can still wait on rxg as a pin. Simulation only; the analog Pmod is unbuilt."
+     ],
      "light": "img/03_protocols/eth_rx.light.png",
      "dark": "img/03_protocols/eth_rx.dark.png",
      "width": 1920,
@@ -363,6 +422,278 @@
       {
        "path": "src/jspe_eth_rx.v",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/src/jspe_eth_rx.v"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "applications",
+   "title": "Applications",
+   "items": [
+    {
+     "id": "driver_test",
+     "title": "Testing a driver or firmware with Cleo as the device",
+     "description": "",
+     "bullets": [
+      "I2C sensor: load i2c_tgt.s, or i2c_regs.s for a register map, at the sensor's address; the script sets the register values; check that the driver reads the right registers and converts the values.",
+      "SPI flash: load spi_flash.s with its array in Cleo's memory; check the driver's command sequence (read, page program, erase, status polling).",
+      "UART modem or GPS: load uart_tx.s and uart_rx.s; the script answers AT commands or streams NMEA sentences; check parsing and timeouts.",
+      "CAN node: load can2b.s; the script sends and answers frames; check the driver's filters, retries and error handling.",
+      "USB HID: load usb_ls.s; the RP2350 builds the descriptors and reports; check enumeration and report handling on the host.",
+      "Example setup: JS-PE tests these programs against bus models in simulation, not against a real driver."
+     ],
+     "light": "img/02_applications/driver_test.light.png",
+     "dark": "img/02_applications/driver_test.dark.png",
+     "width": 1920,
+     "height": 1172,
+     "sources": [
+      {
+       "path": "docs/PROGRAMS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+      },
+      {
+       "path": "docs/PROGRAMS_BY_PROTOCOL.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS_BY_PROTOCOL.md"
+      },
+      {
+       "path": "docs/FPGA_MANUAL_ARTY_S7.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/FPGA_MANUAL_ARTY_S7.md"
+      }
+     ]
+    },
+    {
+     "id": "bus_monitor",
+     "title": "Bus monitor: Cleo listens and never drives",
+     "description": "",
+     "bullets": [
+      "Pick the program for the bus: i2c_mon.s, spi_mon.s (MOSI and MISO on two engines), uart_mon.s (both directions on two engines), usb_sniff.s, or can2b.s with LISTEN=1 (FD=1 for a CAN FD monitor).",
+      "Wire the bus lines to the input pads named in the program header.",
+      "The image sets no pad enable, so Cleo cannot drive any pad: it is safe on a live bus (docs/spec/PINS.md 3.8).",
+      "Read bytes and events from the engine's stream; host/monitor.py splits and decodes them.",
+      "uart_mon.s with TS=1 or TS=2 adds timestamps; i2c_mon.s reports long SCL low phases (clock stretching).",
+      "Example setup: the monitors are tested in simulation only."
+     ],
+     "light": "img/02_applications/bus_monitor.light.png",
+     "dark": "img/02_applications/bus_monitor.dark.png",
+     "width": 1920,
+     "height": 1412,
+     "sources": [
+      {
+       "path": "docs/spec/programs/i2c_mon.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_mon.s"
+      },
+      {
+       "path": "docs/spec/programs/spi_mon.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/spi_mon.s"
+      },
+      {
+       "path": "docs/spec/programs/uart_mon.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/uart_mon.s"
+      },
+      {
+       "path": "docs/spec/programs/usb_sniff.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/usb_sniff.s"
+      },
+      {
+       "path": "docs/spec/programs/can2b.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/can2b.s"
+      },
+      {
+       "path": "docs/PROGRAMS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+      },
+      {
+       "path": "docs/spec/PINS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+      }
+     ]
+    },
+    {
+     "id": "protocol_bridge",
+     "title": "Protocol bridge: two engines, the data never passes through the host",
+     "description": "",
+     "bullets": [
+      "Use it when two parts speak different buses and you do not want a CPU in between: the RP2350 only loads the image and reads error events.",
+      "bridge_uart_spi.s: a UART stream (E1) becomes SPI writes (E0), buffered in a 32-slot ring in program memory (words 480–511).",
+      "bridge_i2c_uart.s: an I2C controller writes to Cleo's target address (E0) and every byte goes out on UART TX (E1) through a one-word mailbox; SCL stretching is the back-pressure.",
+      "Pick the rates so the output side keeps up: the program headers give the sustained limits and when the first byte is dropped.",
+      "host/examples/bridge.py and scenarios/bridge_uart_spi.yaml show both setups.",
+      "Example setup: tested in simulation only."
+     ],
+     "light": "img/02_applications/protocol_bridge.light.png",
+     "dark": "img/02_applications/protocol_bridge.dark.png",
+     "width": 1920,
+     "height": 1736,
+     "sources": [
+      {
+       "path": "docs/spec/programs/bridge_uart_spi.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/bridge_uart_spi.s"
+      },
+      {
+       "path": "docs/spec/programs/bridge_i2c_uart.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/bridge_i2c_uart.s"
+      },
+      {
+       "path": "docs/spec/MEMMAP.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/MEMMAP.md"
+      },
+      {
+       "path": "docs/PROGRAMS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+      }
+     ]
+    },
+    {
+     "id": "fault_testing",
+     "title": "Fault and robustness testing with -D FAULTS=1",
+     "description": "",
+     "bullets": [
+      "Build the device program with -D FAULTS=1: uart_tx.s, i2c_tgt.s, spi_tgt.s or can.s. Each engine gets one fault word at FAULT_W + engine.",
+      "Arm a fault between transactions: TYPE, the byte POS it hits and ARG; the program clears the word once the fault fired.",
+      "Corrupted bits: a wrong parity or stop bit or a break (uart_tx), an XOR mask or a bit slip on a response byte (spi_tgt), a CRC error (can).",
+      "Bus faults: NACK, longer SCL stretch, an ignored address, SDA held low (i2c_tgt); hot-unplug by setting a pad's enable to 0.",
+      "Repeatable campaigns: host/fault.py with a seed; scenarios/fault_campaign_uart.yaml expects every fault to show up exactly once.",
+      "Example setup: tested in simulation only."
+     ],
+     "light": "img/02_applications/fault_testing.light.png",
+     "dark": "img/02_applications/fault_testing.dark.png",
+     "width": 1920,
+     "height": 1616,
+     "sources": [
+      {
+       "path": "docs/spec/programs/fault_design.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/fault_design.md"
+      },
+      {
+       "path": "host/fault.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/fault.py"
+      },
+      {
+       "path": "scenarios/fault_campaign_uart.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scenarios/fault_campaign_uart.yaml"
+      },
+      {
+       "path": "docs/PROGRAMS_BY_PROTOCOL.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS_BY_PROTOCOL.md"
+      }
+     ]
+    },
+    {
+     "id": "hil_ci",
+     "title": "Hardware-in-the-loop CI: one scenario file, three backends",
+     "description": "",
+     "bullets": [
+      "Write one YAML per test: programs and -D options, engines, the pins the RP2350 or a Pmod drives, stimulus (host writes, faults, a seeded campaign, partner models) and what to expect.",
+      "The runner rejects a broken setup before loading anything, for example a pad with two owners or a clock mismatch.",
+      "Run it on every push: make scenario S=scenarios/<name>.yaml on the ISS, BACKEND=rtl for the RTL in lockstep with the ISS.",
+      "BACKEND=board writes a JSON plan and the .bin for host/scenario_board.py, so the same file can drive a bench with a TT demo board (example setup: not run on hardware).",
+      "Seven scenarios ship in scenarios/: uart_echo, can_uart, bridge_uart_spi, fault_campaign_uart, meter, uart_monitor, usb_enum."
+     ],
+     "light": "img/02_applications/hil_ci.light.png",
+     "dark": "img/02_applications/hil_ci.dark.png",
+     "width": 1920,
+     "height": 1552,
+     "sources": [
+      {
+       "path": "docs/HOST_INTERFACE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+      },
+      {
+       "path": "docs/spec/scenario_design.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/scenario_design.md"
+      },
+      {
+       "path": "host/scenario.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/scenario.py"
+      },
+      {
+       "path": "scenarios/",
+       "url": "https://github.com/NotCleo/JS-PE/tree/main/scenarios/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "verification",
+   "title": "Verification",
+   "items": [
+    {
+     "id": "v01_lint",
+     "title": "1 · Lint: Verilator reads every RTL file with all warnings on",
+     "description": "",
+     "bullets": [
+      "Proves: The RTL passes Verilator -Wall with no warning in both memory builds (VERIFICATION.md 2: no latches, no combinational loops).",
+      "Does not prove: Anything about behaviour: it is a static check of the source text.",
+      "Where: make lint and make check run on a PC."
+     ],
+     "light": "img/04_verification/v01_lint.light.png",
+     "dark": "img/04_verification/v01_lint.dark.png",
+     "width": 1920,
+     "height": 1056,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "Makefile",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/Makefile"
+      }
+     ]
+    },
+    {
+     "id": "v02_isa_source",
+     "title": "2 · One ISA source: isa.yaml generates every encoding",
+     "description": "",
+     "bullets": [
+      "Proves: The assembler, the ISS, the RTL and the formal properties use the same encodings.",
+      "Does not prove: That the encodings mean what the spec says: that is the job of the ISS tests, lockstep and formal."
+     ],
+     "light": "img/04_verification/v02_isa_source.light.png",
+     "dark": "img/04_verification/v02_isa_source.dark.png",
+     "width": 1920,
+     "height": 1556,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "sw/gen_isa.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/gen_isa.py"
+      },
+      {
+       "path": "sw/tests/test_toolchain.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/tests/test_toolchain.py"
+      }
+     ]
+    },
+    {
+     "id": "v03_iss_tests",
+     "title": "3 · ISS and toolchain tests: every program against independent bus models",
+     "description": "",
+     "bullets": [
+      "Proves: Every program meets its protocol timing in the ISS, against models that share no code with it.",
+      "Does not prove: That the RTL does the same (lockstep checks that); a timing rule that the ISS and a model both misread stays hidden."
+     ],
+     "light": "img/04_verification/v03_iss_tests.light.png",
+     "dark": "img/04_verification/v03_iss_tests.dark.png",
+     "width": 1920,
+     "height": 1512,
+     "sources": [
+      {
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+      },
+      {
+       "path": "sw/tests/",
+       "url": "https://github.com/NotCleo/JS-PE/tree/main/sw/tests/"
+      },
+      {
+       "path": "CI run 48608906344",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/48608906344"
       }
      ]
     }

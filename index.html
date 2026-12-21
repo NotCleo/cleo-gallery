@@ -41,6 +41,8 @@
   figure { margin: 0 0 32px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
   figure h3 { font-size: 18px; margin: 0 0 4px; }
   figure .desc { margin: 0 0 6px; color: var(--muted); max-width: 80ch; }
+  figure ul.desc { padding-left: 20px; margin: 4px 0 10px; }
+  figure ul.desc li { margin: 3px 0; }
   figure .links { font-size: 14px; margin: 0 0 14px; }
   figure .links a { margin-right: 16px; display: inline-block; }
   figure .links a.back { display: none; }
@@ -116,7 +118,11 @@ fetch("manifest.json").then(r => { if (!r.ok) throw new Error(r.status); return 
           el("source", { media: "(prefers-color-scheme: dark)", srcset: d.dark }),
           el("img", { src: d.light, alt: d.title, width: d.width, height: d.height, loading: "lazy", decoding: "async" })));
       pics.push([pic, d]);
-      sec.append(el("figure", { id: d.id }, el("h3", { textContent: d.title }), el("p", { className: "desc", textContent: d.description }), l, pic));
+      const fig = el("figure", { id: d.id }, el("h3", { textContent: d.title }));
+      if (d.description) fig.append(el("p", { className: "desc", textContent: d.description }));
+      if (d.bullets && d.bullets.length) fig.append(el("ul", { className: "desc" }, ...d.bullets.map(b => el("li", { textContent: b }))));
+      fig.append(l, pic);
+      sec.append(fig);
     }
     index.append(ol);
     gallery.append(sec);

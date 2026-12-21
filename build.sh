@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Rebuild the gallery: images, manifest.json and video/cleo_diagrams.mp4.
 #   ./build.sh [SRC]
-# SRC = JS-PE's diagrams/ folder (default ../JS-PE/diagrams: PNGs in build/, list in _registry.json),
+# SRC = JS-PE's diagrams/ folder (default ../JS-PE/diagrams) after its gen/run.py + gen/package.py (PNGs in build/png/, list in _registry.json),
 #       or an unzipped cleo_diagrams.zip (PNGs in png/, list from DIAGRAMS.md).
 # Needs python3 and an ffmpeg with libx264 and drawtext (FFMPEG=/path/to/ffmpeg to choose one).
 # gallery.json: sections, per-diagram section, description and source links, excluded diagrams, video highlights.
+# Bullets (or the Note steps) and the free-text sources of _registry.json become each diagram's list and links.
 # JS-PE's diagrams/ lives on its "diagrams" branch until merged: point SRC at a checkout of that branch.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -52,6 +53,17 @@ def first_step(r):
             return txt
     return ""
 
+def notes(r):
+    if r.get("bullets"):
+        return list(r["bullets"])
+    return [f"{where}: {txt}" for head, items in r.get("steps") or [] if head == "Note" for _, where, txt in items]
+
+def text_sources(text):
+    out = []
+    for t in re.findall(r"[\w.-]+(?:/[\w.-]*)+|\bMakefile\b|\b\w+\.s\b", text or ""):
+        out.append(f"docs/spec/programs/{t}" if "/" not in t and t.endswith(".s") else t)
+    return list(dict.fromkeys(out))
+
 def find_png(folder, name, theme):
     for root in (f"{src}/build/png", f"{src}/build", f"{src}/png", src):
         p = f"{root}/{folder}/{name}.{theme}.png"
@@ -86,17 +98,23 @@ for r in reg:
     for th, p in (("light", light), ("dark", dark or light)):
         out[th] = f"img/{r['folder']}/{r['name']}.{th}.png"
         shutil.copyfile(p, out[th])
-    paths = o.get("sources") or ([r["source"]] if r.get("source") else []) or \
+    text = r.get("sources") if isinstance(r.get("sources"), str) else ""
+    paths = o.get("sources") or ([r["source"]] if r.get("source") else []) or text_sources(text) or \
         [f"docs/spec/programs/{p}" for p in dict.fromkeys(re.findall(r"\b(\w+\.s)\b", r["title"]))]
-    for path in paths:
-        if exists_in_jspe(path) is False:
-            warn.append(f"{r['name']}: source {path} is not on JS-PE main")
+    for path in list(paths):
+        if exists_in_jspe(path.rstrip("/")) is False:
+            warn.append(f"{r['name']}: source {path} is not on JS-PE main, no link"); paths.remove(path)
+    srcs = [dict(path=p, url=cfg["repo"].replace("/blob/", "/tree/") + p if p.endswith("/") else cfg["repo"] + p) for p in paths]
+    srcs += [dict(path=f"CI run {n}", url=f"https://github.com/NotCleo/JS-PE/actions/runs/{n}") for n in re.findall(r"\brun (\d{9,})", text)]
     w, h = size(out["light"])
     title = o.get("title") or r["title"]
-    sections[key]["items"].append(dict(id=r["name"], title=title, description=o.get("description") or r.get("description") or first_step(r),
-                                       light=out["light"], dark=out["dark"], width=w, height=h,
-                                       sources=[dict(path=p, url=cfg["repo"] + p) for p in paths]))
+    bullets = o.get("bullets") or notes(r)
+    sections[key]["items"].append(dict(id=r["name"], title=title,
+                                       description=o.get("description") or r.get("description") or ("" if bullets else first_step(r)),
+                                       bullets=bullets, light=out["light"], dark=out["dark"], width=w, height=h, sources=srcs))
     video.append((r["name"], out["light"], title))
+for sec in sections.values():
+    sec["items"].sort(key=lambda it: over.get(it["id"], {}).get("order", 0))  # stable: registry order otherwise
 manifest_count = len(video)
 hl = cfg.get("highlights") or [v[0] for v in video]
 video = sorted((v for v in video if v[0] in hl), key=lambda v: hl.index(v[0]))
