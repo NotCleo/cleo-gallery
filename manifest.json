@@ -1208,7 +1208,7 @@
      "title": "12 · Gate level: the system tests on the post-layout netlist",
      "description": "",
      "bullets": [
-      "X power-up: On the Gate 2 netlist, 164 of 167 pass with GL_RAND=0 (3 X-pessimism fails); not rerun on 7d1918a (D439, D441).",
+      "X power-up: On the Gate 2 netlist, 164 of 167 pass with GL_RAND=0 (3 X-pessimism fails); not rerun on 50c9b86 (D439, D441).",
       "Proves: Synthesis and layout did not change behaviour in anything the system tests exercise.",
       "Does not prove: Timing (no delays here: SDF, diagram 13), untested logic (equivalence, diagram 14), or anything analog."
      ],
@@ -1230,8 +1230,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/test/gl_rand.v"
       },
       {
-       "path": "CI run 50574104214",
-       "url": "https://github.com/NotCleo/JS-PE/actions/runs/50574104214"
+       "path": "CI run 50610213595",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/50610213595"
       }
      ]
     },
@@ -1265,8 +1265,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/test/sdf_cases.v"
       },
       {
-       "path": "CI run 49666909540",
-       "url": "https://github.com/NotCleo/JS-PE/actions/runs/49666909540"
+       "path": "CI run 50610217136",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/50610217136"
       }
      ]
     },
@@ -1296,8 +1296,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/.github/workflows/neteq.yaml"
       },
       {
-       "path": "CI run 49625708540",
-       "url": "https://github.com/NotCleo/JS-PE/actions/runs/49625708540"
+       "path": "CI run 50610219945",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/50610219945"
       }
      ]
     },
@@ -1359,8 +1359,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/power.tcl"
       },
       {
-       "path": "CI run 49619252415",
-       "url": "https://github.com/NotCleo/JS-PE/actions/runs/49619252415"
+       "path": "CI run 50610223642",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/50610223642"
       },
       {
        "path": "CI run 49389605957",
@@ -1618,7 +1618,7 @@
      "description": "",
      "bullets": [
       "Time: Started 1 h 30 min into the box; about 3 h 50 min in all, review included; first passing versions after 20–31 min.",
-      "CI: On main, 15 of the 191 system tests in test run 50590445576 are trial tests.",
+      "CI: On main, 15 of the 191 system tests in test run 50610226424 are trial tests.",
       "Proves: Protocols nobody chose ran on the frozen chip with only new programs, models and tests, at ISS, RTL and gate level.",
       "Does not prove: Hardware (nothing ran on a board); static timing (no .deadline in the five programs); em4100 and qi ran time-scaled at RTL and GL."
      ],
@@ -1636,8 +1636,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/trial/draw.py"
       },
       {
-       "path": "CI run 50590445576",
-       "url": "https://github.com/NotCleo/JS-PE/actions/runs/50590445576"
+       "path": "CI run 50610226424",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/50610226424"
       },
       {
        "path": "CI run 49389605957",
