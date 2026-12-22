@@ -37,6 +37,7 @@
   .video { margin: 18px 0 0; max-width: 960px; }
   .video video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #000; }
   .video p { font-size: 14px; margin: 6px 0 0; }
+  #history h2 { font-size: 22px; margin: 24px 0 10px; }
   section > h2 { font-size: 22px; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
   figure { margin: 0 0 32px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
   figure h3 { font-size: 18px; margin: 0 0 4px; }
@@ -69,6 +70,11 @@
     <h1>Cleo diagram gallery</h1>
     <p>Numbered flow diagrams of Cleo, a programmable protocol emulator chip: blocks, arrows and numbered steps on the arrows. The theme follows your system's light or dark setting; click a diagram to open it full size.</p>
     <p id="meta"></p>
+    <section id="history" class="video">
+      <h2>Project history</h2>
+      <video src="video/cleo_history.mp4" poster="video/history_poster.jpg" controls muted loop playsinline preload="none"></video>
+      <p>Every file of JS-PE from the first commit (20 Nov 2026) to 22 Dec 2026, drawn by Gource at 2x speed, 20 s. <a href="video/cleo_history.mp4" download="cleo_history.mp4">Download the MP4</a></p>
+    </section>
   </header>
   <nav aria-label="Diagram index" id="index-top">
     <p class="brand">Cleo diagrams</p>
