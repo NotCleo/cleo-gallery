@@ -69,6 +69,8 @@ def find_png(folder, name, theme):
         p = f"{root}/{folder}/{name}.{theme}.png"
         if os.path.exists(p):
             return p
+        if theme == "light" and os.path.exists(f"{root}/{folder}/{name}.png"):
+            return f"{root}/{folder}/{name}.png"
 
 def size(p):
     with open(p, "rb") as f:
@@ -79,7 +81,8 @@ def exists_in_jspe(path):
         return None
     return subprocess.run(["git", "-C", jspe, "cat-file", "-e", f"origin/main:{path}"], capture_output=True).returncode == 0
 
-reg = [r for r in registry() if r["name"] not in cfg.get("exclude", [])]
+# pictures of diagrams/ that the generator does not list (gallery.json "extra")
+reg = [r for r in registry() + cfg.get("extra", []) if r["name"] not in cfg.get("exclude", [])]
 shutil.rmtree("img", ignore_errors=True)
 order = [k for k, _ in cfg["sections"]]
 sections = {k: dict(key=k, title=t, items=[]) for k, t in cfg["sections"]}

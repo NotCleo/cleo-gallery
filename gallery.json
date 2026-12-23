@@ -6,6 +6,10 @@
    "Concepts"
   ],
   [
+   "physical",
+   "Physical design"
+  ],
+  [
    "how_it_runs",
    "How a protocol runs"
   ],
@@ -188,6 +192,41 @@
   "how_a_protocol_runs": {
    "section": "how_it_runs",
    "order": -1
+  },
+  "layout_map": {
+   "section": "physical",
+   "description": "The GDS picture of the die with the area of each block outlined, computed from the placed cells of the final layout. The labels give the block's name and cell count; the band on the top edge shows where the pins are.",
+   "sources": [
+    "scripts/layout_map.py",
+    "docs/ARCHITECTURE.md"
+   ]
+  },
+  "architecture": {
+   "order": -1,
+   "description": "Every block of the chip and the connections between them, drawn from the RTL: program load, run, pin I/O and Ethernet receive in 27 numbered steps.",
+   "sources": [
+    "src/tt_um_notcleo_jspe.v",
+    "src/jspe_engine.v",
+    "docs/ARCHITECTURE.md"
+   ]
+  },
+  "ethernet_10baset": {
+   "description": "Transmit and receive in one picture: a program on one engine sends frames from memory, four small receive blocks (the only protocol-specific RTL on the chip) store frames in a ring, and a Pmod carries only analog parts. Simulation only; the Pmod is not built.",
+   "section": "protocols",
+   "sources": [
+    "src/jspe_eth_rx.v",
+    "src/jspe_eth_dpll.v",
+    "docs/spec/programs/eth_tx.s",
+    "docs/ETHERNET_PMOD.md"
+   ]
   }
- }
+ },
+ "extra": [
+  {
+   "folder": "layout",
+   "name": "layout_map",
+   "title": "Labelled layout: where each block sits",
+   "steps": null
+  }
+ ]
 }

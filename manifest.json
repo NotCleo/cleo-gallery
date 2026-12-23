@@ -1,10 +1,37 @@
 {
- "count": 59,
+ "count": 62,
  "sections": [
   {
    "key": "concepts",
    "title": "Concepts",
    "items": [
+    {
+     "id": "architecture",
+     "title": "Cleo architecture: blocks and connections of the RTL",
+     "description": "Every block of the chip and the connections between them, drawn from the RTL: program load, run, pin I/O and Ethernet receive in 27 numbered steps.",
+     "bullets": [
+      "Not drawn: clk goes to every block, rst_n (synchronized in the top) to the control logic; the host link can also read all 16 pin levels; the feeder sets a flag when it is done; the receiver can take TXP as its input for a loopback test",
+      "Build option: JSPE_MEM_FLOP replaces the SRAM by 128 x 16 flip-flops"
+     ],
+     "light": "img/01_concepts/architecture.light.png",
+     "dark": "img/01_concepts/architecture.dark.png",
+     "width": 1920,
+     "height": 3792,
+     "sources": [
+      {
+       "path": "src/tt_um_notcleo_jspe.v",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/src/tt_um_notcleo_jspe.v"
+      },
+      {
+       "path": "src/jspe_engine.v",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/src/jspe_engine.v"
+      },
+      {
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+      }
+     ]
+    },
     {
      "id": "four_cases",
      "title": "When Cleo helps: hard IP and physical interface present or missing",
@@ -98,6 +125,32 @@
       {
        "path": "docs/ETHERNET_PMOD.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ETHERNET_PMOD.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "physical",
+   "title": "Physical design",
+   "items": [
+    {
+     "id": "layout_map",
+     "title": "Labelled layout: where each block sits",
+     "description": "The GDS picture of the die with the area of each block outlined, computed from the placed cells of the final layout. The labels give the block's name and cell count; the band on the top edge shows where the pins are.",
+     "bullets": [],
+     "light": "img/layout/layout_map.light.png",
+     "dark": "img/layout/layout_map.dark.png",
+     "width": 1800,
+     "height": 856,
+     "sources": [
+      {
+       "path": "scripts/layout_map.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/layout_map.py"
+      },
+      {
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
       }
      ]
     }
@@ -447,6 +500,36 @@
       {
        "path": "src/jspe_eth_rx.v",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/src/jspe_eth_rx.v"
+      }
+     ]
+    },
+    {
+     "id": "ethernet_10baset",
+     "title": "10BASE-T on Cleo: transmit is a program, receive has dedicated RTL",
+     "description": "Transmit and receive in one picture: a program on one engine sends frames from memory, four small receive blocks (the only protocol-specific RTL on the chip) store frames in a ring, and a Pmod carries only analog parts. Simulation only; the Pmod is not built.",
+     "bullets": [
+      "Not drawn: The arbiter between the memory and its users (host link first, then receiver, then feeder), the output flip-flops of the pads, and the loopback from TXP to the receiver for tests"
+     ],
+     "light": "img/03_protocols/ethernet_10baset.light.png",
+     "dark": "img/03_protocols/ethernet_10baset.dark.png",
+     "width": 2192,
+     "height": 3132,
+     "sources": [
+      {
+       "path": "src/jspe_eth_rx.v",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/src/jspe_eth_rx.v"
+      },
+      {
+       "path": "src/jspe_eth_dpll.v",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/src/jspe_eth_dpll.v"
+      },
+      {
+       "path": "docs/spec/programs/eth_tx.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/eth_tx.s"
+      },
+      {
+       "path": "docs/ETHERNET_PMOD.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ETHERNET_PMOD.md"
       }
      ]
     },
