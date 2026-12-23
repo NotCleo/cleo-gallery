@@ -1,5 +1,5 @@
 {
- "count": 60,
+ "count": 59,
  "sections": [
   {
    "key": "concepts",
@@ -113,13 +113,13 @@
      "description": "",
      "bullets": [
       "Per protocol: Three things change: the program (.s file and -D options), the pads (PAD owner, pin, open drain, invert) and the external parts (docs/spec/PINS.md section 5).",
-      "Which program: Every program and its pads: the index under Protocols in DIAGRAMS.md (131 rows of docs/PROGRAMS_BY_PROTOCOL.md).",
-      "Status: All programs run in simulation (ISS, RTL); 11 functions ran on an Arty S7-25 FPGA board; nothing has run on silicon."
+      "Which program: Every program and its pads: the index under Protocols in DIAGRAMS.md (130 rows of docs/PROGRAMS_BY_PROTOCOL.md).",
+      "Status: All programs run in simulation (ISS, RTL); nothing has run on silicon."
      ],
      "light": "img/03_protocols/how_a_protocol_runs.light.png",
      "dark": "img/03_protocols/how_a_protocol_runs.dark.png",
      "width": 1920,
-     "height": 2704,
+     "height": 2668,
      "sources": [
       {
        "path": "docs/ARCHITECTURE.md",
@@ -132,10 +132,6 @@
       {
        "path": "docs/PROGRAMS_BY_PROTOCOL.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS_BY_PROTOCOL.md"
-      },
-      {
-       "path": "docs/FPGA_MANUAL_ARTY_S7.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/FPGA_MANUAL_ARTY_S7.md"
       },
       {
        "path": "docs/PROGRAMS.md",
@@ -634,8 +630,8 @@
      "description": "",
      "bullets": [
       "Per-image regions: Below MEM_DATA = 422, sized by -D TOP and the options: i2c_eeprom 158–421, spi_flash 277–421, 10BASE-T RX ring 294–421, spi_mwt 320–383, i2c_regs 358–421, eth_tx.s frame buffer FBUF; the assembler rejects overlaps.",
-      "Programs: Index rows drawn here: uart_echo, lin_resp, spi_3wt, spi_mwt, spi_flash, i2c_eeprom, i2c_regs, mii_tx, mdio_phy, swd_dp, em4100.",
-      "Status: Simulation (ISS, RTL); uart_echo ran on the Arty S7-25 FPGA board; nothing on silicon."
+      "Programs: Index rows drawn here: lin_resp, spi_3wt, spi_mwt, spi_flash, i2c_eeprom, i2c_regs, mii_tx, mdio_phy, swd_dp, em4100.",
+      "Status: Simulation (ISS, RTL); nothing on silicon."
      ],
      "light": "img/03_protocols/memory_data.light.png",
      "dark": "img/03_protocols/memory_data.dark.png",
@@ -669,10 +665,6 @@
       {
        "path": "docs/spec/programs/rx_ring.inc",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/rx_ring.inc"
-      },
-      {
-       "path": "fpga/programs/uart_echo.s",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/fpga/programs/uart_echo.s"
       },
       {
        "path": "docs/PROGRAMS.md",
@@ -718,10 +710,6 @@
       {
        "path": "docs/PROGRAMS_BY_PROTOCOL.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS_BY_PROTOCOL.md"
-      },
-      {
-       "path": "docs/FPGA_MANUAL_ARTY_S7.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/FPGA_MANUAL_ARTY_S7.md"
       }
      ]
     },
@@ -1646,34 +1634,6 @@
      ]
     },
     {
-     "id": "v23_fpga",
-     "title": "23 · FPGA board run: the frozen RTL on an Arty S7-25 with real pins",
-     "description": "",
-     "bullets": [
-      "Who: Reported by a team member on 2026-12-18: one Arty S7-25 at 50 MHz; the manual's \"expected\" values come from simulation.",
-      "Proves: The frozen RTL works in real hardware: real pins, the real host protocol, signals that standard decoders accept.",
-      "Does not prove: The chip's speed, power or pads (different technology), the SRAM macro (the FPGA has its own memory), Ethernet or USB on a cable, the Arty A7-100T."
-     ],
-     "light": "img/04_verification/v23_fpga.light.png",
-     "dark": "img/04_verification/v23_fpga.dark.png",
-     "width": 1920,
-     "height": 1668,
-     "sources": [
-      {
-       "path": "docs/FPGA_MANUAL_ARTY_S7.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/FPGA_MANUAL_ARTY_S7.md"
-      },
-      {
-       "path": "fpga/handover/arty_s7_25/SHA256SUMS",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/fpga/handover/arty_s7_25/SHA256SUMS"
-      },
-      {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
-      }
-     ]
-    },
-    {
      "id": "v24_overview",
      "title": "24 · Every method, by the layer it checks",
      "description": "",
@@ -1684,7 +1644,7 @@
      "light": "img/04_verification/v24_overview.light.png",
      "dark": "img/04_verification/v24_overview.dark.png",
      "width": 1920,
-     "height": 2912,
+     "height": 2804,
      "sources": [
       {
        "path": "docs/VERIFICATION.md",
