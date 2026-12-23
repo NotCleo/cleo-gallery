@@ -44,6 +44,11 @@
   figure .desc { margin: 0 0 6px; color: var(--muted); max-width: 80ch; }
   figure ul.desc { padding-left: 20px; margin: 4px 0 10px; }
   figure ul.desc li { margin: 3px 0; }
+  figure ul.modes { font-size: 14px; }
+  figure details { margin: 0 0 10px; }
+  figure summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+  figure .pic + .pic { margin-top: 14px; }
+  .lead { color: var(--muted); max-width: 80ch; }
   figure .links { font-size: 14px; margin: 0 0 14px; }
   figure .links a { margin-right: 16px; display: inline-block; }
   figure .links a.back { display: none; }
@@ -68,7 +73,7 @@
 <div class="wrap">
   <header>
     <h1>Cleo diagram gallery</h1>
-    <p>Numbered flow diagrams of Cleo, a programmable protocol emulator chip: blocks, arrows and numbered steps on the arrows. The theme follows your system's light or dark setting; click a diagram to open it full size.</p>
+    <p>Numbered flow diagrams of Cleo, a programmable protocol emulator chip: blocks, arrows and numbered steps on the arrows. The theme follows your system's light or dark setting; click a diagram to open it full size. Simulated <a href="#waveforms">waveforms</a> of every protocol follow the diagrams.</p>
     <p id="meta"></p>
     <section id="history" class="video">
       <h2>Project history</h2>
@@ -95,7 +100,37 @@ const fitIndex = () => { idx.open = !narrow.matches; };
 fitIndex();
 narrow.addEventListener("change", fitIndex);
 
-fetch("manifest.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(m => {
+const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
+const PROGS = "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/";
+function waveforms(waves, index, gallery, links) {
+  const sec = el("section", { id: "waveforms" }, el("h2", { textContent: "Waveforms" }),
+    el("p", { className: "lead", textContent: "Simulation: pads of the chip from the instruction-set simulator (ISS), drawn with Surfer. " +
+      "First panel of each protocol: reset, program load over the host link and the first traffic, with long stretches cut out. Then one panel per mode, " +
+      "time counted from the start of the panel. The name after the protocol is the scenario in " },
+      el("a", { href: "https://github.com/NotCleo/JS-PE/blob/main/docs/CYCLES.md", textContent: "CYCLES.md" }), ", which has the measured clock counts."));
+  index.append(el("h2", {}, el("a", { href: "#waveforms", textContent: "Waveforms" })));
+  let last = "";
+  const ol = el("ol");
+  for (const w of waves) {
+    const id = "wave-" + w.slug, a = el("a", { href: "#" + id, textContent: w.title });
+    links.set(id, a);
+    ol.append(el("li", {}, a));
+    if (w.section !== last) sec.append(el("p", { className: "lead" }, el("strong", { textContent: w.section })));
+    last = w.section;
+    const l = el("div", { className: "links" }, ...w.programs.map(p => el("a", { href: PROGS + p + ".s", textContent: "program: " + p + ".s" })),
+      el("a", { href: "#index-top", className: "back", textContent: "Back to index" }));
+    const fig = el("figure", { id }, el("h3", { textContent: w.title }), l,
+      el("details", { open: w.modes.length <= 6 }, el("summary", { textContent: w.modes.length + (w.modes.length > 1 ? " modes" : " mode") }),
+        el("ul", { className: "desc modes" }, ...w.modes.map(x => el("li", { textContent: x.text })))));
+    w.images.forEach((p, k) => fig.append(el("a", { className: "pic", title: "Open full size", href: p.file },
+      el("img", { src: p.file, alt: `${w.title}, waveforms${w.images.length > 1 ? " " + (k + 1) : ""}`, width: p.w, height: p.h, loading: "lazy", decoding: "async" }))));
+    sec.append(fig);
+  }
+  index.append(ol);
+  gallery.append(sec);
+}
+
+Promise.all([getJson("manifest.json"), getJson("waves/waves.json")]).then(([m, waves]) => {
   const index = document.getElementById("index"), gallery = document.getElementById("gallery");
   gallery.replaceChildren();
   document.getElementById("meta").append(`${m.count} diagrams, more being added. Source: `,
@@ -133,6 +168,7 @@ fetch("manifest.json").then(r => { if (!r.ok) throw new Error(r.status); return 
     index.append(ol);
     gallery.append(sec);
   }
+  waveforms(waves, index, gallery, links);
   const fitPics = () => pics.forEach(([a, d]) => { a.href = dark.matches ? d.dark : d.light; });
   fitPics();
   dark.addEventListener("change", fitPics);
@@ -148,7 +184,7 @@ fetch("manifest.json").then(r => { if (!r.ok) throw new Error(r.status); return 
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }).catch(err => {
   document.getElementById("gallery").replaceChildren(el("p", { className: "note",
-    textContent: "Could not load manifest.json (" + err.message + "). Open the page over http, e.g. python3 -m http.server." }));
+    textContent: "Could not load the lists (" + err.message + "). Open the page over http, e.g. python3 -m http.server." }));
 });
 </script>
 </body>

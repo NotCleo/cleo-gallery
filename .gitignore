@@ -1,1 +1,3 @@
 build/
+waves/tmp/
+__pycache__/

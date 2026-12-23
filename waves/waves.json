@@ -1,0 +1,3604 @@
+[
+ {
+  "slug": "uart-transmitter",
+  "section": "Core protocols",
+  "title": "UART transmitter",
+  "programs": [
+   "uart_tx",
+   "uart_rx",
+   "uart_gap"
+  ],
+  "images": [
+   {
+    "file": "waves/img/uart-transmitter-1.png",
+    "w": 1275,
+    "h": 2365,
+    "modes": [
+     "uart-tx-8n1-1m",
+     "uart-tx-8n1-1m",
+     "uart-tx-8n1-115200",
+     "uart-tx-8n1-921600",
+     "uart-tx-8n1-300",
+     "uart-tx-8n1-4m5",
+     "uart-tx-5bit",
+     "uart-tx-6bit",
+     "uart-tx-7bit",
+     "uart-tx-9bit",
+     "uart-tx-even"
+    ]
+   },
+   {
+    "file": "waves/img/uart-transmitter-2.png",
+    "w": 1275,
+    "h": 2188,
+    "modes": [
+     "uart-tx-odd",
+     "uart-tx-mark",
+     "uart-tx-space",
+     "uart-tx-stop1.5",
+     "uart-tx-stop2",
+     "uart-tx-inv",
+     "uart-tx-msb",
+     "uart-tx-cts",
+     "midi",
+     "sbus"
+    ]
+   }
+  ],
+  "startup": "uart-tx-8n1-1m",
+  "modes": [
+   {
+    "id": "uart-tx-8n1-1m",
+    "text": "uart-tx-8n1-1m, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-8n1-115200",
+    "text": "uart-tx-8n1-115200, BAUD=115200, Bit 434 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-8n1-921600",
+    "text": "uart-tx-8n1-921600, BAUD=921600, Bit 54 to 55 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-8n1-300",
+    "text": "uart-tx-8n1-300, BAUD=300, Bit 166656 to 166672 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-8n1-4m5",
+    "text": "uart-tx-8n1-4m5, BAUD=4500000, Bit 11 to 12 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-5bit",
+    "text": "uart-tx-5bit, DBITS=5, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-6bit",
+    "text": "uart-tx-6bit, DBITS=6, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-7bit",
+    "text": "uart-tx-7bit, DBITS=7, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-9bit",
+    "text": "uart-tx-9bit, DBITS=9, Bit 50 to 64 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-even",
+    "text": "uart-tx-even, PARITY=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-odd",
+    "text": "uart-tx-odd, PARITY=2, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-mark",
+    "text": "uart-tx-mark, PARITY=3, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-space",
+    "text": "uart-tx-space, PARITY=4, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-stop1.5",
+    "text": "uart-tx-stop1.5, STOP15=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-stop2",
+    "text": "uart-tx-stop2, STOP2=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-inv",
+    "text": "uart-tx-inv, INV=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-msb",
+    "text": "uart-tx-msb, MSB=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "uart-tx-cts",
+    "text": "uart-tx-cts, CTS=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "midi",
+    "text": "midi, uart_tx.s:BAUD=31250 uart_rx.s:BAUD=31250, Bit 1600 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "sbus",
+    "text": "sbus, uart_tx.s:BAUD=100000 uart_tx.s:PARITY=1 uart_tx.s:STOP2=1 uart_tx.s:INV=1 uart_gap.s:BAUD=100000 uart_gap.s:PARITY=1 uart_gap.s:STOP2=1 uart_gap.s:INV=1 uart_gap.s:IDLEB=20 uart_gap.s:ENG=1, Bit 500 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx",
+     "uart_gap"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "uart-receiver",
+  "section": "Core protocols",
+  "title": "UART receiver",
+  "programs": [
+   "uart_rx",
+   "autobaud",
+   "uart_mon",
+   "uart_gap",
+   "uart_brk",
+   "uart_md",
+   "uart_maj"
+  ],
+  "images": [
+   {
+    "file": "waves/img/uart-receiver-1.png",
+    "w": 1275,
+    "h": 2145,
+    "modes": [
+     "uart-rx-8n1-1m",
+     "uart-rx-8n1-1m",
+     "uart-rx-8n1-115200",
+     "uart-rx-8n1-921600",
+     "uart-rx-8n1-3m",
+     "uart-rx-5bit",
+     "uart-rx-6bit",
+     "uart-rx-7bit",
+     "uart-rx-9bit",
+     "uart-rx-even",
+     "uart-rx-odd"
+    ]
+   },
+   {
+    "file": "waves/img/uart-receiver-2.png",
+    "w": 1275,
+    "h": 2205,
+    "modes": [
+     "uart-rx-mark",
+     "uart-rx-space",
+     "uart-rx-inv",
+     "uart-rx-msb",
+     "uart-rx-rts",
+     "uart-rx-stop2",
+     "autobaud-9600",
+     "autobaud-115200",
+     "autobaud-1000000",
+     "uart-mon-ts0",
+     "uart-mon-ts1"
+    ]
+   },
+   {
+    "file": "waves/img/uart-receiver-3.png",
+    "w": 1275,
+    "h": 1775,
+    "modes": [
+     "uart-mon-ts2",
+     "uart-gap-idle",
+     "uart-gap-modbus",
+     "uart-brk",
+     "uart-brk-even",
+     "multidrop-rx",
+     "uart-maj-500k",
+     "uart-maj-even",
+     "swo-nrz"
+    ]
+   }
+  ],
+  "startup": "uart-rx-8n1-1m",
+  "modes": [
+   {
+    "id": "uart-rx-8n1-1m",
+    "text": "uart-rx-8n1-1m, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-8n1-115200",
+    "text": "uart-rx-8n1-115200, BAUD=115200, Bit 434 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-8n1-921600",
+    "text": "uart-rx-8n1-921600, BAUD=921600, Bit 54 to 55 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-8n1-3m",
+    "text": "uart-rx-8n1-3m, BAUD=3000000, Bit 16 to 17 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-5bit",
+    "text": "uart-rx-5bit, DBITS=5, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-6bit",
+    "text": "uart-rx-6bit, DBITS=6, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-7bit",
+    "text": "uart-rx-7bit, DBITS=7, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-9bit",
+    "text": "uart-rx-9bit, DBITS=9, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-even",
+    "text": "uart-rx-even, PARITY=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-odd",
+    "text": "uart-rx-odd, PARITY=2, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-mark",
+    "text": "uart-rx-mark, PARITY=3, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-space",
+    "text": "uart-rx-space, PARITY=4, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-inv",
+    "text": "uart-rx-inv, INV=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-msb",
+    "text": "uart-rx-msb, MSB=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-rts",
+    "text": "uart-rx-rts, RTS=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "uart-rx-stop2",
+    "text": "uart-rx-stop2, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "autobaud-9600",
+    "text": "autobaud-9600, Bit in the run 5208 to 5608 clocks, 50 MHz clock",
+    "programs": [
+     "autobaud"
+    ]
+   },
+   {
+    "id": "autobaud-115200",
+    "text": "autobaud-115200, Bit in the run 434 clocks, 50 MHz clock",
+    "programs": [
+     "autobaud"
+    ]
+   },
+   {
+    "id": "autobaud-1000000",
+    "text": "autobaud-1000000, Bit in the run 50 clocks, 50 MHz clock",
+    "programs": [
+     "autobaud"
+    ]
+   },
+   {
+    "id": "uart-mon-ts0",
+    "text": "uart-mon-ts0, Bit, line A 434 clocks, 50 MHz clock",
+    "programs": [
+     "uart_mon"
+    ]
+   },
+   {
+    "id": "uart-mon-ts1",
+    "text": "uart-mon-ts1, TS=1, Bit, line A 434 to 435 clocks, 50 MHz clock",
+    "programs": [
+     "uart_mon"
+    ]
+   },
+   {
+    "id": "uart-mon-ts2",
+    "text": "uart-mon-ts2, TS=2, Bit, line A 434 clocks, 50 MHz clock",
+    "programs": [
+     "uart_mon"
+    ]
+   },
+   {
+    "id": "uart-gap-idle",
+    "text": "uart-gap-idle, BAUD=1000000 IDLEB=20, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_gap"
+    ]
+   },
+   {
+    "id": "uart-gap-modbus",
+    "text": "uart-gap-modbus, BAUD=1000000 MODBUS=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_gap"
+    ]
+   },
+   {
+    "id": "uart-brk",
+    "text": "uart-brk, BAUD=250000, Bit 200 clocks, 50 MHz clock",
+    "programs": [
+     "uart_brk"
+    ]
+   },
+   {
+    "id": "uart-brk-even",
+    "text": "uart-brk-even, BAUD=250000 PARITY=1, Bit 200 clocks, 50 MHz clock",
+    "programs": [
+     "uart_brk"
+    ]
+   },
+   {
+    "id": "multidrop-rx",
+    "text": "multidrop-rx, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_md"
+    ]
+   },
+   {
+    "id": "uart-maj-500k",
+    "text": "uart-maj-500k, BAUD=500000, Bit 100 clocks, 50 MHz clock",
+    "programs": [
+     "uart_maj"
+    ]
+   },
+   {
+    "id": "uart-maj-even",
+    "text": "uart-maj-even, BAUD=500000 PARITY=1, Bit 100 clocks, 50 MHz clock",
+    "programs": [
+     "uart_maj"
+    ]
+   },
+   {
+    "id": "swo-nrz",
+    "text": "swo-nrz, BAUD=3125000, Bit 16 to 17 clocks, 50 MHz clock",
+    "programs": [
+     "uart_rx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "spi-controller",
+  "section": "Core protocols",
+  "title": "SPI controller",
+  "programs": [
+   "spi_ctrl"
+  ],
+  "images": [
+   {
+    "file": "waves/img/spi-controller.png",
+    "w": 1275,
+    "h": 3635,
+    "modes": [
+     "spi-ctrl-mode0",
+     "spi-ctrl-mode0",
+     "spi-ctrl-mode1",
+     "spi-ctrl-mode2",
+     "spi-ctrl-mode3",
+     "spi-ctrl-5m",
+     "spi-ctrl-1m",
+     "spi-ctrl-lsb",
+     "spi-ctrl-wl4",
+     "spi-ctrl-wl16",
+     "spi-ctrl-cshi",
+     "spi-ctrl-ncs2",
+     "spi-ctrl-ncs4",
+     "max7219"
+    ]
+   }
+  ],
+  "startup": "spi-ctrl-mode0",
+  "modes": [
+   {
+    "id": "spi-ctrl-mode0",
+    "text": "spi-ctrl-mode0, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-mode1",
+    "text": "spi-ctrl-mode1, CPHA=1, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-mode2",
+    "text": "spi-ctrl-mode2, CPOL=1, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-mode3",
+    "text": "spi-ctrl-mode3, CPHA=1 CPOL=1, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-5m",
+    "text": "spi-ctrl-5m, BIT=10, SCK period 10 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-1m",
+    "text": "spi-ctrl-1m, BIT=50, SCK period 50 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-lsb",
+    "text": "spi-ctrl-lsb, LSB=1, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-wl4",
+    "text": "spi-ctrl-wl4, WL=4, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-wl16",
+    "text": "spi-ctrl-wl16, WL=16, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-cshi",
+    "text": "spi-ctrl-cshi, CSHI=1, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-ncs2",
+    "text": "spi-ctrl-ncs2, NCS=2, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "spi-ctrl-ncs4",
+    "text": "spi-ctrl-ncs4, NCS=4, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "max7219",
+    "text": "max7219, WL=16, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "spi-target-and-monitor",
+  "section": "Core protocols",
+  "title": "SPI target and monitor",
+  "programs": [
+   "spi_tgt",
+   "spi_mon",
+   "spi_chain",
+   "spi_wtgt"
+  ],
+  "images": [
+   {
+    "file": "waves/img/spi-target-and-monitor.png",
+    "w": 1275,
+    "h": 3556,
+    "modes": [
+     "spi-tgt-mode0",
+     "spi-tgt-mode0",
+     "spi-tgt-mode1",
+     "spi-tgt-mode2",
+     "spi-tgt-mode3",
+     "spi-tgt-cshi",
+     "spi-mon-mode0",
+     "spi-mon-mode1",
+     "spi-mon-mode2",
+     "spi-mon-mode3",
+     "spi-mon-ts",
+     "spi-chain",
+     "spi-word-24",
+     "spi-word-32"
+    ]
+   }
+  ],
+  "startup": "spi-tgt-mode0",
+  "modes": [
+   {
+    "id": "spi-tgt-mode0",
+    "text": "spi-tgt-mode0, SCK period in the run 50 clocks, 50 MHz clock",
+    "programs": [
+     "spi_tgt"
+    ]
+   },
+   {
+    "id": "spi-tgt-mode1",
+    "text": "spi-tgt-mode1, MODE12=1, SCK period in the run 50 clocks, 50 MHz clock",
+    "programs": [
+     "spi_tgt"
+    ]
+   },
+   {
+    "id": "spi-tgt-mode2",
+    "text": "spi-tgt-mode2, MODE12=1, SCK period in the run 50 clocks, 50 MHz clock",
+    "programs": [
+     "spi_tgt"
+    ]
+   },
+   {
+    "id": "spi-tgt-mode3",
+    "text": "spi-tgt-mode3, SCK period in the run 50 clocks, 50 MHz clock",
+    "programs": [
+     "spi_tgt"
+    ]
+   },
+   {
+    "id": "spi-tgt-cshi",
+    "text": "spi-tgt-cshi, CSHI=1, SCK period in the run 25 clocks, 50 MHz clock",
+    "programs": [
+     "spi_tgt"
+    ]
+   },
+   {
+    "id": "spi-mon-mode0",
+    "text": "spi-mon-mode0, SCK period in the run 12 to 13 clocks, 50 MHz clock",
+    "programs": [
+     "spi_mon"
+    ]
+   },
+   {
+    "id": "spi-mon-mode1",
+    "text": "spi-mon-mode1, MODE12=1, SCK period in the run 12 to 13 clocks, 50 MHz clock",
+    "programs": [
+     "spi_mon"
+    ]
+   },
+   {
+    "id": "spi-mon-mode2",
+    "text": "spi-mon-mode2, MODE12=1, SCK period in the run 12 to 13 clocks, 50 MHz clock",
+    "programs": [
+     "spi_mon"
+    ]
+   },
+   {
+    "id": "spi-mon-mode3",
+    "text": "spi-mon-mode3, SCK period in the run 12 to 13 clocks, 50 MHz clock",
+    "programs": [
+     "spi_mon"
+    ]
+   },
+   {
+    "id": "spi-mon-ts",
+    "text": "spi-mon-ts, TS=1, SCK period in the run 28 clocks, 50 MHz clock",
+    "programs": [
+     "spi_mon"
+    ]
+   },
+   {
+    "id": "spi-chain",
+    "text": "spi-chain, SCK period in the run 25 clocks, 50 MHz clock",
+    "programs": [
+     "spi_chain"
+    ]
+   },
+   {
+    "id": "spi-word-24",
+    "text": "spi-word-24, BITS=24, SCK period in the run 12 clocks, 50 MHz clock",
+    "programs": [
+     "spi_wtgt"
+    ]
+   },
+   {
+    "id": "spi-word-32",
+    "text": "spi-word-32, BITS=32, SCK period in the run 10 clocks, 50 MHz clock",
+    "programs": [
+     "spi_wtgt"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "i2c-controller",
+  "section": "Core protocols",
+  "title": "I2C controller",
+  "programs": [
+   "i2c_ctrl",
+   "i2c_mc",
+   "i2c_busw",
+   "i2c_pec"
+  ],
+  "images": [
+   {
+    "file": "waves/img/i2c-controller.png",
+    "w": 1275,
+    "h": 2150,
+    "modes": [
+     "i2c-ctrl-400k",
+     "i2c-ctrl-400k",
+     "i2c-ctrl-100k",
+     "i2c-ctrl-10bit",
+     "i2c-ctrl-stretch",
+     "i2c-ctrl-recov",
+     "i2c-mc-400k",
+     "i2c-mc-100k",
+     "smbus-pec-100k",
+     "smbus-pec-400k"
+    ]
+   }
+  ],
+  "startup": "i2c-ctrl-400k",
+  "modes": [
+   {
+    "id": "i2c-ctrl-400k",
+    "text": "i2c-ctrl-400k, SCL low, inside a byte 93 to 109 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_ctrl"
+    ]
+   },
+   {
+    "id": "i2c-ctrl-100k",
+    "text": "i2c-ctrl-100k, TLOW=242 THIGH=240, SCL low, inside a byte 313 to 373 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_ctrl"
+    ]
+   },
+   {
+    "id": "i2c-ctrl-10bit",
+    "text": "i2c-ctrl-10bit, SCL low, inside a byte 109 to 145 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_ctrl"
+    ]
+   },
+   {
+    "id": "i2c-ctrl-stretch",
+    "text": "i2c-ctrl-stretch, SCL low, inside a byte 92 to 109 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_ctrl"
+    ]
+   },
+   {
+    "id": "i2c-ctrl-recov",
+    "text": "i2c-ctrl-recov, RECOV=1, SCL low, inside a byte 96 to 108 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_ctrl"
+    ]
+   },
+   {
+    "id": "i2c-mc-400k",
+    "text": "i2c-mc-400k, i2c_busw.s:ENG=3, SCL low, inside a byte 80 to 109 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_mc",
+     "i2c_busw"
+    ]
+   },
+   {
+    "id": "i2c-mc-100k",
+    "text": "i2c-mc-100k, i2c_mc.s:TLOW=242 i2c_mc.s:THIGH=240 i2c_busw.s:ENG=3, SCL low, inside a byte 290 to 417 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_mc",
+     "i2c_busw"
+    ]
+   },
+   {
+    "id": "smbus-pec-100k",
+    "text": "smbus-pec-100k, SCL low, inside a byte 317 to 433 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_pec"
+    ]
+   },
+   {
+    "id": "smbus-pec-400k",
+    "text": "smbus-pec-400k, TLOW=72 THIGH=32, SCL low, inside a byte 97 to 123 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_pec"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "i2c-target-and-monitor",
+  "section": "Core protocols",
+  "title": "I2C target and monitor",
+  "programs": [
+   "i2c_tgt",
+   "i2c_mon",
+   "i2c_eeprom",
+   "i2c_regs"
+  ],
+  "images": [
+   {
+    "file": "waves/img/i2c-target-and-monitor.png",
+    "w": 1275,
+    "h": 2365,
+    "modes": [
+     "i2c-tgt-400k",
+     "i2c-tgt-400k",
+     "i2c-tgt-ten",
+     "i2c-tgt-gc",
+     "i2c-tgt-pec",
+     "i2c-tgt-100k",
+     "i2c-mon-100k",
+     "i2c-mon-400k",
+     "i2c-mon-1000k",
+     "i2c-eeprom",
+     "i2c-regs"
+    ]
+   }
+  ],
+  "startup": "i2c-tgt-400k",
+  "modes": [
+   {
+    "id": "i2c-tgt-400k",
+    "text": "i2c-tgt-400k, SCL period in the run 93 to 126 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_tgt"
+    ]
+   },
+   {
+    "id": "i2c-tgt-ten",
+    "text": "i2c-tgt-ten, TEN=1, SCL period in the run 93 to 126 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_tgt"
+    ]
+   },
+   {
+    "id": "i2c-tgt-gc",
+    "text": "i2c-tgt-gc, GC=1, SCL period in the run 93 to 126 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_tgt"
+    ]
+   },
+   {
+    "id": "i2c-tgt-pec",
+    "text": "i2c-tgt-pec, PEC=1, SCL period in the run 93 to 132 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_tgt"
+    ]
+   },
+   {
+    "id": "i2c-tgt-100k",
+    "text": "i2c-tgt-100k, SCL period in the run 371 to 501 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_tgt"
+    ]
+   },
+   {
+    "id": "i2c-mon-100k",
+    "text": "i2c-mon-100k, RATE=100000, SCL period in the run 371 to 501 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_mon"
+    ]
+   },
+   {
+    "id": "i2c-mon-400k",
+    "text": "i2c-mon-400k, RATE=400000, SCL period in the run 121 to 126 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_mon"
+    ]
+   },
+   {
+    "id": "i2c-mon-1000k",
+    "text": "i2c-mon-1000k, RATE=1000000, SCL period in the run 26 to 39 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_mon"
+    ]
+   },
+   {
+    "id": "i2c-eeprom",
+    "text": "i2c-eeprom, SCL period in the run 78 to 111 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_eeprom"
+    ]
+   },
+   {
+    "id": "i2c-regs",
+    "text": "i2c-regs, SCL period in the run 111 to 176 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_regs"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "rs-485-lin-dmx512-modbus-profibus",
+  "section": "UART buses",
+  "title": "RS-485, LIN, DMX512, Modbus, PROFIBUS",
+  "programs": [
+   "uart_frm",
+   "lin_resp",
+   "uart_brk",
+   "uart_gap"
+  ],
+  "images": [
+   {
+    "file": "waves/img/rs-485-lin-dmx512-modbus-profibus.png",
+    "w": 1275,
+    "h": 1777,
+    "modes": [
+     "rs485-tx",
+     "rs485-tx",
+     "lin-resp-19200",
+     "lin-resp-125000",
+     "dmx512",
+     "modbus-rtu",
+     "lin-ctrl",
+     "profibus"
+    ]
+   }
+  ],
+  "startup": "rs485-tx",
+  "modes": [
+   {
+    "id": "rs485-tx",
+    "text": "rs485-tx, BAUD=1000000 LEAD=2 TAIL=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_frm"
+    ]
+   },
+   {
+    "id": "lin-resp-19200",
+    "text": "lin-resp-19200, BAUD=19200, Bit 2604 to 2605 clocks, 50 MHz clock",
+    "programs": [
+     "lin_resp"
+    ]
+   },
+   {
+    "id": "lin-resp-125000",
+    "text": "lin-resp-125000, BAUD=125000, Bit 400 clocks, 50 MHz clock",
+    "programs": [
+     "lin_resp"
+    ]
+   },
+   {
+    "id": "dmx512",
+    "text": "dmx512, uart_frm.s:BAUD=250000 uart_frm.s:STOP2=1 uart_frm.s:MAB=3 uart_brk.s:BAUD=250000 uart_brk.s:ENG=1, Bit 200 clocks, 50 MHz clock",
+    "programs": [
+     "uart_frm",
+     "uart_brk"
+    ]
+   },
+   {
+    "id": "modbus-rtu",
+    "text": "modbus-rtu, uart_frm.s:BAUD=1000000 uart_frm.s:CRC=1 uart_frm.s:PARITY=1 uart_frm.s:GAP=39 uart_gap.s:BAUD=1000000 uart_gap.s:MODBUS=1 uart_gap.s:PARITY=1 uart_gap.s:ENG=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_frm",
+     "uart_gap"
+    ]
+   },
+   {
+    "id": "lin-ctrl",
+    "text": "lin-ctrl, Bit 2604 to 2605 clocks, 50 MHz clock",
+    "programs": [
+     "uart_frm"
+    ]
+   },
+   {
+    "id": "profibus",
+    "text": "profibus, uart_frm.s:BAUD=1500000 uart_frm.s:PARITY=1 uart_frm.s:LEAD=34 uart_gap.s:BAUD=1500000 uart_gap.s:PARITY=1 uart_gap.s:MODBUS=1 uart_gap.s:C15=99 uart_gap.s:C35=990 uart_gap.s:ENG=1, Bit 33 to 34 clocks, 50 MHz clock",
+    "programs": [
+     "uart_frm",
+     "uart_gap"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "half-duplex-sdi-12-updi-iso-7816",
+  "section": "UART buses",
+  "title": "Half duplex, SDI-12, UPDI, ISO 7816",
+  "programs": [
+   "uart_hd",
+   "iso7816"
+  ],
+  "images": [
+   {
+    "file": "waves/img/half-duplex-sdi-12-updi-iso-7816.png",
+    "w": 1275,
+    "h": 1170,
+    "modes": [
+     "uart-hd-1m",
+     "uart-hd-1m",
+     "iso7816-direct",
+     "iso7816-inverse",
+     "sdi12-1200",
+     "updi-225k"
+    ]
+   }
+  ],
+  "startup": "uart-hd-1m",
+  "modes": [
+   {
+    "id": "uart-hd-1m",
+    "text": "uart-hd-1m, BAUD=1000000 PARITY=1, Bit 49 to 51 clocks, 50 MHz clock",
+    "programs": [
+     "uart_hd"
+    ]
+   },
+   {
+    "id": "iso7816-direct",
+    "text": "iso7816-direct, BAUD=500000, Bit 100 clocks, 50 MHz clock",
+    "programs": [
+     "iso7816"
+    ]
+   },
+   {
+    "id": "iso7816-inverse",
+    "text": "iso7816-inverse, BAUD=500000 INVC=1, Bit 100 clocks, 50 MHz clock",
+    "programs": [
+     "iso7816"
+    ]
+   },
+   {
+    "id": "sdi12-1200",
+    "text": "sdi12-1200, BAUD=1200 DBITS=7 PARITY=1 INV=1 OD=0 MARKB=10, Bit 41666 to 41667 clocks, 50 MHz clock",
+    "programs": [
+     "uart_hd"
+    ]
+   },
+   {
+    "id": "updi-225k",
+    "text": "updi-225k, BAUD=225000 PARITY=1 STOP2=1 BRKU=22, Bit 221 to 224 clocks, 50 MHz clock",
+    "programs": [
+     "uart_hd"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "irda",
+  "section": "UART buses",
+  "title": "IrDA",
+  "programs": [
+   "irda_tx",
+   "irda_rx"
+  ],
+  "images": [
+   {
+    "file": "waves/img/irda.png",
+    "w": 1275,
+    "h": 975,
+    "modes": [
+     "irda-tx-9600",
+     "irda-tx-9600",
+     "irda-rx-9600",
+     "irda-tx-115200",
+     "irda-rx-115200"
+    ]
+   }
+  ],
+  "startup": "irda-tx-9600",
+  "modes": [
+   {
+    "id": "irda-tx-9600",
+    "text": "irda-tx-9600, BAUD=9600, Pulse 977 to 978 clocks, 50 MHz clock",
+    "programs": [
+     "irda_tx"
+    ]
+   },
+   {
+    "id": "irda-rx-9600",
+    "text": "irda-rx-9600, BAUD=9600, Bit, pulse to next pulse 4816 to 5620 clocks, 50 MHz clock",
+    "programs": [
+     "irda_rx"
+    ]
+   },
+   {
+    "id": "irda-tx-115200",
+    "text": "irda-tx-115200, BAUD=115200, Pulse 81 to 82 clocks, 50 MHz clock",
+    "programs": [
+     "irda_tx"
+    ]
+   },
+   {
+    "id": "irda-rx-115200",
+    "text": "irda-rx-115200, BAUD=115200, Bit, pulse to next pulse 397 to 476 clocks, 50 MHz clock",
+    "programs": [
+     "irda_rx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "3-wire-and-dual-spi",
+  "section": "SPI variants",
+  "title": "3-wire and dual SPI",
+  "programs": [
+   "spi_hd",
+   "spi_dsmp",
+   "spi_3wt",
+   "qspi_smp"
+  ],
+  "images": [
+   {
+    "file": "waves/img/3-wire-and-dual-spi.png",
+    "w": 1275,
+    "h": 2520,
+    "modes": [
+     "spi-hd-mode0",
+     "spi-hd-mode0",
+     "spi-hd-mode1",
+     "spi-hd-mode2",
+     "spi-hd-mode3",
+     "spi-hd-ta2",
+     "spi-dual-read",
+     "spi-3wt",
+     "spi-3wt-nsm",
+     "qspi-read"
+    ]
+   }
+  ],
+  "startup": "spi-hd-mode0",
+  "modes": [
+   {
+    "id": "spi-hd-mode0",
+    "text": "spi-hd-mode0, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_hd"
+    ]
+   },
+   {
+    "id": "spi-hd-mode1",
+    "text": "spi-hd-mode1, CPHA=1, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_hd"
+    ]
+   },
+   {
+    "id": "spi-hd-mode2",
+    "text": "spi-hd-mode2, CPOL=1, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_hd"
+    ]
+   },
+   {
+    "id": "spi-hd-mode3",
+    "text": "spi-hd-mode3, CPHA=1 CPOL=1, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_hd"
+    ]
+   },
+   {
+    "id": "spi-hd-ta2",
+    "text": "spi-hd-ta2, TA=2, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_hd"
+    ]
+   },
+   {
+    "id": "spi-dual-read",
+    "text": "spi-dual-read, spi_hd.s:DUAL=1 spi_dsmp.s:ENG=1, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_hd",
+     "spi_dsmp"
+    ]
+   },
+   {
+    "id": "spi-3wt",
+    "text": "spi-3wt, SCK period in the run 27 clocks, 50 MHz clock",
+    "programs": [
+     "spi_3wt"
+    ]
+   },
+   {
+    "id": "spi-3wt-nsm",
+    "text": "spi-3wt-nsm, NSM=1, SCK period in the run 50 clocks, 50 MHz clock",
+    "programs": [
+     "spi_3wt"
+    ]
+   },
+   {
+    "id": "qspi-read",
+    "text": "qspi-read, spi_hd.s:DUAL=1, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_hd",
+     "qspi_smp"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "microwire",
+  "section": "SPI variants",
+  "title": "Microwire",
+  "programs": [
+   "spi_mw",
+   "spi_mwt"
+  ],
+  "images": [
+   {
+    "file": "waves/img/microwire.png",
+    "w": 1275,
+    "h": 1016,
+    "modes": [
+     "microwire-93c46",
+     "microwire-93c46",
+     "microwire-nsm",
+     "microwire-tgt"
+    ]
+   }
+  ],
+  "startup": "microwire-93c46",
+  "modes": [
+   {
+    "id": "microwire-93c46",
+    "text": "microwire-93c46, SK period 50 clocks, 50 MHz clock",
+    "programs": [
+     "spi_mw"
+    ]
+   },
+   {
+    "id": "microwire-nsm",
+    "text": "microwire-nsm, NSM=1, SK period 50 to 76 clocks, 50 MHz clock",
+    "programs": [
+     "spi_mw"
+    ]
+   },
+   {
+    "id": "microwire-tgt",
+    "text": "microwire-tgt, SCK period in the run 40 clocks, 50 MHz clock",
+    "programs": [
+     "spi_mwt"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ti-ssi",
+  "section": "SPI variants",
+  "title": "TI SSI",
+  "programs": [
+   "spi_ssi",
+   "spi_ssit"
+  ],
+  "images": [
+   {
+    "file": "waves/img/ti-ssi.png",
+    "w": 1275,
+    "h": 1270,
+    "modes": [
+     "ti-ssi-ctrl-wl8",
+     "ti-ssi-ctrl-wl8",
+     "ti-ssi-ctrl-wl16",
+     "ti-ssi-tgt",
+     "ti-ssi-tgt-rx"
+    ]
+   }
+  ],
+  "startup": "ti-ssi-ctrl-wl8",
+  "modes": [
+   {
+    "id": "ti-ssi-ctrl-wl8",
+    "text": "ti-ssi-ctrl-wl8, WL=8, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ssi"
+    ]
+   },
+   {
+    "id": "ti-ssi-ctrl-wl16",
+    "text": "ti-ssi-ctrl-wl16, WL=16, SCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ssi"
+    ]
+   },
+   {
+    "id": "ti-ssi-tgt",
+    "text": "ti-ssi-tgt, SCK period 25 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ssit"
+    ]
+   },
+   {
+    "id": "ti-ssi-tgt-rx",
+    "text": "ti-ssi-tgt-rx, TX=0, SCK period 40 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ssit"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "spi-flash-and-sd-card",
+  "section": "SPI variants",
+  "title": "SPI flash and SD card",
+  "programs": [
+   "spi_flash",
+   "sd_spi"
+  ],
+  "images": [
+   {
+    "file": "waves/img/spi-flash-and-sd-card.png",
+    "w": 1275,
+    "h": 1016,
+    "modes": [
+     "spi-flash",
+     "spi-flash",
+     "spi-flash-dual",
+     "sd-spi"
+    ]
+   }
+  ],
+  "startup": "spi-flash",
+  "modes": [
+   {
+    "id": "spi-flash",
+    "text": "spi-flash, SCK period in the run 40 clocks, 50 MHz clock",
+    "programs": [
+     "spi_flash"
+    ]
+   },
+   {
+    "id": "spi-flash-dual",
+    "text": "spi-flash-dual, DUAL=1, SCK period in the run 32 clocks, 50 MHz clock",
+    "programs": [
+     "spi_flash"
+    ]
+   },
+   {
+    "id": "sd-spi",
+    "text": "sd-spi, SCK period, fast phase 8 clocks, 50 MHz clock",
+    "programs": [
+     "sd_spi"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "uart-spi-and-i2c-bridges",
+  "section": "Bridges",
+  "title": "UART, SPI and I2C bridges",
+  "programs": [
+   "bridge_uart_spi",
+   "bridge_i2c_uart"
+  ],
+  "images": [
+   {
+    "file": "waves/img/uart-spi-and-i2c-bridges.png",
+    "w": 1275,
+    "h": 1484,
+    "modes": [
+     "bridge-uart-spi-14",
+     "bridge-uart-spi-14",
+     "bridge-uart-spi-50",
+     "bridge-uart-spi-434",
+     "bridge-i2c-uart-50",
+     "bridge-i2c-uart-434"
+    ]
+   }
+  ],
+  "startup": "bridge-uart-spi-14",
+  "modes": [
+   {
+    "id": "bridge-uart-spi-14",
+    "text": "bridge-uart-spi-14, UBIT=14 BIT=6, UART byte spacing in the run 140 clocks, 50 MHz clock",
+    "programs": [
+     "bridge_uart_spi"
+    ]
+   },
+   {
+    "id": "bridge-uart-spi-50",
+    "text": "bridge-uart-spi-50, UBIT=50 BIT=8, UART byte spacing in the run 500 clocks, 50 MHz clock",
+    "programs": [
+     "bridge_uart_spi"
+    ]
+   },
+   {
+    "id": "bridge-uart-spi-434",
+    "text": "bridge-uart-spi-434, UBIT=434 BIT=30, UART byte spacing in the run 4340 clocks, 50 MHz clock",
+    "programs": [
+     "bridge_uart_spi"
+    ]
+   },
+   {
+    "id": "bridge-i2c-uart-50",
+    "text": "bridge-i2c-uart-50, UBIT=50, SCL period in the run 126 to 186 clocks, 50 MHz clock",
+    "programs": [
+     "bridge_i2c_uart"
+    ]
+   },
+   {
+    "id": "bridge-i2c-uart-434",
+    "text": "bridge-i2c-uart-434, UBIT=434, SCL period in the run 93 to 126 clocks, 50 MHz clock",
+    "programs": [
+     "bridge_i2c_uart"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "usb-low-speed",
+  "section": "USB and Ethernet",
+  "title": "USB low speed",
+  "programs": [
+   "usb_ls",
+   "usb_hc",
+   "usb_sniff"
+  ],
+  "images": [
+   {
+    "file": "waves/img/usb-low-speed.png",
+    "w": 1275,
+    "h": 2030,
+    "modes": [
+     "usb-dev-in",
+     "usb-dev-in",
+     "usb-dev-out",
+     "usb-dev-setup",
+     "usb-dev-opts",
+     "usb-host-in",
+     "usb-host-out",
+     "usb-host-setup",
+     "usb-sniff"
+    ]
+   }
+  ],
+  "startup": "usb-dev-in",
+  "modes": [
+   {
+    "id": "usb-dev-in",
+    "text": "usb-dev-in, Bit 32 clocks, 48 MHz clock",
+    "programs": [
+     "usb_ls"
+    ]
+   },
+   {
+    "id": "usb-dev-out",
+    "text": "usb-dev-out, Bit 32 clocks, 48 MHz clock",
+    "programs": [
+     "usb_ls"
+    ]
+   },
+   {
+    "id": "usb-dev-setup",
+    "text": "usb-dev-setup, Bit 32 clocks, 48 MHz clock",
+    "programs": [
+     "usb_ls"
+    ]
+   },
+   {
+    "id": "usb-dev-opts",
+    "text": "usb-dev-opts, CRC5=1 RSTDET=1 PWR=1, Bit 32 clocks, 48 MHz clock",
+    "programs": [
+     "usb_ls"
+    ]
+   },
+   {
+    "id": "usb-host-in",
+    "text": "usb-host-in, Bit 32 clocks, 48 MHz clock",
+    "programs": [
+     "usb_hc"
+    ]
+   },
+   {
+    "id": "usb-host-out",
+    "text": "usb-host-out, Bit 32 clocks, 48 MHz clock",
+    "programs": [
+     "usb_hc"
+    ]
+   },
+   {
+    "id": "usb-host-setup",
+    "text": "usb-host-setup, Bit 32 clocks, 48 MHz clock",
+    "programs": [
+     "usb_hc"
+    ]
+   },
+   {
+    "id": "usb-sniff",
+    "text": "usb-sniff, Bit in the run 32 clocks, 48 MHz clock",
+    "programs": [
+     "usb_sniff"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "10base-t-ethernet",
+  "section": "USB and Ethernet",
+  "title": "10BASE-T Ethernet",
+  "programs": [
+   "eth_tx",
+   "lp_tx",
+   "lp_rx",
+   "mii_tx",
+   "crc32"
+  ],
+  "images": [
+   {
+    "file": "waves/img/10base-t-ethernet.png",
+    "w": 1275,
+    "h": 2188,
+    "modes": [
+     "eth-tx-40m",
+     "eth-tx-40m",
+     "eth-tx-20m",
+     "eth-rx",
+     "eth-nlp",
+     "eth-flp",
+     "eth-lp-rx",
+     "mii-tx",
+     "crc32",
+     "arp-udp-tx"
+    ]
+   }
+  ],
+  "startup": "eth-tx-40m",
+  "modes": [
+   {
+    "id": "eth-tx-40m",
+    "text": "eth-tx-40m, CLK_HZ=40000000, Half bit 2 clocks, 40 MHz clock",
+    "programs": [
+     "eth_tx"
+    ]
+   },
+   {
+    "id": "eth-tx-20m",
+    "text": "eth-tx-20m, Frame with preamble and end pulse 1160 clocks, 20 MHz clock",
+    "programs": [
+     "eth_tx"
+    ]
+   },
+   {
+    "id": "eth-rx",
+    "text": "eth-rx, [host: Ethernet RX block on], End of the start delimiter to the first 2 bytes in memory 64 to 65 clocks, 40 MHz clock",
+    "programs": [
+     "none"
+    ]
+   },
+   {
+    "id": "eth-nlp",
+    "text": "eth-nlp, Link pulse 5 clocks, 50 MHz clock",
+    "programs": [
+     "lp_tx"
+    ]
+   },
+   {
+    "id": "eth-flp",
+    "text": "eth-flp, Link pulse 5 clocks, 50 MHz clock",
+    "programs": [
+     "lp_tx"
+    ]
+   },
+   {
+    "id": "eth-lp-rx",
+    "text": "eth-lp-rx, Pulse spacing in the run 3125 to 6250 clocks, 50 MHz clock",
+    "programs": [
+     "lp_rx"
+    ]
+   },
+   {
+    "id": "mii-tx",
+    "text": "mii-tx, TX_CLK period in the run 20 clocks, 50 MHz clock",
+    "programs": [
+     "mii_tx"
+    ]
+   },
+   {
+    "id": "crc32",
+    "text": "crc32, Byte to next byte, FIFO full 4 to 2828 clocks, 50 MHz clock",
+    "programs": [
+     "crc32"
+    ]
+   },
+   {
+    "id": "arp-udp-tx",
+    "text": "arp-udp-tx, CLK_HZ=40000000, Half bit 2 clocks, 40 MHz clock",
+    "programs": [
+     "eth_tx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "mdio",
+  "section": "USB and Ethernet",
+  "title": "MDIO",
+  "programs": [
+   "mdio_ctrl",
+   "mdio_phy"
+  ],
+  "images": [
+   {
+    "file": "waves/img/mdio.png",
+    "w": 1275,
+    "h": 1075,
+    "modes": [
+     "mdio-ctrl-c22",
+     "mdio-ctrl-c22",
+     "mdio-ctrl-c45",
+     "mdio-phy-c22",
+     "mdio-phy-c45"
+    ]
+   }
+  ],
+  "startup": "mdio-ctrl-c22",
+  "modes": [
+   {
+    "id": "mdio-ctrl-c22",
+    "text": "mdio-ctrl-c22, MDC period 20 clocks, 50 MHz clock",
+    "programs": [
+     "mdio_ctrl"
+    ]
+   },
+   {
+    "id": "mdio-ctrl-c45",
+    "text": "mdio-ctrl-c45, MDC period 20 clocks, 50 MHz clock",
+    "programs": [
+     "mdio_ctrl"
+    ]
+   },
+   {
+    "id": "mdio-phy-c22",
+    "text": "mdio-phy-c22, MDC period 12 clocks, 50 MHz clock",
+    "programs": [
+     "mdio_phy"
+    ]
+   },
+   {
+    "id": "mdio-phy-c45",
+    "text": "mdio-phy-c45, C45=1, MDC period 20 clocks, 50 MHz clock",
+    "programs": [
+     "mdio_phy"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "can",
+  "section": "CAN",
+  "title": "CAN",
+  "programs": [
+   "can",
+   "can2b"
+  ],
+  "images": [
+   {
+    "file": "waves/img/can.png",
+    "w": 1275,
+    "h": 1970,
+    "modes": [
+     "can-2a-500k",
+     "can-legacy",
+     "can-2a-500k",
+     "can-2b-500k",
+     "can-1m",
+     "can-sjw",
+     "can-triple",
+     "can-xcvr",
+     "can-listen",
+     "can-fd-listen"
+    ]
+   }
+  ],
+  "startup": "can-2a-500k",
+  "modes": [
+   {
+    "id": "can-legacy",
+    "text": "can-legacy, Bit 99 to 113 clocks, 50 MHz clock",
+    "programs": [
+     "can"
+    ]
+   },
+   {
+    "id": "can-2a-500k",
+    "text": "can-2a-500k, Bit 99 to 101 clocks, 50 MHz clock",
+    "programs": [
+     "can2b"
+    ]
+   },
+   {
+    "id": "can-2b-500k",
+    "text": "can-2b-500k, Bit 99 to 101 clocks, 50 MHz clock",
+    "programs": [
+     "can2b"
+    ]
+   },
+   {
+    "id": "can-1m",
+    "text": "can-1m, BIT=50, Bit 43 to 59 clocks, 50 MHz clock",
+    "programs": [
+     "can2b"
+    ]
+   },
+   {
+    "id": "can-sjw",
+    "text": "can-sjw, SJW=12, Bit 98 to 108 clocks, 50 MHz clock",
+    "programs": [
+     "can2b"
+    ]
+   },
+   {
+    "id": "can-triple",
+    "text": "can-triple, TRIPLE=1, Bit 98 to 108 clocks, 50 MHz clock",
+    "programs": [
+     "can2b"
+    ]
+   },
+   {
+    "id": "can-xcvr",
+    "text": "can-xcvr, XCVR=1, Bit 98 to 100 clocks, 50 MHz clock",
+    "programs": [
+     "can2b"
+    ]
+   },
+   {
+    "id": "can-listen",
+    "text": "can-listen, LISTEN=1, Bit 100 clocks, 50 MHz clock",
+    "programs": [
+     "can2b"
+    ]
+   },
+   {
+    "id": "can-fd-listen",
+    "text": "can-fd-listen, LISTEN=1 FD=1, Bit 100 clocks, 50 MHz clock",
+    "programs": [
+     "can2b"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "jtag",
+  "section": "Debug and programming",
+  "title": "JTAG",
+  "programs": [
+   "jtag_ctrl",
+   "jtag_tap"
+  ],
+  "images": [
+   {
+    "file": "waves/img/jtag.png",
+    "w": 1275,
+    "h": 1036,
+    "modes": [
+     "jtag-ctrl-6m25",
+     "jtag-ctrl-6m25",
+     "jtag-ctrl-4m17",
+     "jtag-tap"
+    ]
+   }
+  ],
+  "startup": "jtag-ctrl-6m25",
+  "modes": [
+   {
+    "id": "jtag-ctrl-6m25",
+    "text": "jtag-ctrl-6m25, BIT=8 SMP=6, TCK period 8 clocks, 50 MHz clock",
+    "programs": [
+     "jtag_ctrl"
+    ]
+   },
+   {
+    "id": "jtag-ctrl-4m17",
+    "text": "jtag-ctrl-4m17, BIT=12 SMP=6, TCK period 12 clocks, 50 MHz clock",
+    "programs": [
+     "jtag_ctrl"
+    ]
+   },
+   {
+    "id": "jtag-tap",
+    "text": "jtag-tap, TCK period 50 clocks, 50 MHz clock",
+    "programs": [
+     "jtag_tap"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "swd-and-swo",
+  "section": "Debug and programming",
+  "title": "SWD and SWO",
+  "programs": [
+   "swd_host",
+   "swd_dp",
+   "swo_man"
+  ],
+  "images": [
+   {
+    "file": "waves/img/swd-and-swo.png",
+    "w": 1275,
+    "h": 1465,
+    "modes": [
+     "swd-host",
+     "swd-host",
+     "swd-host-8m3",
+     "swd-dp",
+     "swd-dp-mdrop",
+     "swo-man",
+     "swo-man-pol"
+    ]
+   }
+  ],
+  "startup": "swd-host",
+  "modes": [
+   {
+    "id": "swd-host",
+    "text": "swd-host, SWCLK period 10 clocks, 50 MHz clock",
+    "programs": [
+     "swd_host"
+    ]
+   },
+   {
+    "id": "swd-host-8m3",
+    "text": "swd-host-8m3, BIT=6 SMP=3, SWCLK period 6 clocks, 50 MHz clock",
+    "programs": [
+     "swd_host"
+    ]
+   },
+   {
+    "id": "swd-dp",
+    "text": "swd-dp, SWCLK period 48 clocks, 50 MHz clock",
+    "programs": [
+     "swd_dp"
+    ]
+   },
+   {
+    "id": "swd-dp-mdrop",
+    "text": "swd-dp-mdrop, MDROP=1, SWCLK period 100 to 110 clocks, 50 MHz clock",
+    "programs": [
+     "swd_dp"
+    ]
+   },
+   {
+    "id": "swo-man",
+    "text": "swo-man, Bit in the run 45 to 49 clocks, 50 MHz clock",
+    "programs": [
+     "swo_man"
+    ]
+   },
+   {
+    "id": "swo-man-pol",
+    "text": "swo-man-pol, POL=1, Bit in the run 50 clocks, 50 MHz clock",
+    "programs": [
+     "swo_man"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "swim",
+  "section": "Debug and programming",
+  "title": "SWIM",
+  "programs": [
+   "swim"
+  ],
+  "images": [
+   {
+    "file": "waves/img/swim.png",
+    "w": 1275,
+    "h": 585,
+    "modes": [
+     "swim-low",
+     "swim-low",
+     "swim-high"
+    ]
+   }
+  ],
+  "startup": "swim-low",
+  "modes": [
+   {
+    "id": "swim-low",
+    "text": "swim-low, Low of a 1 bit, chip sends 12 to 13 clocks, 50 MHz clock",
+    "programs": [
+     "swim"
+    ]
+   },
+   {
+    "id": "swim-high",
+    "text": "swim-high, HS=1, Low of a 1 bit, chip sends 12 to 51 clocks, 50 MHz clock",
+    "programs": [
+     "swim"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ps-2",
+  "section": "Other buses",
+  "title": "PS/2",
+  "programs": [
+   "ps2_dev",
+   "ps2_host"
+  ],
+  "images": [
+   {
+    "file": "waves/img/ps-2.png",
+    "w": 1275,
+    "h": 645,
+    "modes": [
+     "ps2-dev",
+     "ps2-dev",
+     "ps2-host"
+    ]
+   }
+  ],
+  "startup": "ps2-dev",
+  "modes": [
+   {
+    "id": "ps2-dev",
+    "text": "ps2-dev, Clock period 4000 to 4001 clocks, 50 MHz clock",
+    "programs": [
+     "ps2_dev"
+    ]
+   },
+   {
+    "id": "ps2-host",
+    "text": "ps2-host, Clock period 4000 clocks, 50 MHz clock",
+    "programs": [
+     "ps2_host"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "manchester-and-differential-manchester",
+  "section": "Other buses",
+  "title": "Manchester and differential Manchester",
+  "programs": [
+   "manchester",
+   "dman_tx",
+   "dman_rx"
+  ],
+  "images": [
+   {
+    "file": "waves/img/manchester-and-differential-manchester.png",
+    "w": 1275,
+    "h": 1640,
+    "modes": [
+     "manch-802.3",
+     "manch-802.3",
+     "manch-inv",
+     "manch-cvchk",
+     "dman-tx-one0",
+     "dman-rx-one0",
+     "dman-tx-one1",
+     "dman-rx-one1"
+    ]
+   }
+  ],
+  "startup": "manch-802.3",
+  "modes": [
+   {
+    "id": "manch-802.3",
+    "text": "manch-802.3, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "manchester"
+    ]
+   },
+   {
+    "id": "manch-inv",
+    "text": "manch-inv, [host: inv on the TX pad and the RX bind], Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "manchester"
+    ]
+   },
+   {
+    "id": "manch-cvchk",
+    "text": "manch-cvchk, CVCHK=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "manchester"
+    ]
+   },
+   {
+    "id": "dman-tx-one0",
+    "text": "dman-tx-one0, ONE=0, Half bit 25 clocks, 50 MHz clock",
+    "programs": [
+     "dman_tx"
+    ]
+   },
+   {
+    "id": "dman-rx-one0",
+    "text": "dman-rx-one0, ONE=0, Half bit 25 clocks, 50 MHz clock",
+    "programs": [
+     "dman_rx"
+    ]
+   },
+   {
+    "id": "dman-tx-one1",
+    "text": "dman-tx-one1, ONE=1, Half bit 25 clocks, 50 MHz clock",
+    "programs": [
+     "dman_tx"
+    ]
+   },
+   {
+    "id": "dman-rx-one1",
+    "text": "dman-rx-one1, ONE=1, Half bit 25 clocks, 50 MHz clock",
+    "programs": [
+     "dman_rx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "dali",
+  "section": "Other buses",
+  "title": "DALI",
+  "programs": [
+   "dali",
+   "dali_gear"
+  ],
+  "images": [
+   {
+    "file": "waves/img/dali.png",
+    "w": 1275,
+    "h": 645,
+    "modes": [
+     "dali",
+     "dali",
+     "dali-gear"
+    ]
+   }
+  ],
+  "startup": "dali",
+  "modes": [
+   {
+    "id": "dali",
+    "text": "dali, Half bit sent 20832 to 20895 clocks, 50 MHz clock",
+    "programs": [
+     "dali"
+    ]
+   },
+   {
+    "id": "dali-gear",
+    "text": "dali-gear, Half bit sent 20832 clocks, 50 MHz clock",
+    "programs": [
+     "dali_gear"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "hdmi-cec",
+  "section": "Other buses",
+  "title": "HDMI CEC",
+  "programs": [
+   "cec_init",
+   "cec_fol"
+  ],
+  "images": [
+   {
+    "file": "waves/img/hdmi-cec.png",
+    "w": 1275,
+    "h": 585,
+    "modes": [
+     "cec-init",
+     "cec-init",
+     "cec-fol"
+    ]
+   }
+  ],
+  "startup": "cec-init",
+  "modes": [
+   {
+    "id": "cec-init",
+    "text": "cec-init, Start bit low 185004 clocks, 50 MHz clock",
+    "programs": [
+     "cec_init"
+    ]
+   },
+   {
+    "id": "cec-fol",
+    "text": "cec-fol, Bit in the run 120000 clocks, 50 MHz clock",
+    "programs": [
+     "cec_fol"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "j1850",
+  "section": "Other buses",
+  "title": "J1850",
+  "programs": [
+   "j1850_vpw",
+   "j1850_pwm"
+  ],
+  "images": [
+   {
+    "file": "waves/img/j1850.png",
+    "w": 1275,
+    "h": 645,
+    "modes": [
+     "j1850-vpw",
+     "j1850-vpw",
+     "j1850-pwm"
+    ]
+   }
+  ],
+  "startup": "j1850-vpw",
+  "modes": [
+   {
+    "id": "j1850-vpw",
+    "text": "j1850-vpw, Start of frame 10021 clocks, 50 MHz clock",
+    "programs": [
+     "j1850_vpw"
+    ]
+   },
+   {
+    "id": "j1850-pwm",
+    "text": "j1850-pwm, Start of frame 1605 clocks, 50 MHz clock",
+    "programs": [
+     "j1850_pwm"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "i2s",
+  "section": "Other buses",
+  "title": "I2S",
+  "programs": [
+   "i2s"
+  ],
+  "images": [
+   {
+    "file": "waves/img/i2s.png",
+    "w": 1275,
+    "h": 762,
+    "modes": [
+     "i2s-tx",
+     "i2s-tx",
+     "i2s-duplex"
+    ]
+   }
+  ],
+  "startup": "i2s-tx",
+  "modes": [
+   {
+    "id": "i2s-tx",
+    "text": "i2s-tx, Bit clock period 32 to 33 clocks, 50 MHz clock",
+    "programs": [
+     "i2s"
+    ]
+   },
+   {
+    "id": "i2s-duplex",
+    "text": "i2s-duplex, DUPLEX=1, Bit clock period 32 to 33 clocks, 50 MHz clock",
+    "programs": [
+     "i2s"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "s-pdif",
+  "section": "Other buses",
+  "title": "S/PDIF",
+  "programs": [
+   "spdif_tx",
+   "spdif_rx"
+  ],
+  "images": [
+   {
+    "file": "waves/img/s-pdif.png",
+    "w": 1275,
+    "h": 1365,
+    "modes": [
+     "spdif-tx-32000",
+     "spdif-tx-32000",
+     "spdif-rx-32000",
+     "spdif-tx-44100",
+     "spdif-rx-44100",
+     "spdif-tx-48000",
+     "spdif-rx-48000"
+    ]
+   }
+  ],
+  "startup": "spdif-tx-32000",
+  "modes": [
+   {
+    "id": "spdif-tx-32000",
+    "text": "spdif-tx-32000, FS=32000, Unit interval 12 to 13 clocks, 50 MHz clock",
+    "programs": [
+     "spdif_tx"
+    ]
+   },
+   {
+    "id": "spdif-rx-32000",
+    "text": "spdif-rx-32000, FS=32000, Unit interval 12 to 13 clocks, 50 MHz clock",
+    "programs": [
+     "spdif_rx"
+    ]
+   },
+   {
+    "id": "spdif-tx-44100",
+    "text": "spdif-tx-44100, FS=44100, Unit interval 8 to 9 clocks, 50 MHz clock",
+    "programs": [
+     "spdif_tx"
+    ]
+   },
+   {
+    "id": "spdif-rx-44100",
+    "text": "spdif-rx-44100, FS=44100, Unit interval 8 to 9 clocks, 50 MHz clock",
+    "programs": [
+     "spdif_rx"
+    ]
+   },
+   {
+    "id": "spdif-tx-48000",
+    "text": "spdif-tx-48000, FS=48000, Unit interval 8 to 9 clocks, 50 MHz clock",
+    "programs": [
+     "spdif_tx"
+    ]
+   },
+   {
+    "id": "spdif-rx-48000",
+    "text": "spdif-rx-48000, FS=48000, Unit interval 8 to 9 clocks, 50 MHz clock",
+    "programs": [
+     "spdif_rx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "tm1637",
+  "section": "Other buses",
+  "title": "TM1637",
+  "programs": [
+   "tm1637"
+  ],
+  "images": [
+   {
+    "file": "waves/img/tm1637.png",
+    "w": 1275,
+    "h": 430,
+    "modes": [
+     "tm1637",
+     "tm1637"
+    ]
+   }
+  ],
+  "startup": "tm1637",
+  "modes": [
+   {
+    "id": "tm1637",
+    "text": "tm1637, Clock period 500 to 784 clocks, 50 MHz clock",
+    "programs": [
+     "tm1637"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "irig-b",
+  "section": "Other buses",
+  "title": "IRIG-B",
+  "programs": [
+   "irig_tx",
+   "irig_rx"
+  ],
+  "images": [
+   {
+    "file": "waves/img/irig-b.png",
+    "w": 1275,
+    "h": 645,
+    "modes": [
+     "irig-tx",
+     "irig-tx",
+     "irig-rx"
+    ]
+   }
+  ],
+  "startup": "irig-tx",
+  "modes": [
+   {
+    "id": "irig-tx",
+    "text": "irig-tx, Element, rise to rise 500000 clocks, 50 MHz clock",
+    "programs": [
+     "irig_tx"
+    ]
+   },
+   {
+    "id": "irig-rx",
+    "text": "irig-rx, Element, rise to rise 500000 clocks, 50 MHz clock",
+    "programs": [
+     "irig_rx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "smpte-ltc",
+  "section": "Other buses",
+  "title": "SMPTE LTC",
+  "programs": [
+   "ltc_tx",
+   "ltc_rx"
+  ],
+  "images": [
+   {
+    "file": "waves/img/smpte-ltc.png",
+    "w": 1275,
+    "h": 1755,
+    "modes": [
+     "ltc-tx-24",
+     "ltc-tx-24",
+     "ltc-rx-24",
+     "ltc-tx-25",
+     "ltc-rx-25",
+     "ltc-tx-30",
+     "ltc-rx-30",
+     "ltc-tx-30df",
+     "ltc-rx-30df"
+    ]
+   }
+  ],
+  "startup": "ltc-tx-24",
+  "modes": [
+   {
+    "id": "ltc-tx-24",
+    "text": "ltc-tx-24, FPS=24 NTSC=0, Bit 26041 to 26042 clocks, 50 MHz clock",
+    "programs": [
+     "ltc_tx"
+    ]
+   },
+   {
+    "id": "ltc-rx-24",
+    "text": "ltc-rx-24, FPS=24 NTSC=0, Bit 26041 to 26042 clocks, 50 MHz clock",
+    "programs": [
+     "ltc_rx"
+    ]
+   },
+   {
+    "id": "ltc-tx-25",
+    "text": "ltc-tx-25, FPS=25 NTSC=0, Bit 25000 clocks, 50 MHz clock",
+    "programs": [
+     "ltc_tx"
+    ]
+   },
+   {
+    "id": "ltc-rx-25",
+    "text": "ltc-rx-25, FPS=25 NTSC=0, Bit 25000 clocks, 50 MHz clock",
+    "programs": [
+     "ltc_rx"
+    ]
+   },
+   {
+    "id": "ltc-tx-30",
+    "text": "ltc-tx-30, FPS=30 NTSC=0, Bit 20833 to 20834 clocks, 50 MHz clock",
+    "programs": [
+     "ltc_tx"
+    ]
+   },
+   {
+    "id": "ltc-rx-30",
+    "text": "ltc-rx-30, FPS=30 NTSC=0, Bit 20833 to 20834 clocks, 50 MHz clock",
+    "programs": [
+     "ltc_rx"
+    ]
+   },
+   {
+    "id": "ltc-tx-30df",
+    "text": "ltc-tx-30df, FPS=30 NTSC=1, Bit 20854 to 20855 clocks, 50 MHz clock",
+    "programs": [
+     "ltc_tx"
+    ]
+   },
+   {
+    "id": "ltc-rx-30df",
+    "text": "ltc-rx-30df, FPS=30 NTSC=1, Bit 20854 to 20855 clocks, 50 MHz clock",
+    "programs": [
+     "ltc_rx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "spacewire",
+  "section": "Other buses",
+  "title": "SpaceWire",
+  "programs": [
+   "spw_tx",
+   "spw_rx"
+  ],
+  "images": [
+   {
+    "file": "waves/img/spacewire.png",
+    "w": 1275,
+    "h": 860,
+    "modes": [
+     "spw-tx-25m",
+     "spw-tx-10m",
+     "spw-tx-25m",
+     "spw-rx"
+    ]
+   }
+  ],
+  "startup": "spw-tx-25m",
+  "modes": [
+   {
+    "id": "spw-tx-10m",
+    "text": "spw-tx-10m, Bit 4 to 5 clocks, 50 MHz clock",
+    "programs": [
+     "spw_tx"
+    ]
+   },
+   {
+    "id": "spw-tx-25m",
+    "text": "spw-tx-25m, BIT=2, Burst, first to last edge 1310 clocks, 50 MHz clock",
+    "programs": [
+     "spw_tx"
+    ]
+   },
+   {
+    "id": "spw-rx",
+    "text": "spw-rx, Bit 2 clocks, 50 MHz clock",
+    "programs": [
+     "spw_rx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ws2812-and-sk6812",
+  "section": "Pulse, LED and motor",
+  "title": "WS2812 and SK6812",
+  "programs": [
+   "ws2812"
+  ],
+  "images": [
+   {
+    "file": "waves/img/ws2812-and-sk6812.png",
+    "w": 1275,
+    "h": 585,
+    "modes": [
+     "ws2812",
+     "ws2812",
+     "sk6812"
+    ]
+   }
+  ],
+  "startup": "ws2812",
+  "modes": [
+   {
+    "id": "ws2812",
+    "text": "ws2812, High time of a 0 21 clocks, 50 MHz clock",
+    "programs": [
+     "ws2812"
+    ]
+   },
+   {
+    "id": "sk6812",
+    "text": "sk6812, QUAD=1, High time of a 0 15 clocks, 50 MHz clock",
+    "programs": [
+     "ws2812"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "apa102",
+  "section": "Pulse, LED and motor",
+  "title": "APA102",
+  "programs": [
+   "apa102"
+  ],
+  "images": [
+   {
+    "file": "waves/img/apa102.png",
+    "w": 1275,
+    "h": 430,
+    "modes": [
+     "apa102",
+     "apa102"
+    ]
+   }
+  ],
+  "startup": "apa102",
+  "modes": [
+   {
+    "id": "apa102",
+    "text": "apa102, Clock period 12 clocks, 50 MHz clock",
+    "programs": [
+     "apa102"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "dshot",
+  "section": "Pulse, LED and motor",
+  "title": "DShot",
+  "programs": [
+   "dshot"
+  ],
+  "images": [
+   {
+    "file": "waves/img/dshot.png",
+    "w": 1275,
+    "h": 780,
+    "modes": [
+     "dshot150",
+     "dshot150",
+     "dshot300",
+     "dshot600"
+    ]
+   }
+  ],
+  "startup": "dshot150",
+  "modes": [
+   {
+    "id": "dshot150",
+    "text": "dshot150, RATE=150, High time of a 0 124 to 125 clocks, 50 MHz clock",
+    "programs": [
+     "dshot"
+    ]
+   },
+   {
+    "id": "dshot300",
+    "text": "dshot300, RATE=300, High time of a 0 62 to 63 clocks, 50 MHz clock",
+    "programs": [
+     "dshot"
+    ]
+   },
+   {
+    "id": "dshot600",
+    "text": "dshot600, RATE=600, High time of a 0 31 to 32 clocks, 50 MHz clock",
+    "programs": [
+     "dshot"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "pwm-servo-and-ppm",
+  "section": "Pulse, LED and motor",
+  "title": "PWM, servo and PPM",
+  "programs": [
+   "pwm",
+   "ppm"
+  ],
+  "images": [
+   {
+    "file": "waves/img/pwm-servo-and-ppm.png",
+    "w": 1275,
+    "h": 780,
+    "modes": [
+     "pwm-50k",
+     "pwm-50k",
+     "servo",
+     "ppm"
+    ]
+   }
+  ],
+  "startup": "pwm-50k",
+  "modes": [
+   {
+    "id": "pwm-50k",
+    "text": "pwm-50k, Period, rise to rise 1000 to 12000 clocks, 50 MHz clock",
+    "programs": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "servo",
+    "text": "servo, PRE=1 PERIOD=62500, Period, rise to rise 1000000 clocks, 50 MHz clock",
+    "programs": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "ppm",
+    "text": "ppm, Period, rise to rise 50012 to 519500 clocks, 50 MHz clock",
+    "programs": [
+     "ppm"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "quadrature",
+  "section": "Pulse, LED and motor",
+  "title": "Quadrature",
+  "programs": [
+   "quad",
+   "quad_gen"
+  ],
+  "images": [
+   {
+    "file": "waves/img/quadrature.png",
+    "w": 1275,
+    "h": 645,
+    "modes": [
+     "quad-gen",
+     "quad-dec",
+     "quad-gen"
+    ]
+   }
+  ],
+  "startup": "quad-gen",
+  "modes": [
+   {
+    "id": "quad-dec",
+    "text": "quad-dec, Input edge spacing in the run 60 clocks, 50 MHz clock",
+    "programs": [
+     "quad"
+    ]
+   },
+   {
+    "id": "quad-gen",
+    "text": "quad-gen, Edge to next edge 100 clocks, 50 MHz clock",
+    "programs": [
+     "quad_gen"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "step-and-direction",
+  "section": "Pulse, LED and motor",
+  "title": "Step and direction",
+  "programs": [
+   "stepdir"
+  ],
+  "images": [
+   {
+    "file": "waves/img/step-and-direction.png",
+    "w": 1275,
+    "h": 936,
+    "modes": [
+     "stepdir-pre0",
+     "stepdir-pre0",
+     "stepdir-pre1",
+     "stepdir-pre2"
+    ]
+   }
+  ],
+  "startup": "stepdir-pre0",
+  "modes": [
+   {
+    "id": "stepdir-pre0",
+    "text": "stepdir-pre0, PRE=0 PULSE_NS=1000, STEP pulse 50 clocks, 50 MHz clock",
+    "programs": [
+     "stepdir"
+    ]
+   },
+   {
+    "id": "stepdir-pre1",
+    "text": "stepdir-pre1, PRE=1, STEP pulse 111 clocks, 50 MHz clock",
+    "programs": [
+     "stepdir"
+    ]
+   },
+   {
+    "id": "stepdir-pre2",
+    "text": "stepdir-pre2, PRE=2 PULSE_NS=20000, STEP pulse 1023 clocks, 50 MHz clock",
+    "programs": [
+     "stepdir"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "infrared-remote-control",
+  "section": "Pulse, LED and motor",
+  "title": "Infrared remote control",
+  "programs": [
+   "nec",
+   "ir_tx",
+   "ir_rx"
+  ],
+  "images": [
+   {
+    "file": "waves/img/infrared-remote-control.png",
+    "w": 1275,
+    "h": 1815,
+    "modes": [
+     "nec-rx",
+     "nec-rx",
+     "ir-tx-36k",
+     "ir-tx-38k",
+     "ir-tx-40k",
+     "ir-rx-nec",
+     "ir-rx-rc5",
+     "ir-rx-rc6",
+     "ir-rx-sony"
+    ]
+   }
+  ],
+  "startup": "nec-rx",
+  "modes": [
+   {
+    "id": "nec-rx",
+    "text": "nec-rx, Shortest segment in the run 25349 clocks, 50 MHz clock",
+    "programs": [
+     "nec"
+    ]
+   },
+   {
+    "id": "ir-tx-36k",
+    "text": "ir-tx-36k, CARRIER=36000, Carrier period 1384 to 1389 clocks, 50 MHz clock",
+    "programs": [
+     "ir_tx"
+    ]
+   },
+   {
+    "id": "ir-tx-38k",
+    "text": "ir-tx-38k, CARRIER=38000, Carrier period 1311 to 1316 clocks, 50 MHz clock",
+    "programs": [
+     "ir_tx"
+    ]
+   },
+   {
+    "id": "ir-tx-40k",
+    "text": "ir-tx-40k, CARRIER=40000, Carrier period 1246 to 1250 clocks, 50 MHz clock",
+    "programs": [
+     "ir_tx"
+    ]
+   },
+   {
+    "id": "ir-rx-nec",
+    "text": "ir-rx-nec, Shortest segment in the run 28125 clocks, 50 MHz clock",
+    "programs": [
+     "ir_rx"
+    ]
+   },
+   {
+    "id": "ir-rx-rc5",
+    "text": "ir-rx-rc5, Shortest segment in the run 44450 clocks, 50 MHz clock",
+    "programs": [
+     "ir_rx"
+    ]
+   },
+   {
+    "id": "ir-rx-rc6",
+    "text": "ir-rx-rc6, Shortest segment in the run 22220 clocks, 50 MHz clock",
+    "programs": [
+     "ir_rx"
+    ]
+   },
+   {
+    "id": "ir-rx-sony",
+    "text": "ir-rx-sony, Shortest segment in the run 30000 clocks, 50 MHz clock",
+    "programs": [
+     "ir_rx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "hc-sr04",
+  "section": "Pulse, LED and motor",
+  "title": "HC-SR04",
+  "programs": [
+   "hcsr04",
+   "hcsr04_dev"
+  ],
+  "images": [
+   {
+    "file": "waves/img/hc-sr04.png",
+    "w": 1275,
+    "h": 645,
+    "modes": [
+     "hcsr04",
+     "hcsr04",
+     "hcsr04-dev"
+    ]
+   }
+  ],
+  "startup": "hcsr04",
+  "modes": [
+   {
+    "id": "hcsr04",
+    "text": "hcsr04, Trigger pulse 516 clocks, 50 MHz clock",
+    "programs": [
+     "hcsr04"
+    ]
+   },
+   {
+    "id": "hcsr04-dev",
+    "text": "hcsr04-dev, Trigger end to echo 22310 clocks, 50 MHz clock",
+    "programs": [
+     "hcsr04_dev"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "1-wire",
+  "section": "Sensors and encoders",
+  "title": "1-Wire",
+  "programs": [
+   "onewire",
+   "onewire_dev"
+  ],
+  "images": [
+   {
+    "file": "waves/img/1-wire.png",
+    "w": 1275,
+    "h": 780,
+    "modes": [
+     "onewire-std",
+     "onewire-std",
+     "onewire-od",
+     "onewire-dev"
+    ]
+   }
+  ],
+  "startup": "onewire-std",
+  "modes": [
+   {
+    "id": "onewire-std",
+    "text": "onewire-std, Reset low 24005 clocks, 50 MHz clock",
+    "programs": [
+     "onewire"
+    ]
+   },
+   {
+    "id": "onewire-od",
+    "text": "onewire-od, Reset low 3505 clocks, 50 MHz clock",
+    "programs": [
+     "onewire"
+    ]
+   },
+   {
+    "id": "onewire-dev",
+    "text": "onewire-dev, Reset end to presence 1505 clocks, 50 MHz clock",
+    "programs": [
+     "onewire_dev"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "dht22",
+  "section": "Sensors and encoders",
+  "title": "DHT22",
+  "programs": [
+   "dht",
+   "dht_dev"
+  ],
+  "images": [
+   {
+    "file": "waves/img/dht22.png",
+    "w": 1275,
+    "h": 585,
+    "modes": [
+     "dht22",
+     "dht22",
+     "dht22-dev"
+    ]
+   }
+  ],
+  "startup": "dht22",
+  "modes": [
+   {
+    "id": "dht22",
+    "text": "dht22, Start pulse 55005 clocks, 50 MHz clock",
+    "programs": [
+     "dht"
+    ]
+   },
+   {
+    "id": "dht22-dev",
+    "text": "dht22-dev, Start pulse end to answer 1521 clocks, 50 MHz clock",
+    "programs": [
+     "dht_dev"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "hx711",
+  "section": "Sensors and encoders",
+  "title": "HX711",
+  "programs": [
+   "hx711",
+   "hx711_dev"
+  ],
+  "images": [
+   {
+    "file": "waves/img/hx711.png",
+    "w": 1275,
+    "h": 645,
+    "modes": [
+     "hx711",
+     "hx711",
+     "hx711-dev"
+    ]
+   }
+  ],
+  "startup": "hx711",
+  "modes": [
+   {
+    "id": "hx711",
+    "text": "hx711, SCK period 100 to 108 clocks, 50 MHz clock",
+    "programs": [
+     "hx711"
+    ]
+   },
+   {
+    "id": "hx711-dev",
+    "text": "hx711-dev, SCK period in the run 20 clocks, 50 MHz clock",
+    "programs": [
+     "hx711_dev"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ssi-and-biss-c",
+  "section": "Sensors and encoders",
+  "title": "SSI and BiSS-C",
+  "programs": [
+   "ssi",
+   "ssi_enc"
+  ],
+  "images": [
+   {
+    "file": "waves/img/ssi-and-biss-c.png",
+    "w": 1275,
+    "h": 645,
+    "modes": [
+     "ssi-enc-ctrl",
+     "ssi-enc-ctrl",
+     "ssi-enc-dev"
+    ]
+   }
+  ],
+  "startup": "ssi-enc-ctrl",
+  "modes": [
+   {
+    "id": "ssi-enc-ctrl",
+    "text": "ssi-enc-ctrl, MA period 50 clocks, 50 MHz clock",
+    "programs": [
+     "ssi"
+    ]
+   },
+   {
+    "id": "ssi-enc-dev",
+    "text": "ssi-enc-dev, MA period in the run 50 clocks, 50 MHz clock",
+    "programs": [
+     "ssi_enc"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "sent",
+  "section": "Sensors and encoders",
+  "title": "SENT",
+  "programs": [
+   "sent_rx",
+   "sent_tx"
+  ],
+  "images": [
+   {
+    "file": "waves/img/sent.png",
+    "w": 1275,
+    "h": 975,
+    "modes": [
+     "sent-rx-3us",
+     "sent-rx-3us",
+     "sent-tx-3us",
+     "sent-rx-90us",
+     "sent-tx-90us"
+    ]
+   }
+  ],
+  "startup": "sent-rx-3us",
+  "modes": [
+   {
+    "id": "sent-rx-3us",
+    "text": "sent-rx-3us, TICK_NS=3000, Low pulse 750 clocks, 50 MHz clock",
+    "programs": [
+     "sent_rx"
+    ]
+   },
+   {
+    "id": "sent-tx-3us",
+    "text": "sent-tx-3us, TICK_NS=3000, Low pulse 750 clocks, 50 MHz clock",
+    "programs": [
+     "sent_tx"
+    ]
+   },
+   {
+    "id": "sent-rx-90us",
+    "text": "sent-rx-90us, TICK_NS=90000, Low pulse 22500 clocks, 50 MHz clock",
+    "programs": [
+     "sent_rx"
+    ]
+   },
+   {
+    "id": "sent-tx-90us",
+    "text": "sent-tx-90us, TICK_NS=90000, Low pulse 22500 clocks, 50 MHz clock",
+    "programs": [
+     "sent_tx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "psi5",
+  "section": "Sensors and encoders",
+  "title": "PSI5",
+  "programs": [
+   "psi5_tx",
+   "psi5_rx"
+  ],
+  "images": [
+   {
+    "file": "waves/img/psi5.png",
+    "w": 1275,
+    "h": 1250,
+    "modes": [
+     "psi5-tx-125k",
+     "psi5-tx-125k",
+     "psi5-rx-125k",
+     "psi5-tx-189k",
+     "psi5-rx-189k",
+     "psi5-tx-sync"
+    ]
+   }
+  ],
+  "startup": "psi5-tx-125k",
+  "modes": [
+   {
+    "id": "psi5-tx-125k",
+    "text": "psi5-tx-125k, BAUD=125000, Half bit 200 clocks, 50 MHz clock",
+    "programs": [
+     "psi5_tx"
+    ]
+   },
+   {
+    "id": "psi5-rx-125k",
+    "text": "psi5-rx-125k, BAUD=125000, Half bit 200 clocks, 50 MHz clock",
+    "programs": [
+     "psi5_rx"
+    ]
+   },
+   {
+    "id": "psi5-tx-189k",
+    "text": "psi5-tx-189k, BAUD=189000, Half bit 132 to 133 clocks, 50 MHz clock",
+    "programs": [
+     "psi5_tx"
+    ]
+   },
+   {
+    "id": "psi5-rx-189k",
+    "text": "psi5-rx-189k, BAUD=189000, Half bit 132 to 133 clocks, 50 MHz clock",
+    "programs": [
+     "psi5_rx"
+    ]
+   },
+   {
+    "id": "psi5-tx-sync",
+    "text": "psi5-tx-sync, SYNC=1, Half bit 200 clocks, 50 MHz clock",
+    "programs": [
+     "psi5_tx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "wiegand",
+  "section": "Sensors and encoders",
+  "title": "Wiegand",
+  "programs": [
+   "wiegand_tx",
+   "wiegand_rx"
+  ],
+  "images": [
+   {
+    "file": "waves/img/wiegand.png",
+    "w": 1275,
+    "h": 645,
+    "modes": [
+     "wiegand-tx",
+     "wiegand-tx",
+     "wiegand-rx"
+    ]
+   }
+  ],
+  "startup": "wiegand-tx",
+  "modes": [
+   {
+    "id": "wiegand-tx",
+    "text": "wiegand-tx, Pulse 2512 clocks, 50 MHz clock",
+    "programs": [
+     "wiegand_tx"
+    ]
+   },
+   {
+    "id": "wiegand-rx",
+    "text": "wiegand-rx, Pulse 2500 clocks, 50 MHz clock",
+    "programs": [
+     "wiegand_rx"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "pulse-and-frequency-meter",
+  "section": "Sensors and encoders",
+  "title": "Pulse and frequency meter",
+  "programs": [
+   "meter",
+   "freq"
+  ],
+  "images": [
+   {
+    "file": "waves/img/pulse-and-frequency-meter.png",
+    "w": 1275,
+    "h": 975,
+    "modes": [
+     "meter-pre0",
+     "meter-pre0",
+     "meter-pre1",
+     "meter-ext",
+     "freq"
+    ]
+   }
+  ],
+  "startup": "meter-pre0",
+  "modes": [
+   {
+    "id": "meter-pre0",
+    "text": "meter-pre0, PRE=0, Shortest phase in the run 25 clocks, 50 MHz clock",
+    "programs": [
+     "meter"
+    ]
+   },
+   {
+    "id": "meter-pre1",
+    "text": "meter-pre1, PRE=1, Shortest phase in the run 300 clocks, 50 MHz clock",
+    "programs": [
+     "meter"
+    ]
+   },
+   {
+    "id": "meter-ext",
+    "text": "meter-ext, EXT=1, Shortest phase in the run 300 clocks, 50 MHz clock",
+    "programs": [
+     "meter"
+    ]
+   },
+   {
+    "id": "freq",
+    "text": "freq, Gate window to next window 50048 clocks, 50 MHz clock",
+    "programs": [
+     "freq"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "tdm",
+  "section": "Flexibility trial",
+  "title": "TDM",
+  "programs": [
+   "tdm"
+  ],
+  "images": [
+   {
+    "file": "waves/img/tdm.png",
+    "w": 1275,
+    "h": 586,
+    "modes": [
+     "tdm",
+     "tdm"
+    ]
+   }
+  ],
+  "startup": "tdm",
+  "modes": [
+   {
+    "id": "tdm",
+    "text": "tdm, Bit clock period 48 to 59 clocks, 50 MHz clock",
+    "programs": [
+     "tdm"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "lpc",
+  "section": "Flexibility trial",
+  "title": "LPC",
+  "programs": [
+   "lpc"
+  ],
+  "images": [
+   {
+    "file": "waves/img/lpc.png",
+    "w": 1275,
+    "h": 586,
+    "modes": [
+     "lpc",
+     "lpc"
+    ]
+   }
+  ],
+  "startup": "lpc",
+  "modes": [
+   {
+    "id": "lpc",
+    "text": "lpc, LCLK period in the run 64 clocks, 50 MHz clock",
+    "programs": [
+     "lpc"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "em4100",
+  "section": "Flexibility trial",
+  "title": "EM4100",
+  "programs": [
+   "em4100"
+  ],
+  "images": [
+   {
+    "file": "waves/img/em4100.png",
+    "w": 1275,
+    "h": 645,
+    "modes": [
+     "em4100",
+     "em4100",
+     "em4100-inv"
+    ]
+   }
+  ],
+  "startup": "em4100",
+  "modes": [
+   {
+    "id": "em4100",
+    "text": "em4100, Shortest half bit 12800 clocks, 50 MHz clock",
+    "programs": [
+     "em4100"
+    ]
+   },
+   {
+    "id": "em4100-inv",
+    "text": "em4100-inv, INV=1, Shortest half bit 12800 clocks, 50 MHz clock",
+    "programs": [
+     "em4100"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "qi",
+  "section": "Flexibility trial",
+  "title": "Qi",
+  "programs": [
+   "qi"
+  ],
+  "images": [
+   {
+    "file": "waves/img/qi.png",
+    "w": 1275,
+    "h": 430,
+    "modes": [
+     "qi",
+     "qi"
+    ]
+   }
+  ],
+  "startup": "qi",
+  "modes": [
+   {
+    "id": "qi",
+    "text": "qi, Shortest half bit 12500 clocks, 50 MHz clock",
+    "programs": [
+     "qi"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "maple",
+  "section": "Flexibility trial",
+  "title": "Maple",
+  "programs": [
+   "maple"
+  ],
+  "images": [
+   {
+    "file": "waves/img/maple.png",
+    "w": 1275,
+    "h": 430,
+    "modes": [
+     "maple",
+     "maple"
+    ]
+   }
+  ],
+  "startup": "maple",
+  "modes": [
+   {
+    "id": "maple",
+    "text": "maple, Shortest clock phase 25 clocks, 50 MHz clock",
+    "programs": [
+     "maple"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "several-protocols-at-once",
+  "section": "Several engines at once",
+  "title": "Several protocols at once",
+  "programs": [
+   "uart_tx",
+   "uart_rx",
+   "spi_ctrl",
+   "i2c_tgt",
+   "spi_tgt",
+   "can",
+   "can2b",
+   "spi_mon",
+   "uart_mon",
+   "i2c_ctrl",
+   "i2c_mon",
+   "meter",
+   "freq",
+   "jtag_ctrl",
+   "jtag_tap",
+   "swd_host",
+   "swd_dp",
+   "ps2_host",
+   "ps2_dev",
+   "mdio_ctrl",
+   "mdio_phy",
+   "lp_tx",
+   "lp_rx",
+   "crc32"
+  ],
+  "images": [
+   {
+    "file": "waves/img/several-protocols-at-once-1.png",
+    "w": 1275,
+    "h": 2363,
+    "modes": [
+     "multi-uart-echo",
+     "multi-uart-echo",
+     "multi-uart-spi",
+     "multi-c2-full",
+     "multi-can-uart",
+     "multi-can2b-uart",
+     "multi-listen-uart",
+     "multi-spi-pair-mon",
+     "multi-uart-mon"
+    ]
+   },
+   {
+    "file": "waves/img/several-protocols-at-once-2.png",
+    "w": 1275,
+    "h": 1914,
+    "modes": [
+     "multi-i2c-mon",
+     "multi-i2c-pair",
+     "multi-meter-freq",
+     "multi-jtag-pair",
+     "multi-swd-pair",
+     "multi-ps2-pair",
+     "multi-mdio-pair",
+     "multi-lp-crc"
+    ]
+   }
+  ],
+  "startup": "multi-uart-echo",
+  "modes": [
+   {
+    "id": "multi-uart-echo",
+    "text": "multi-uart-echo, uart_rx.s:RXPIN=1, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "multi-uart-spi",
+    "text": "multi-uart-spi, spi_ctrl.s:ENG=2, UART: Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx",
+     "uart_rx",
+     "spi_ctrl"
+    ]
+   },
+   {
+    "id": "multi-c2-full",
+    "text": "multi-c2-full, i2c_tgt.s:ENG=0 uart_tx.s:ENG=1 uart_rx.s:ENG=2 spi_tgt.s:ENG=3, UART: Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_tgt",
+     "uart_tx",
+     "uart_rx",
+     "spi_tgt"
+    ]
+   },
+   {
+    "id": "multi-can-uart",
+    "text": "multi-can-uart, uart_tx.s:ENG=2 uart_rx.s:ENG=3, UART: Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "can",
+     "uart_tx",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "multi-can2b-uart",
+    "text": "multi-can2b-uart, can2b.s:SLOTS=0 uart_tx.s:ENG=2 uart_tx.s:ORG=384 uart_rx.s:ENG=3 uart_rx.s:ORG=400, UART: Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "can2b",
+     "uart_tx",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "multi-listen-uart",
+    "text": "multi-listen-uart, can2b.s:LISTEN=1 can2b.s:SLOTS=0 uart_tx.s:ENG=2 uart_tx.s:ORG=384 uart_rx.s:ENG=3 uart_rx.s:ORG=400, UART: Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "can2b",
+     "uart_tx",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "multi-spi-pair-mon",
+    "text": "multi-spi-pair-mon, spi_ctrl.s:BIT=16 spi_tgt.s:ENG=1 spi_mon.s:ENG_MOSI=2 spi_mon.s:ENG_MISO=3, SCK period 16 clocks, 50 MHz clock",
+    "programs": [
+     "spi_ctrl",
+     "spi_tgt",
+     "spi_mon"
+    ]
+   },
+   {
+    "id": "multi-uart-mon",
+    "text": "multi-uart-mon, uart_rx.s:RXPIN=0 uart_mon.s:ENG_A=2 uart_mon.s:ENG_B=3, Bit 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx",
+     "uart_rx",
+     "uart_mon"
+    ]
+   },
+   {
+    "id": "multi-i2c-mon",
+    "text": "multi-i2c-mon, i2c_mon.s:ENG=1, SCL low, inside a byte 93 to 129 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_ctrl",
+     "i2c_mon"
+    ]
+   },
+   {
+    "id": "multi-i2c-pair",
+    "text": "multi-i2c-pair, i2c_tgt.s:ENG=1 [pads: i2c_tgt.s uio6=uio2 uio5=uio1], SCL low, inside a byte 93 to 109 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_ctrl",
+     "i2c_tgt"
+    ]
+   },
+   {
+    "id": "multi-meter-freq",
+    "text": "multi-meter-freq, freq.s:ENG=1 freq.s:ORG=40, Meter: record of 2 bytes 3 to 4 clocks, 50 MHz clock",
+    "programs": [
+     "meter",
+     "freq"
+    ]
+   },
+   {
+    "id": "multi-jtag-pair",
+    "text": "multi-jtag-pair, jtag_ctrl.s:BIT=50 jtag_ctrl.s:SMP=25 jtag_tap.s:ENG=1, TCK period 50 clocks, 50 MHz clock",
+    "programs": [
+     "jtag_ctrl",
+     "jtag_tap"
+    ]
+   },
+   {
+    "id": "multi-swd-pair",
+    "text": "multi-swd-pair, swd_host.s:BIT=64 swd_dp.s:ENG=1 swd_dp.s:DIO=4, SWCLK period 64 to 92 clocks, 50 MHz clock",
+    "programs": [
+     "swd_host",
+     "swd_dp"
+    ]
+   },
+   {
+    "id": "multi-ps2-pair",
+    "text": "multi-ps2-pair, ps2_dev.s:ENG=1 ps2_dev.s:PINS2=1, Clock period 4000 to 4001 clocks, 50 MHz clock",
+    "programs": [
+     "ps2_host",
+     "ps2_dev"
+    ]
+   },
+   {
+    "id": "multi-mdio-pair",
+    "text": "multi-mdio-pair, mdio_phy.s:ENG=1 mdio_phy.s:C45=1 mdio_phy.s:PINS2=1, MDC period 20 clocks, 50 MHz clock",
+    "programs": [
+     "mdio_ctrl",
+     "mdio_phy"
+    ]
+   },
+   {
+    "id": "multi-lp-crc",
+    "text": "multi-lp-crc, lp_rx.s:ENG=1 crc32.s:ENG=2, Link pulse 5 clocks, 50 MHz clock",
+    "programs": [
+     "lp_tx",
+     "lp_rx",
+     "crc32"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "fault-injection",
+  "section": "Several engines at once",
+  "title": "Fault injection",
+  "programs": [
+   "uart_tx",
+   "spi_tgt",
+   "i2c_tgt",
+   "can"
+  ],
+  "images": [
+   {
+    "file": "waves/img/fault-injection.png",
+    "w": 1275,
+    "h": 1094,
+    "modes": [
+     "fault-uart-tx",
+     "fault-uart-tx",
+     "fault-spi-tgt",
+     "fault-i2c-tgt",
+     "fault-can"
+    ]
+   }
+  ],
+  "startup": "fault-uart-tx",
+  "modes": [
+   {
+    "id": "fault-uart-tx",
+    "text": "fault-uart-tx, FAULTS=1, Bit or fault pulse, shortest 50 clocks, 50 MHz clock",
+    "programs": [
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "fault-spi-tgt",
+    "text": "fault-spi-tgt, FAULTS=1, SCK period in the run 50 clocks, 50 MHz clock",
+    "programs": [
+     "spi_tgt"
+    ]
+   },
+   {
+    "id": "fault-i2c-tgt",
+    "text": "fault-i2c-tgt, FAULTS=1, SCL period in the run 126 to 186 clocks, 50 MHz clock",
+    "programs": [
+     "i2c_tgt"
+    ]
+   },
+   {
+    "id": "fault-can",
+    "text": "fault-can, FAULTS=1, Bit 99 to 101 clocks, 50 MHz clock",
+    "programs": [
+     "can"
+    ]
+   }
+  ]
+ }
+]

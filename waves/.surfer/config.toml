@@ -1,0 +1,21 @@
+theme = "dark+"
+default_variable_name_type = "Local"
+autoload_sibling_state_files = "Never"
+autoreload_files = "Never"
+animation_enabled = false
+
+[layout]
+show_hierarchy = false
+show_menu = false
+show_toolbar = false
+show_tooltip = false
+show_overview = false
+show_statusbar = false
+show_variable_indices = false
+show_variable_direction = false
+show_default_timeline = true
+window_width = 1500
+window_height = 420
+waveforms_text_size = 12.0
+waveforms_line_height = 17.0
+waveforms_gap = 3.0
