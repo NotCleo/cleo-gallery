@@ -793,6 +793,18 @@
       {
        "path": "docs/spec/programs/i2c_tgt.s",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_tgt.s"
+      },
+      {
+       "path": "test/test_usecases.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test_usecases.py"
+      },
+      {
+       "path": "sw/tests/test_usecases.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/tests/test_usecases.py"
+      },
+      {
+       "path": "scenarios/i2c_sensor_stretch.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scenarios/i2c_sensor_stretch.yaml"
       }
      ]
     },
@@ -809,7 +821,12 @@
      "dark": "img/wiring/use_sensor_wiring.dark.png",
      "width": 1922,
      "height": 1126,
-     "sources": []
+     "sources": [
+      {
+       "path": "test/test_usecases.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test_usecases.py"
+      }
+     ]
     },
     {
      "id": "controller_reload",
@@ -835,6 +852,14 @@
       {
        "path": "host/jspe.py",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/host/jspe.py"
+      },
+      {
+       "path": "test/test_usecases.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test_usecases.py"
+      },
+      {
+       "path": "sw/tests/test_usecases.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/tests/test_usecases.py"
       }
      ]
     },
@@ -851,7 +876,12 @@
      "dark": "img/wiring/use_reload_wiring.dark.png",
      "width": 2138,
      "height": 1370,
-     "sources": []
+     "sources": [
+      {
+       "path": "test/test_usecases.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test_usecases.py"
+      }
+     ]
     },
     {
      "id": "driver_test",
@@ -1286,7 +1316,7 @@
      "light": "img/wiring/lin_wiring.light.png",
      "dark": "img/wiring/lin_wiring.dark.png",
      "width": 2000,
-     "height": 1090,
+     "height": 1064,
      "sources": [
       {
        "path": "docs/spec/programs/lin_resp.s",
@@ -1357,7 +1387,7 @@
      ],
      "light": "img/wiring/irda_wiring.light.png",
      "dark": "img/wiring/irda_wiring.dark.png",
-     "width": 1662,
+     "width": 1798,
      "height": 1042,
      "sources": [
       {
@@ -1447,12 +1477,13 @@
      "title": "Schematic: CAN with a transceiver (XCVR=1)",
      "description": "",
      "bullets": [
-      "Parts: 3.3 V CAN transceiver, 10 kΩ pull-up on TXD, 120 Ω termination at each end of the bus."
+      "Parts: 3.3 V CAN transceiver (not a 5 V-only part), 10 kΩ pull-up on TXD, 120 Ω termination at each end of the bus.",
+      "The transceiver must be a 3.3 V part, not a 5 V-only one."
      ],
      "light": "img/schematics/can_schematic.light.png",
      "dark": "img/schematics/can_schematic.dark.png",
      "width": 1468,
-     "height": 594,
+     "height": 634,
      "sources": [
       {
        "path": "docs/spec/programs/can.s",
@@ -1465,12 +1496,13 @@
      "title": "Wiring: CAN with a transceiver (XCVR=1)",
      "description": "",
      "bullets": [
-      "Parts: 3.3 V CAN transceiver, 10 kΩ pull-up on TXD, 120 Ω termination at each end of the bus."
+      "Parts: 3.3 V CAN transceiver (not a 5 V-only part), 10 kΩ pull-up on TXD, 120 Ω termination at each end of the bus.",
+      "The transceiver must be a 3.3 V part, not a 5 V-only one."
      ],
      "light": "img/wiring/can_wiring.light.png",
      "dark": "img/wiring/can_wiring.dark.png",
-     "width": 2426,
-     "height": 1050,
+     "width": 2246,
+     "height": 1130,
      "sources": [
       {
        "path": "docs/spec/programs/can.s",
@@ -1555,7 +1587,7 @@
      "title": "Schematic: WS2812, SK6812 strip at 5 V",
      "description": "",
      "bullets": [
-      "Parts: 74AHCT1G125 buffer, 330 Ω series resistor, 5 V supply with ≥ 470 µF."
+      "Parts: 74AHCT1G125 buffer (OE to GND), 330 Ω series resistor, 5 V supply with ≥ 470 µF."
      ],
      "light": "img/schematics/ws2812_schematic.light.png",
      "dark": "img/schematics/ws2812_schematic.dark.png",
@@ -1573,12 +1605,12 @@
      "title": "Wiring: WS2812, SK6812 strip at 5 V",
      "description": "",
      "bullets": [
-      "Parts: 74AHCT1G125 buffer, 330 Ω series resistor, 5 V supply with ≥ 470 µF."
+      "Parts: 74AHCT1G125 buffer (OE to GND), 330 Ω series resistor, 5 V supply with ≥ 470 µF."
      ],
      "light": "img/wiring/ws2812_wiring.light.png",
      "dark": "img/wiring/ws2812_wiring.dark.png",
      "width": 2102,
-     "height": 1164,
+     "height": 1172,
      "sources": [
       {
        "path": "docs/spec/programs/ws2812.s",
@@ -1984,7 +2016,7 @@
      "light": "img/wiring/div5_wiring.light.png",
      "dark": "img/wiring/div5_wiring.dark.png",
      "width": 1916,
-     "height": 1130,
+     "height": 1100,
      "sources": [
       {
        "path": "docs/spec/programs/hcsr04.s",
@@ -2310,7 +2342,7 @@
      "light": "img/wiring/usb_dev_wiring.light.png",
      "dark": "img/wiring/usb_dev_wiring.dark.png",
      "width": 1956,
-     "height": 1130,
+     "height": 1124,
      "sources": [
       {
        "path": "docs/spec/programs/usb_ls.s",
@@ -2346,7 +2378,7 @@
      "light": "img/wiring/usb_host_wiring.light.png",
      "dark": "img/wiring/usb_host_wiring.dark.png",
      "width": 1964,
-     "height": 1090,
+     "height": 1052,
      "sources": [
       {
        "path": "docs/spec/programs/usb_hc.s",
@@ -2381,7 +2413,7 @@
      ],
      "light": "img/wiring/eth_wiring.light.png",
      "dark": "img/wiring/eth_wiring.dark.png",
-     "width": 1562,
+     "width": 1798,
      "height": 1090,
      "sources": [
       {
@@ -3195,7 +3227,7 @@
      "description": "",
      "bullets": [
       "Time: Started 1 h 30 min into the box; about 3 h 50 min in all, review included; first passing versions after 20–31 min.",
-      "CI: On main, 15 of the 191 system tests in test run 50610226424 are trial tests.",
+      "CI: In CI, 15 of the 193 system tests in test run 51518109739 are trial tests.",
       "Proves: Protocols nobody chose ran on the frozen chip with only new programs, models and tests, at ISS, RTL and gate level.",
       "Does not prove: Hardware (nothing ran on a board); static timing (no .deadline in the five programs); em4100 and qi ran time-scaled at RTL and GL."
      ],
@@ -3213,8 +3245,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/trial/draw.py"
       },
       {
-       "path": "CI run 50610226424",
-       "url": "https://github.com/NotCleo/JS-PE/actions/runs/50610226424"
+       "path": "CI run 51518109739",
+       "url": "https://github.com/NotCleo/JS-PE/actions/runs/51518109739"
       },
       {
        "path": "CI run 49389605957",
