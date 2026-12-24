@@ -229,11 +229,11 @@ def _(v, o, sid):
     return D_.span(min(f["t"] for f in sp), max(f["end"] for f in sp), bit)
 
 
-def framed(D_, v, s, sh, de=None, gap=3, name=None, start=0, most=99, label="TXD"):
-    # characters up to a silence of `gap` bits
+def framed(D_, v, s, sh, de=None, gap=3, name=None, start=0, most=99, label="TXD", one=False):
+    # characters up to a silence of `gap` bits, or with one=True up to the next break
     fr, out = uart(v, s, **sh), []
     for f in fr[start:]:
-        if out and f["t"] - out[-1]["end"] > gap * sh["bit"] or len(out) == most:
+        if out and (one and f["brk"] or f["t"] - out[-1]["end"] > gap * sh["bit"]) or len(out) == most:
             break
         out.append(f)
     udec(D_, v, label, s, out, name)
@@ -251,7 +251,7 @@ def _(v, o, sid):
     return framed(D(), v, "uo0", ushape(o), "uo1")
 
 
-@d("uart-gap-.*", "uart-brk.*", "multidrop-rx", "uart-maj-.*")
+@d("uart-gap-idle", "uart-brk.*", "multidrop-rx", "uart-maj-.*")
 def _(v, o, sid):
     sh = ushape(o)
     name = None
@@ -355,7 +355,7 @@ def _(v, o, sid):
 @d("dmx512")
 def _(v, o, sid):
     sh = usub(o, "uart_frm")
-    return framed(D(), v, "uo0", sh, "uo1", gap=10, name=lambda k, x: "start code 0x%02X" % x if k == 0 else "slot %d: 0x%02X|0x%02X" % (k, x, x))
+    return framed(D(), v, "uo0", sh, "uo1", gap=10, one=True, name=lambda k, x: "start code 0x%02X" % x if k == 0 else "slot %d: 0x%02X|0x%02X" % (k, x, x))
 
 
 def crc16(bs, poly=0xA001, c=0xFFFF):
@@ -366,21 +366,50 @@ def crc16(bs, poly=0xA001, c=0xFFFF):
     return c
 
 
-@d("modbus-rtu", "profibus")
+def modbus(k, n, y):
+    # name of character k of an n-character Modbus RTU frame
+    return {0: "address 0x%02X|0x%02X", 1: "function 0x%02X|0x%02X", n - 2: "CRC low 0x%02X|0x%02X", n - 1: "CRC high 0x%02X|0x%02X"}.get(k, "0x%02X").replace("%02X", "%02X" % y)
+
+
+def burst(fr, bit):
+    # the first characters without a pause of 5 bits between them
+    n = next((k for k in range(1, len(fr)) if fr[k]["t"] - fr[k - 1]["end"] > 5 * bit), len(fr))
+    return fr[:n]
+
+
+@d("modbus-rtu")
 def _(v, o, sid):
+    sh = ushape(o)
+    x = [f["val"] for f in burst([f for f in uart(v, "uo0", **sh) if not f["brk"]], sh["bit"])]
+    D_ = framed(D(), v, "uo0", sh, "uo1", gap=5, name=lambda k, y: modbus(k, len(x), y))
+    D_.vals = D_.vals[:-2]                                                          # the chip adds the CRC
+    return D_.ok("Modbus CRC-16", len(x) > 3 and crc16(x[:-2]) == x[-2] | x[-1] << 8)
+
+
+@d("uart-gap-modbus")
+def _(v, o, sid):
+    sh = ushape(o)
+    fr = burst(uart(v, "ui7", **sh), sh["bit"])
+    x = [f["val"] for f in fr]
+    D_ = udec(D(), v, "RXD", "ui7", fr, name=lambda k, y: modbus(k, len(x), y))
+    return D_.ok("Modbus CRC-16", len(x) > 3 and crc16(x[:-2]) == x[-2] | x[-1] << 8).span(fr[0]["t"], fr[-1]["end"], sh["bit"])
+
+
+@d("profibus")
+def _(v, o, sid):
+    # SD2 telegram of the master and the answer of the slave: SD LE LEr SD DA SA FC data FCS ED
     sh = usub(o, "uart_frm")
-    fr = [f for f in uart(v, "uo0", **sh) if not f["brk"]]
-    n = next((k for k in range(1, len(fr)) if fr[k]["t"] - fr[k - 1]["end"] > 5 * sh["bit"]), len(fr))
-    name = None
-    x = [f["val"] for f in fr[:n]]
-    if sid == "modbus-rtu":
-        name = lambda k, y: {0: "address 0x%02X|0x%02X", 1: "function 0x%02X|0x%02X", n - 2: "CRC low 0x%02X|0x%02X", n - 1: "CRC high 0x%02X|0x%02X"}.get(k, "0x%02X") .replace("%02X", "%02X" % y)   # noqa: E731
-    D_ = framed(D(), v, "uo0", sh, "uo1", gap=5, name=name)
-    if sid == "modbus-rtu":
-        if crc16(x[:-2]) != x[-2] | x[-1] << 8:                                     # sender and receiver share the chip's one CRC unit in this run
-            D_.note = "CRC on the line 0x%02X 0x%02X, not 0x%02X 0x%02X: the sender and the receiver use the chip's one CRC unit at the same time in this run" % (x[-2], x[-1], crc16(x[:-2]) & 255, crc16(x[:-2]) >> 8)
-        D_.vals = D_.vals[:-2]
-    return D_
+    D_, tx, rx = D(), burst(uart(v, "uo0", **sh), sh["bit"]), None
+    rx = burst([f for f in uart(v, "ui7", **sh) if f["t"] > tx[-1]["end"]], sh["bit"])
+    for label, pin, fr in (("TXD", "uo0", tx), ("RXD", "ui7", rx)):
+        n = len(fr)
+        nm = {0: "start SD2", 1: "length", 2: "length again", 3: "start SD2", 4: "to station", 5: "from station", 6: "function", n - 2: "checksum", n - 1: "end"}
+        udec(D_, v, label, pin, fr, name=lambda k, y: "%s 0x%02X|0x%02X" % (nm.get(k, "data"), y, y))
+        x = [f["val"] for f in fr]
+        D_.ok("FCS, length and end", n > 8 and x[0] == x[3] == 0x68 and x[1] == x[2] == n - 6 and sum(x[4:-2]) & 255 == x[-2] and x[-1] == 0x16)
+    D_.vals = [[f["val"] for f in tx], [f["val"] for f in rx]]
+    D_.cells = uitems(tx[4:6])[1]
+    return D_.span(tx[0]["t"], rx[-1]["end"], sh["bit"])
 
 
 @d("midi")
