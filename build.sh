@@ -82,7 +82,9 @@ def exists_in_jspe(path):
     return subprocess.run(["git", "-C", jspe, "cat-file", "-e", f"origin/main:{path}"], capture_output=True).returncode == 0
 
 # pictures of diagrams/ that the generator does not list (gallery.json "extra")
-reg = [r for r in registry() + cfg.get("extra", []) if r["name"] not in cfg.get("exclude", [])]
+# _parts.json: schematics, wiring guides and SPICE plots (gen/external.py)
+parts = json.load(open(f"{src}/_parts.json")) if os.path.exists(f"{src}/_parts.json") else []
+reg = [r for r in registry() + parts + cfg.get("extra", []) if r["name"] not in cfg.get("exclude", [])]
 shutil.rmtree("img", ignore_errors=True)
 order = [k for k, _ in cfg["sections"]]
 sections = {k: dict(key=k, title=t, items=[]) for k, t in cfg["sections"]}

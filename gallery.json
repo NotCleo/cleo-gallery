@@ -22,11 +22,19 @@
    "Applications"
   ],
   [
+   "parts",
+   "External parts and wiring"
+  ],
+  [
    "verification",
    "Verification"
   ]
  ],
- "folder_section": {},
+ "folder_section": {
+  "schematics": "parts",
+  "schematics/spice": "parts",
+  "wiring": "parts"
+ },
  "exclude": [],
  "highlights": [
   "four_cases",
@@ -43,7 +51,9 @@
   "can",
   "usb_ls",
   "eth_tx",
-  "eth_rx"
+  "eth_rx",
+  "sensor_emulation",
+  "controller_reload"
  ],
  "seconds": 10,
  "diagrams": {
@@ -219,6 +229,33 @@
     "docs/spec/programs/eth_tx.s",
     "docs/ETHERNET_PMOD.md"
    ]
+  },
+  "sensor_emulation": {
+   "order": -4,
+   "sources": [
+    "docs/CAPABILITY.md",
+    "docs/spec/programs/i2c_tgt.s",
+    "test/test_usecases.py",
+    "sw/tests/test_usecases.py",
+    "scenarios/i2c_sensor_stretch.yaml"
+   ]
+  },
+  "use_sensor_wiring": {
+   "section": "applications",
+   "order": -3
+  },
+  "controller_reload": {
+   "order": -2,
+   "sources": [
+    "docs/CAPABILITY.md",
+    "host/jspe.py",
+    "test/test_usecases.py",
+    "sw/tests/test_usecases.py"
+   ]
+  },
+  "use_reload_wiring": {
+   "section": "applications",
+   "order": -1
   }
  },
  "extra": [
