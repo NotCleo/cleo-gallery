@@ -1,5 +1,5 @@
 {
- "count": 148,
+ "count": 150,
  "sections": [
   {
    "key": "concepts",
@@ -141,6 +141,36 @@
    ]
   },
   {
+   "key": "isa",
+   "title": "Instruction set",
+   "items": [
+    {
+     "id": "isa_formats",
+     "title": "The 6 instruction formats, field by field",
+     "description": "Each row is one kind of instruction word, with its bit fields from bit 15 on the left to bit 0 on the right. The picture is drawn from isa.yaml.",
+     "bullets": [],
+     "light": "img/08_isa/formats.light.png",
+     "dark": "img/08_isa/formats.dark.png",
+     "width": 1880,
+     "height": 1592,
+     "sources": [
+      {
+       "path": "docs/isa.md#12-every-encoding",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/isa.md#12-every-encoding"
+      },
+      {
+       "path": "docs/spec/isa.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/isa.yaml"
+      },
+      {
+       "path": "scripts/isa_card.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/isa_card.py"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "key": "how_it_runs",
    "title": "How a protocol runs",
    "items": [
@@ -150,7 +180,7 @@
      "description": "",
      "bullets": [
       "Per protocol: Three things change: the program (.s file and -D options), the pads (PAD owner, pin, open drain, invert) and the external parts (docs/spec/pins.md section 5).",
-      "Which program: Every program and its pads: the index under Protocols in DIAGRAMS.md (130 rows of docs/protocols.md).",
+      "Which program: Every program and its pads: the program index in diagrams/README.md (130 rows of docs/protocols.md).",
       "Status: All programs run in simulation (ISS, RTL); nothing has run on silicon."
      ],
      "light": "img/03_protocols/how_a_protocol_runs.light.png",
@@ -841,8 +871,8 @@
       "Program: i2c_tgt.s; test: test/test_usecases.py (RTL) and sw/tests/test_usecases.py (ISS).",
       "The controller's I/O must be 3.3 V. Connect GND between the two boards."
      ],
-     "light": "img/wiring/use_sensor_wiring.light.png",
-     "dark": "img/wiring/use_sensor_wiring.dark.png",
+     "light": "img/07_wiring/use_sensor_wiring.light.png",
+     "dark": "img/07_wiring/use_sensor_wiring.dark.png",
      "width": 1922,
      "height": 1126,
      "sources": [
@@ -896,8 +926,8 @@
       "load() stops the old program and takes it off the pins before it writes the next one.",
       "Tests: test/test_usecases.py (RTL) and sw/tests/test_usecases.py (ISS)."
      ],
-     "light": "img/wiring/use_reload_wiring.light.png",
-     "dark": "img/wiring/use_reload_wiring.dark.png",
+     "light": "img/07_wiring/use_reload_wiring.light.png",
+     "dark": "img/07_wiring/use_reload_wiring.dark.png",
      "width": 2138,
      "height": 1370,
      "sources": [
@@ -1105,6 +1135,22 @@
    "title": "External parts and wiring",
    "items": [
     {
+     "id": "pmod_pins",
+     "title": "Pin headers of the demo board",
+     "description": "The three Pmod headers INPUT, BIDIR and OUTPUT, with the bit of the bus on every pin. The three pins of the host link are marked.",
+     "bullets": [],
+     "light": "img/09_layout/pmod_pins.light.png",
+     "dark": "img/09_layout/pmod_pins.dark.png",
+     "width": 1920,
+     "height": 496,
+     "sources": [
+      {
+       "path": "docs/wiring.md#6-io-usage-per-protocol",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/wiring.md#6-io-usage-per-protocol"
+      }
+     ]
+    },
+    {
      "id": "i2c_schematic",
      "title": "Schematic: I2C, SMBus",
      "description": "",
@@ -1112,8 +1158,8 @@
       "Parts: 2 pull-ups to 3.3 V: 4.7 kΩ (400 kHz), 2.2 kΩ for long wires or 1 MHz.",
       "2.2 kΩ for long wires or 1 MHz."
      ],
-     "light": "img/schematics/i2c_schematic.light.png",
-     "dark": "img/schematics/i2c_schematic.dark.png",
+     "light": "img/06_schematics/i2c_schematic.light.png",
+     "dark": "img/06_schematics/i2c_schematic.dark.png",
      "width": 928,
      "height": 680,
      "sources": [
@@ -1131,8 +1177,8 @@
       "Parts: 2 pull-ups to 3.3 V: 4.7 kΩ (400 kHz), 2.2 kΩ for long wires or 1 MHz.",
       "2.2 kΩ for long wires or 1 MHz."
      ],
-     "light": "img/wiring/i2c_wiring.light.png",
-     "dark": "img/wiring/i2c_wiring.dark.png",
+     "light": "img/07_wiring/i2c_wiring.light.png",
+     "dark": "img/07_wiring/i2c_wiring.dark.png",
      "width": 1900,
      "height": 1082,
      "sources": [
@@ -1150,8 +1196,8 @@
       "Parts: 4.7 kΩ pull-up on each CS line.",
       "One CS: a pull-up on uio[0] when programs are changed at run time."
      ],
-     "light": "img/schematics/spi_cs_schematic.light.png",
-     "dark": "img/schematics/spi_cs_schematic.dark.png",
+     "light": "img/06_schematics/spi_cs_schematic.light.png",
+     "dark": "img/06_schematics/spi_cs_schematic.dark.png",
      "width": 928,
      "height": 1336,
      "sources": [
@@ -1169,8 +1215,8 @@
       "Parts: 4.7 kΩ pull-up on each CS line.",
       "One CS: a pull-up on uio[0] when programs are changed at run time."
      ],
-     "light": "img/wiring/spi_cs_wiring.light.png",
-     "dark": "img/wiring/spi_cs_wiring.dark.png",
+     "light": "img/07_wiring/spi_cs_wiring.light.png",
+     "dark": "img/07_wiring/spi_cs_wiring.dark.png",
      "width": 2044,
      "height": 1322,
      "sources": [
@@ -1187,8 +1233,8 @@
      "bullets": [
       "Parts: Pull-ups on IO2 and IO3."
      ],
-     "light": "img/schematics/qspi_schematic.light.png",
-     "dark": "img/schematics/qspi_schematic.dark.png",
+     "light": "img/06_schematics/qspi_schematic.light.png",
+     "dark": "img/06_schematics/qspi_schematic.dark.png",
      "width": 928,
      "height": 1018,
      "sources": [
@@ -1205,8 +1251,8 @@
      "bullets": [
       "Parts: Pull-ups on IO2 and IO3."
      ],
-     "light": "img/wiring/qspi_wiring.light.png",
-     "dark": "img/wiring/qspi_wiring.dark.png",
+     "light": "img/07_wiring/qspi_wiring.light.png",
+     "dark": "img/07_wiring/qspi_wiring.dark.png",
      "width": 1986,
      "height": 1234,
      "sources": [
@@ -1223,8 +1269,8 @@
      "bullets": [
       "Parts: 3.3 V card socket, pull-up on MISO."
      ],
-     "light": "img/schematics/sd_schematic.light.png",
-     "dark": "img/schematics/sd_schematic.dark.png",
+     "light": "img/06_schematics/sd_schematic.light.png",
+     "dark": "img/06_schematics/sd_schematic.dark.png",
      "width": 928,
      "height": 776,
      "sources": [
@@ -1241,8 +1287,8 @@
      "bullets": [
       "Parts: 3.3 V card socket, pull-up on MISO."
      ],
-     "light": "img/wiring/sd_wiring.light.png",
-     "dark": "img/wiring/sd_wiring.dark.png",
+     "light": "img/07_wiring/sd_wiring.light.png",
+     "dark": "img/07_wiring/sd_wiring.dark.png",
      "width": 1930,
      "height": 1138,
      "sources": [
@@ -1259,8 +1305,8 @@
      "bullets": [
       "Parts: 3.3 V RS-485 transceiver, DE and /RE both on uo_out[1]."
      ],
-     "light": "img/schematics/rs485_schematic.light.png",
-     "dark": "img/schematics/rs485_schematic.dark.png",
+     "light": "img/06_schematics/rs485_schematic.light.png",
+     "dark": "img/06_schematics/rs485_schematic.dark.png",
      "width": 1166,
      "height": 604,
      "sources": [
@@ -1277,8 +1323,8 @@
      "bullets": [
       "Parts: 3.3 V RS-485 transceiver, DE and /RE both on uo_out[1]."
      ],
-     "light": "img/wiring/rs485_wiring.light.png",
-     "dark": "img/wiring/rs485_wiring.dark.png",
+     "light": "img/07_wiring/rs485_wiring.light.png",
+     "dark": "img/07_wiring/rs485_wiring.dark.png",
      "width": 1938,
      "height": 1128,
      "sources": [
@@ -1295,8 +1341,8 @@
      "bullets": [
       "Parts: RS-232 level transceiver."
      ],
-     "light": "img/schematics/rs232_schematic.light.png",
-     "dark": "img/schematics/rs232_schematic.dark.png",
+     "light": "img/06_schematics/rs232_schematic.light.png",
+     "dark": "img/06_schematics/rs232_schematic.dark.png",
      "width": 1166,
      "height": 536,
      "sources": [
@@ -1313,8 +1359,8 @@
      "bullets": [
       "Parts: RS-232 level transceiver."
      ],
-     "light": "img/wiring/rs232_wiring.light.png",
-     "dark": "img/wiring/rs232_wiring.dark.png",
+     "light": "img/07_wiring/rs232_wiring.light.png",
+     "dark": "img/07_wiring/rs232_wiring.dark.png",
      "width": 2016,
      "height": 1090,
      "sources": [
@@ -1331,8 +1377,8 @@
      "bullets": [
       "Parts: LIN transceiver with 3.3 V logic, 12 V bus supply."
      ],
-     "light": "img/schematics/lin_schematic.light.png",
-     "dark": "img/schematics/lin_schematic.dark.png",
+     "light": "img/06_schematics/lin_schematic.light.png",
+     "dark": "img/06_schematics/lin_schematic.dark.png",
      "width": 1166,
      "height": 536,
      "sources": [
@@ -1349,8 +1395,8 @@
      "bullets": [
       "Parts: LIN transceiver with 3.3 V logic, 12 V bus supply."
      ],
-     "light": "img/wiring/lin_wiring.light.png",
-     "dark": "img/wiring/lin_wiring.dark.png",
+     "light": "img/07_wiring/lin_wiring.light.png",
+     "dark": "img/07_wiring/lin_wiring.dark.png",
      "width": 2000,
      "height": 1064,
      "sources": [
@@ -1367,8 +1413,8 @@
      "bullets": [
       "Parts: Current-loop driver (OUT), opto-isolator (IN)."
      ],
-     "light": "img/schematics/midi_schematic.light.png",
-     "dark": "img/schematics/midi_schematic.dark.png",
+     "light": "img/06_schematics/midi_schematic.light.png",
+     "dark": "img/06_schematics/midi_schematic.dark.png",
      "width": 1166,
      "height": 744,
      "sources": [
@@ -1385,8 +1431,8 @@
      "bullets": [
       "Parts: Current-loop driver (OUT), opto-isolator (IN)."
      ],
-     "light": "img/wiring/midi_wiring.light.png",
-     "dark": "img/wiring/midi_wiring.dark.png",
+     "light": "img/07_wiring/midi_wiring.light.png",
+     "dark": "img/07_wiring/midi_wiring.dark.png",
      "width": 2080,
      "height": 1098,
      "sources": [
@@ -1403,8 +1449,8 @@
      "bullets": [
       "Parts: SIR transceiver (LED driver and receiver)."
      ],
-     "light": "img/schematics/irda_schematic.light.png",
-     "dark": "img/schematics/irda_schematic.dark.png",
+     "light": "img/06_schematics/irda_schematic.light.png",
+     "dark": "img/06_schematics/irda_schematic.dark.png",
      "width": 784,
      "height": 538,
      "sources": [
@@ -1421,8 +1467,8 @@
      "bullets": [
       "Parts: SIR transceiver (LED driver and receiver)."
      ],
-     "light": "img/wiring/irda_wiring.light.png",
-     "dark": "img/wiring/irda_wiring.dark.png",
+     "light": "img/07_wiring/irda_wiring.light.png",
+     "dark": "img/07_wiring/irda_wiring.dark.png",
      "width": 1798,
      "height": 1042,
      "sources": [
@@ -1440,8 +1486,8 @@
       "Parts: Pull-up on the wire; SDI-12: 5 V translator that follows the pad direction.",
       "SDI-12: put a direction-following 5 V translator in the wire."
      ],
-     "light": "img/schematics/hd_schematic.light.png",
-     "dark": "img/schematics/hd_schematic.dark.png",
+     "light": "img/06_schematics/hd_schematic.light.png",
+     "dark": "img/06_schematics/hd_schematic.dark.png",
      "width": 928,
      "height": 508,
      "sources": [
@@ -1459,8 +1505,8 @@
       "Parts: Pull-up on the wire; SDI-12: 5 V translator that follows the pad direction.",
       "SDI-12: put a direction-following 5 V translator in the wire."
      ],
-     "light": "img/wiring/hd_wiring.light.png",
-     "dark": "img/wiring/hd_wiring.dark.png",
+     "light": "img/07_wiring/hd_wiring.light.png",
+     "dark": "img/07_wiring/hd_wiring.dark.png",
      "width": 1902,
      "height": 1132,
      "sources": [
@@ -1478,8 +1524,8 @@
       "Parts: Card socket, pull-up on I/O, 3 V card supply.",
       "CLK and RST come from RP2350 GPIOs."
      ],
-     "light": "img/schematics/iso7816_schematic.light.png",
-     "dark": "img/schematics/iso7816_schematic.dark.png",
+     "light": "img/06_schematics/iso7816_schematic.light.png",
+     "dark": "img/06_schematics/iso7816_schematic.dark.png",
      "width": 928,
      "height": 508,
      "sources": [
@@ -1497,8 +1543,8 @@
       "Parts: Card socket, pull-up on I/O, 3 V card supply.",
       "CLK and RST come from RP2350 GPIOs."
      ],
-     "light": "img/wiring/iso7816_wiring.light.png",
-     "dark": "img/wiring/iso7816_wiring.dark.png",
+     "light": "img/07_wiring/iso7816_wiring.light.png",
+     "dark": "img/07_wiring/iso7816_wiring.dark.png",
      "width": 1964,
      "height": 1112,
      "sources": [
@@ -1516,8 +1562,8 @@
       "Parts: 3.3 V CAN transceiver (not a 5 V-only part), 10 kΩ pull-up on TXD, 120 Ω termination at each end of the bus.",
       "The transceiver must be a 3.3 V part, not a 5 V-only one."
      ],
-     "light": "img/schematics/can_schematic.light.png",
-     "dark": "img/schematics/can_schematic.dark.png",
+     "light": "img/06_schematics/can_schematic.light.png",
+     "dark": "img/06_schematics/can_schematic.dark.png",
      "width": 1468,
      "height": 634,
      "sources": [
@@ -1535,8 +1581,8 @@
       "Parts: 3.3 V CAN transceiver (not a 5 V-only part), 10 kΩ pull-up on TXD, 120 Ω termination at each end of the bus.",
       "The transceiver must be a 3.3 V part, not a 5 V-only one."
      ],
-     "light": "img/wiring/can_wiring.light.png",
-     "dark": "img/wiring/can_wiring.dark.png",
+     "light": "img/07_wiring/can_wiring.light.png",
+     "dark": "img/07_wiring/can_wiring.dark.png",
      "width": 2246,
      "height": 1130,
      "sources": [
@@ -1553,8 +1599,8 @@
      "bullets": [
       "Parts: 1 pull-up, 2.2 kΩ to 3.3 V."
      ],
-     "light": "img/schematics/can_bench_schematic.light.png",
-     "dark": "img/schematics/can_bench_schematic.dark.png",
+     "light": "img/06_schematics/can_bench_schematic.light.png",
+     "dark": "img/06_schematics/can_bench_schematic.dark.png",
      "width": 928,
      "height": 470,
      "sources": [
@@ -1571,8 +1617,8 @@
      "bullets": [
       "Parts: 1 pull-up, 2.2 kΩ to 3.3 V."
      ],
-     "light": "img/wiring/can_bench_wiring.light.png",
-     "dark": "img/wiring/can_bench_wiring.dark.png",
+     "light": "img/07_wiring/can_bench_wiring.light.png",
+     "dark": "img/07_wiring/can_bench_wiring.dark.png",
      "width": 1922,
      "height": 1074,
      "sources": [
@@ -1589,8 +1635,8 @@
      "bullets": [
       "Parts: J1850 bus transceiver."
      ],
-     "light": "img/schematics/j1850_schematic.light.png",
-     "dark": "img/schematics/j1850_schematic.dark.png",
+     "light": "img/06_schematics/j1850_schematic.light.png",
+     "dark": "img/06_schematics/j1850_schematic.dark.png",
      "width": 1166,
      "height": 536,
      "sources": [
@@ -1607,8 +1653,8 @@
      "bullets": [
       "Parts: J1850 bus transceiver."
      ],
-     "light": "img/wiring/j1850_wiring.light.png",
-     "dark": "img/wiring/j1850_wiring.dark.png",
+     "light": "img/07_wiring/j1850_wiring.light.png",
+     "dark": "img/07_wiring/j1850_wiring.dark.png",
      "width": 2040,
      "height": 1048,
      "sources": [
@@ -1625,8 +1671,8 @@
      "bullets": [
       "Parts: 74AHCT1G125 buffer (OE to GND), 330 Ω series resistor, 5 V supply with ≥ 470 µF."
      ],
-     "light": "img/schematics/ws2812_schematic.light.png",
-     "dark": "img/schematics/ws2812_schematic.dark.png",
+     "light": "img/06_schematics/ws2812_schematic.light.png",
+     "dark": "img/06_schematics/ws2812_schematic.dark.png",
      "width": 1494,
      "height": 468,
      "sources": [
@@ -1643,8 +1689,8 @@
      "bullets": [
       "Parts: 74AHCT1G125 buffer (OE to GND), 330 Ω series resistor, 5 V supply with ≥ 470 µF."
      ],
-     "light": "img/wiring/ws2812_wiring.light.png",
-     "dark": "img/wiring/ws2812_wiring.dark.png",
+     "light": "img/07_wiring/ws2812_wiring.light.png",
+     "dark": "img/07_wiring/ws2812_wiring.dark.png",
      "width": 2102,
      "height": 1172,
      "sources": [
@@ -1662,8 +1708,8 @@
       "Parts: 74AHCT buffer, 5 V supply.",
       "Servo, PPM, DShot, SENT: uo_out[6] only."
      ],
-     "light": "img/schematics/buf5_schematic.light.png",
-     "dark": "img/schematics/buf5_schematic.dark.png",
+     "light": "img/06_schematics/buf5_schematic.light.png",
+     "dark": "img/06_schematics/buf5_schematic.dark.png",
      "width": 1166,
      "height": 576,
      "sources": [
@@ -1681,8 +1727,8 @@
       "Parts: 74AHCT buffer, 5 V supply.",
       "Servo, PPM, DShot, SENT: uo_out[6] only."
      ],
-     "light": "img/wiring/buf5_wiring.light.png",
-     "dark": "img/wiring/buf5_wiring.dark.png",
+     "light": "img/07_wiring/buf5_wiring.light.png",
+     "dark": "img/07_wiring/buf5_wiring.dark.png",
      "width": 1936,
      "height": 1178,
      "sources": [
@@ -1699,8 +1745,8 @@
      "bullets": [
       "Parts: 4.7 kΩ pull-up to 3.3 V."
      ],
-     "light": "img/schematics/onewire_schematic.light.png",
-     "dark": "img/schematics/onewire_schematic.dark.png",
+     "light": "img/06_schematics/onewire_schematic.light.png",
+     "dark": "img/06_schematics/onewire_schematic.dark.png",
      "width": 928,
      "height": 468,
      "sources": [
@@ -1717,8 +1763,8 @@
      "bullets": [
       "Parts: 4.7 kΩ pull-up to 3.3 V."
      ],
-     "light": "img/wiring/onewire_wiring.light.png",
-     "dark": "img/wiring/onewire_wiring.dark.png",
+     "light": "img/07_wiring/onewire_wiring.light.png",
+     "dark": "img/07_wiring/onewire_wiring.dark.png",
      "width": 1900,
      "height": 1064,
      "sources": [
@@ -1735,8 +1781,8 @@
      "bullets": [
       "Parts: 27 kΩ pull-up to 3.3 V, series protection, HDMI connector."
      ],
-     "light": "img/schematics/cec_schematic.light.png",
-     "dark": "img/schematics/cec_schematic.dark.png",
+     "light": "img/06_schematics/cec_schematic.light.png",
+     "dark": "img/06_schematics/cec_schematic.dark.png",
      "width": 1080,
      "height": 468,
      "sources": [
@@ -1753,8 +1799,8 @@
      "bullets": [
       "Parts: 27 kΩ pull-up to 3.3 V, series protection, HDMI connector."
      ],
-     "light": "img/wiring/cec_wiring.light.png",
-     "dark": "img/wiring/cec_wiring.dark.png",
+     "light": "img/07_wiring/cec_wiring.light.png",
+     "dark": "img/07_wiring/cec_wiring.dark.png",
      "width": 2014,
      "height": 1100,
      "sources": [
@@ -1772,8 +1818,8 @@
       "Parts: A pull-up on CLK and on DATA.",
       "Pads are not 5 V tolerant: pull up to 3.3 V."
      ],
-     "light": "img/schematics/ps2_schematic.light.png",
-     "dark": "img/schematics/ps2_schematic.dark.png",
+     "light": "img/06_schematics/ps2_schematic.light.png",
+     "dark": "img/06_schematics/ps2_schematic.dark.png",
      "width": 928,
      "height": 680,
      "sources": [
@@ -1791,8 +1837,8 @@
       "Parts: A pull-up on CLK and on DATA.",
       "Pads are not 5 V tolerant: pull up to 3.3 V."
      ],
-     "light": "img/wiring/ps2_wiring.light.png",
-     "dark": "img/wiring/ps2_wiring.dark.png",
+     "light": "img/07_wiring/ps2_wiring.light.png",
+     "dark": "img/07_wiring/ps2_wiring.dark.png",
      "width": 1902,
      "height": 1106,
      "sources": [
@@ -1810,8 +1856,8 @@
       "Parts: Pull-up to 3.3 V on the data wire (DIO, SWIM).",
       "SWIM: the one wire on uio[4], no CLK."
      ],
-     "light": "img/schematics/od_one_schematic.light.png",
-     "dark": "img/schematics/od_one_schematic.dark.png",
+     "light": "img/06_schematics/od_one_schematic.light.png",
+     "dark": "img/06_schematics/od_one_schematic.dark.png",
      "width": 928,
      "height": 680,
      "sources": [
@@ -1829,8 +1875,8 @@
       "Parts: Pull-up to 3.3 V on the data wire (DIO, SWIM).",
       "SWIM: the one wire on uio[4], no CLK."
      ],
-     "light": "img/wiring/od_one_wiring.light.png",
-     "dark": "img/wiring/od_one_wiring.dark.png",
+     "light": "img/07_wiring/od_one_wiring.light.png",
+     "dark": "img/07_wiring/od_one_wiring.dark.png",
      "width": 1876,
      "height": 1116,
      "sources": [
@@ -1847,8 +1893,8 @@
      "bullets": [
       "Parts: Pull-up on SWDIO."
      ],
-     "light": "img/schematics/swd_schematic.light.png",
-     "dark": "img/schematics/swd_schematic.dark.png",
+     "light": "img/06_schematics/swd_schematic.light.png",
+     "dark": "img/06_schematics/swd_schematic.dark.png",
      "width": 928,
      "height": 640,
      "sources": [
@@ -1865,8 +1911,8 @@
      "bullets": [
       "Parts: Pull-up on SWDIO."
      ],
-     "light": "img/wiring/swd_wiring.light.png",
-     "dark": "img/wiring/swd_wiring.dark.png",
+     "light": "img/07_wiring/swd_wiring.light.png",
+     "dark": "img/07_wiring/swd_wiring.dark.png",
      "width": 1930,
      "height": 1044,
      "sources": [
@@ -1883,8 +1929,8 @@
      "bullets": [
       "Parts: 1.5 kΩ pull-up on MDIO."
      ],
-     "light": "img/schematics/mdio_schematic.light.png",
-     "dark": "img/schematics/mdio_schematic.dark.png",
+     "light": "img/06_schematics/mdio_schematic.light.png",
+     "dark": "img/06_schematics/mdio_schematic.dark.png",
      "width": 928,
      "height": 640,
      "sources": [
@@ -1901,8 +1947,8 @@
      "bullets": [
       "Parts: 1.5 kΩ pull-up on MDIO."
      ],
-     "light": "img/wiring/mdio_wiring.light.png",
-     "dark": "img/wiring/mdio_wiring.dark.png",
+     "light": "img/07_wiring/mdio_wiring.light.png",
+     "dark": "img/07_wiring/mdio_wiring.dark.png",
      "width": 1900,
      "height": 1052,
      "sources": [
@@ -1919,8 +1965,8 @@
      "bullets": [
       "Parts: MII PHY chip, pull-down on TX_EN."
      ],
-     "light": "img/schematics/mii_schematic.light.png",
-     "dark": "img/schematics/mii_schematic.dark.png",
+     "light": "img/06_schematics/mii_schematic.light.png",
+     "dark": "img/06_schematics/mii_schematic.dark.png",
      "width": 928,
      "height": 910,
      "sources": [
@@ -1937,8 +1983,8 @@
      "bullets": [
       "Parts: MII PHY chip, pull-down on TX_EN."
      ],
-     "light": "img/wiring/mii_wiring.light.png",
-     "dark": "img/wiring/mii_wiring.dark.png",
+     "light": "img/07_wiring/mii_wiring.light.png",
+     "dark": "img/07_wiring/mii_wiring.dark.png",
      "width": 2028,
      "height": 1234,
      "sources": [
@@ -1956,8 +2002,8 @@
       "Parts: Pull-ups on LAD[3:0]; Maple: on both lines.",
       "Maple: uio[6] and uio[7], a pull-up on each."
      ],
-     "light": "img/schematics/lpc_schematic.light.png",
-     "dark": "img/schematics/lpc_schematic.dark.png",
+     "light": "img/06_schematics/lpc_schematic.light.png",
+     "dark": "img/06_schematics/lpc_schematic.dark.png",
      "width": 928,
      "height": 1162,
      "sources": [
@@ -1975,8 +2021,8 @@
       "Parts: Pull-ups on LAD[3:0]; Maple: on both lines.",
       "Maple: uio[6] and uio[7], a pull-up on each."
      ],
-     "light": "img/wiring/lpc_wiring.light.png",
-     "dark": "img/wiring/lpc_wiring.dark.png",
+     "light": "img/07_wiring/lpc_wiring.light.png",
+     "dark": "img/07_wiring/lpc_wiring.dark.png",
      "width": 2016,
      "height": 1274,
      "sources": [
@@ -1993,8 +2039,8 @@
      "bullets": [
       "Parts: Transmit: IR LED with a transistor driver; receive: 3.3 V demodulating receiver module (36 to 40 kHz)."
      ],
-     "light": "img/schematics/ir_schematic.light.png",
-     "dark": "img/schematics/ir_schematic.dark.png",
+     "light": "img/06_schematics/ir_schematic.light.png",
+     "dark": "img/06_schematics/ir_schematic.dark.png",
      "width": 1176,
      "height": 886,
      "sources": [
@@ -2011,8 +2057,8 @@
      "bullets": [
       "Parts: Transmit: IR LED with a transistor driver; receive: 3.3 V demodulating receiver module (36 to 40 kHz)."
      ],
-     "light": "img/wiring/ir_wiring.light.png",
-     "dark": "img/wiring/ir_wiring.dark.png",
+     "light": "img/07_wiring/ir_wiring.light.png",
+     "dark": "img/07_wiring/ir_wiring.dark.png",
      "width": 1904,
      "height": 1152,
      "sources": [
@@ -2030,8 +2076,8 @@
       "Parts: Divider or level shifter on every 5 V input.",
       "Choose R1 and R2 for at most 3.3 V at ui_in[6]."
      ],
-     "light": "img/schematics/div5_schematic.light.png",
-     "dark": "img/schematics/div5_schematic.dark.png",
+     "light": "img/06_schematics/div5_schematic.light.png",
+     "dark": "img/06_schematics/div5_schematic.dark.png",
      "width": 1080,
      "height": 600,
      "sources": [
@@ -2049,8 +2095,8 @@
       "Parts: Divider or level shifter on every 5 V input.",
       "Choose R1 and R2 for at most 3.3 V at ui_in[6]."
      ],
-     "light": "img/wiring/div5_wiring.light.png",
-     "dark": "img/wiring/div5_wiring.dark.png",
+     "light": "img/07_wiring/div5_wiring.light.png",
+     "dark": "img/07_wiring/div5_wiring.dark.png",
      "width": 1916,
      "height": 1100,
      "sources": [
@@ -2067,8 +2113,8 @@
      "bullets": [
       "Parts: Open-collector buffer on D0 and D1."
      ],
-     "light": "img/schematics/wiegand_schematic.light.png",
-     "dark": "img/schematics/wiegand_schematic.dark.png",
+     "light": "img/06_schematics/wiegand_schematic.light.png",
+     "dark": "img/06_schematics/wiegand_schematic.dark.png",
      "width": 1166,
      "height": 536,
      "sources": [
@@ -2085,8 +2131,8 @@
      "bullets": [
       "Parts: Open-collector buffer on D0 and D1."
      ],
-     "light": "img/wiring/wiegand_wiring.light.png",
-     "dark": "img/wiring/wiegand_wiring.dark.png",
+     "light": "img/07_wiring/wiegand_wiring.light.png",
+     "dark": "img/07_wiring/wiegand_wiring.dark.png",
      "width": 1938,
      "height": 1160,
      "sources": [
@@ -2103,8 +2149,8 @@
      "bullets": [
       "Parts: Opto-isolated DALI interface, bus power supply (16 V: never on a pad)."
      ],
-     "light": "img/schematics/dali_schematic.light.png",
-     "dark": "img/schematics/dali_schematic.dark.png",
+     "light": "img/06_schematics/dali_schematic.light.png",
+     "dark": "img/06_schematics/dali_schematic.dark.png",
      "width": 1166,
      "height": 536,
      "sources": [
@@ -2121,8 +2167,8 @@
      "bullets": [
       "Parts: Opto-isolated DALI interface, bus power supply (16 V: never on a pad)."
      ],
-     "light": "img/wiring/dali_wiring.light.png",
-     "dark": "img/wiring/dali_wiring.dark.png",
+     "light": "img/07_wiring/dali_wiring.light.png",
+     "dark": "img/07_wiring/dali_wiring.dark.png",
      "width": 1958,
      "height": 1070,
      "sources": [
@@ -2139,8 +2185,8 @@
      "bullets": [
       "Parts: Sensor side: current-loop transmitter and sync-pulse comparator; ECU side: current comparator."
      ],
-     "light": "img/schematics/psi5_schematic.light.png",
-     "dark": "img/schematics/psi5_schematic.dark.png",
+     "light": "img/06_schematics/psi5_schematic.light.png",
+     "dark": "img/06_schematics/psi5_schematic.dark.png",
      "width": 1166,
      "height": 536,
      "sources": [
@@ -2157,8 +2203,8 @@
      "bullets": [
       "Parts: Sensor side: current-loop transmitter and sync-pulse comparator; ECU side: current comparator."
      ],
-     "light": "img/wiring/psi5_wiring.light.png",
-     "dark": "img/wiring/psi5_wiring.dark.png",
+     "light": "img/07_wiring/psi5_wiring.light.png",
+     "dark": "img/07_wiring/psi5_wiring.dark.png",
      "width": 2084,
      "height": 1070,
      "sources": [
@@ -2175,8 +2221,8 @@
      "bullets": [
       "Parts: 3.3 V I2S DAC or ADC module."
      ],
-     "light": "img/schematics/i2s_schematic.light.png",
-     "dark": "img/schematics/i2s_schematic.dark.png",
+     "light": "img/06_schematics/i2s_schematic.light.png",
+     "dark": "img/06_schematics/i2s_schematic.dark.png",
      "width": 776,
      "height": 672,
      "sources": [
@@ -2193,8 +2239,8 @@
      "bullets": [
       "Parts: 3.3 V I2S DAC or ADC module."
      ],
-     "light": "img/wiring/i2s_wiring.light.png",
-     "dark": "img/wiring/i2s_wiring.dark.png",
+     "light": "img/07_wiring/i2s_wiring.light.png",
+     "dark": "img/07_wiring/i2s_wiring.dark.png",
      "width": 1900,
      "height": 1138,
      "sources": [
@@ -2211,8 +2257,8 @@
      "bullets": [
       "Parts: Line driver and line receiver (coax, optical or transformer; LTC: level shifter and comparator)."
      ],
-     "light": "img/schematics/spdif_schematic.light.png",
-     "dark": "img/schematics/spdif_schematic.dark.png",
+     "light": "img/06_schematics/spdif_schematic.light.png",
+     "dark": "img/06_schematics/spdif_schematic.dark.png",
      "width": 1166,
      "height": 774,
      "sources": [
@@ -2229,8 +2275,8 @@
      "bullets": [
       "Parts: Line driver and line receiver (coax, optical or transformer; LTC: level shifter and comparator)."
      ],
-     "light": "img/wiring/spdif_wiring.light.png",
-     "dark": "img/wiring/spdif_wiring.dark.png",
+     "light": "img/07_wiring/spdif_wiring.light.png",
+     "dark": "img/07_wiring/spdif_wiring.dark.png",
      "width": 2014,
      "height": 1080,
      "sources": [
@@ -2247,8 +2293,8 @@
      "bullets": [
       "Parts: RS-422 driver and receiver."
      ],
-     "light": "img/schematics/rs422_schematic.light.png",
-     "dark": "img/schematics/rs422_schematic.dark.png",
+     "light": "img/06_schematics/rs422_schematic.light.png",
+     "dark": "img/06_schematics/rs422_schematic.dark.png",
      "width": 1166,
      "height": 882,
      "sources": [
@@ -2265,8 +2311,8 @@
      "bullets": [
       "Parts: RS-422 driver and receiver."
      ],
-     "light": "img/wiring/rs422_wiring.light.png",
-     "dark": "img/wiring/rs422_wiring.dark.png",
+     "light": "img/07_wiring/rs422_wiring.light.png",
+     "dark": "img/07_wiring/rs422_wiring.dark.png",
      "width": 2136,
      "height": 1138,
      "sources": [
@@ -2283,8 +2329,8 @@
      "bullets": [
       "Parts: LVDS drivers and receivers."
      ],
-     "light": "img/schematics/spw_schematic.light.png",
-     "dark": "img/schematics/spw_schematic.dark.png",
+     "light": "img/06_schematics/spw_schematic.light.png",
+     "dark": "img/06_schematics/spw_schematic.dark.png",
      "width": 1166,
      "height": 882,
      "sources": [
@@ -2301,8 +2347,8 @@
      "bullets": [
       "Parts: LVDS drivers and receivers."
      ],
-     "light": "img/wiring/spw_wiring.light.png",
-     "dark": "img/wiring/spw_wiring.dark.png",
+     "light": "img/07_wiring/spw_wiring.light.png",
+     "dark": "img/07_wiring/spw_wiring.dark.png",
      "width": 2194,
      "height": 1144,
      "sources": [
@@ -2319,8 +2365,8 @@
      "bullets": [
       "Parts: Sender: load-modulation switch and coil; receiver: coil, envelope detector and comparator."
      ],
-     "light": "img/schematics/rfid_schematic.light.png",
-     "dark": "img/schematics/rfid_schematic.dark.png",
+     "light": "img/06_schematics/rfid_schematic.light.png",
+     "dark": "img/06_schematics/rfid_schematic.dark.png",
      "width": 1166,
      "height": 774,
      "sources": [
@@ -2337,8 +2383,8 @@
      "bullets": [
       "Parts: Sender: load-modulation switch and coil; receiver: coil, envelope detector and comparator."
      ],
-     "light": "img/wiring/rfid_wiring.light.png",
-     "dark": "img/wiring/rfid_wiring.dark.png",
+     "light": "img/07_wiring/rfid_wiring.light.png",
+     "dark": "img/07_wiring/rfid_wiring.dark.png",
      "width": 2050,
      "height": 1140,
      "sources": [
@@ -2356,8 +2402,8 @@
       "Parts: 2 series resistors 27 Ω, 1.5 kΩ from uio[6] to D−, micro-USB connector.",
       "uio[6] = 1: attached; released: detached."
      ],
-     "light": "img/schematics/usb_dev_schematic.light.png",
-     "dark": "img/schematics/usb_dev_schematic.dark.png",
+     "light": "img/06_schematics/usb_dev_schematic.light.png",
+     "dark": "img/06_schematics/usb_dev_schematic.dark.png",
      "width": 1080,
      "height": 702,
      "sources": [
@@ -2375,8 +2421,8 @@
       "Parts: 2 series resistors 27 Ω, 1.5 kΩ from uio[6] to D−, micro-USB connector.",
       "uio[6] = 1: attached; released: detached."
      ],
-     "light": "img/wiring/usb_dev_wiring.light.png",
-     "dark": "img/wiring/usb_dev_wiring.dark.png",
+     "light": "img/07_wiring/usb_dev_wiring.light.png",
+     "dark": "img/07_wiring/usb_dev_wiring.dark.png",
      "width": 1956,
      "height": 1124,
      "sources": [
@@ -2393,8 +2439,8 @@
      "bullets": [
       "Parts: 2 pull-downs 15 kΩ, 5 V on VBUS, USB connector."
      ],
-     "light": "img/schematics/usb_host_schematic.light.png",
-     "dark": "img/schematics/usb_host_schematic.dark.png",
+     "light": "img/06_schematics/usb_host_schematic.light.png",
+     "dark": "img/06_schematics/usb_host_schematic.dark.png",
      "width": 928,
      "height": 662,
      "sources": [
@@ -2411,8 +2457,8 @@
      "bullets": [
       "Parts: 2 pull-downs 15 kΩ, 5 V on VBUS, USB connector."
      ],
-     "light": "img/wiring/usb_host_wiring.light.png",
-     "dark": "img/wiring/usb_host_wiring.dark.png",
+     "light": "img/07_wiring/usb_host_wiring.light.png",
+     "dark": "img/07_wiring/usb_host_wiring.dark.png",
      "width": 1964,
      "height": 1052,
      "sources": [
@@ -2429,8 +2475,8 @@
      "bullets": [
       "Parts: Pmod with line driver, 1 kΩ pull-downs, comparator with hysteresis, RJ45 with magnetics; designed, not built."
      ],
-     "light": "img/schematics/eth_schematic.light.png",
-     "dark": "img/schematics/eth_schematic.dark.png",
+     "light": "img/06_schematics/eth_schematic.light.png",
+     "dark": "img/06_schematics/eth_schematic.dark.png",
      "width": 2018,
      "height": 1336,
      "sources": [
@@ -2451,8 +2497,8 @@
      "bullets": [
       "Parts: Pmod with line driver, 1 kΩ pull-downs, comparator with hysteresis, RJ45 with magnetics; designed, not built."
      ],
-     "light": "img/wiring/eth_wiring.light.png",
-     "dark": "img/wiring/eth_wiring.dark.png",
+     "light": "img/07_wiring/eth_wiring.light.png",
+     "dark": "img/07_wiring/eth_wiring.dark.png",
      "width": 1798,
      "height": 1090,
      "sources": [
@@ -2474,10 +2520,10 @@
       "Question: up to which bus capacitance do 4.7 kΩ and 2.2 kΩ meet the I2C rise-time limits?",
       "400 kHz (300 ns): about 75 pF with 4.7 kΩ, about 160 pF with 2.2 kΩ.",
       "100 kHz (1000 ns): about 250 pF with 4.7 kΩ; 2.2 kΩ stays below the limit up to 400 pF.",
-      "Extra, not required by the competition. Netlist: diagrams/schematics/spice/i2c_rise.cir"
+      "Extra, not required by the competition. Netlist: diagrams/06_schematics/spice/i2c_rise.cir"
      ],
-     "light": "img/schematics/spice/i2c_rise.light.png",
-     "dark": "img/schematics/spice/i2c_rise.dark.png",
+     "light": "img/06_schematics/spice/i2c_rise.light.png",
+     "dark": "img/06_schematics/spice/i2c_rise.dark.png",
      "width": 1383,
      "height": 788,
      "sources": [
@@ -2496,10 +2542,10 @@
       "Typical values give 2.45 V, inside the range.",
       "The worst corners do not: 1.88 V low and 2.86 V high. The 15 Ω resistors are therefore to be trimmed on the bench.",
       "Same result as the hand calculation in the Ethernet Pmod design.",
-      "Extra, not required by the competition. Netlist: diagrams/schematics/spice/eth_tx.cir"
+      "Extra, not required by the competition. Netlist: diagrams/06_schematics/spice/eth_tx.cir"
      ],
-     "light": "img/schematics/spice/eth_tx.light.png",
-     "dark": "img/schematics/spice/eth_tx.dark.png",
+     "light": "img/06_schematics/spice/eth_tx.light.png",
+     "dark": "img/06_schematics/spice/eth_tx.dark.png",
      "width": 1383,
      "height": 788,
      "sources": [
@@ -2508,8 +2554,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/wiring.md#10-spice-plots"
       },
       {
-       "path": "diagrams/schematics/spice/eth_tx.cir",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/diagrams/schematics/spice/eth_tx.cir"
+       "path": "diagrams/06_schematics/spice/eth_tx.cir",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/diagrams/06_schematics/spice/eth_tx.cir"
       }
      ]
     },
@@ -2521,10 +2567,10 @@
       "Question: why the 74AHCT1G125?",
       "A 5 V strip needs 3.5 V for a 1. A 3.3 V pad stays below that; the buffer reaches 5 V.",
       "Assumed: 25 Ω outputs and 100 pF of wire and input capacitance.",
-      "Extra, not required by the competition. Netlist: diagrams/schematics/spice/ws2812_level.cir"
+      "Extra, not required by the competition. Netlist: diagrams/06_schematics/spice/ws2812_level.cir"
      ],
-     "light": "img/schematics/spice/ws2812_level.light.png",
-     "dark": "img/schematics/spice/ws2812_level.dark.png",
+     "light": "img/06_schematics/spice/ws2812_level.light.png",
+     "dark": "img/06_schematics/spice/ws2812_level.dark.png",
      "width": 1383,
      "height": 788,
      "sources": [
@@ -3438,8 +3484,8 @@
      "title": "Labelled layout: where each block sits",
      "description": "The GDS picture of the die with the area of each block outlined. The areas are computed from the placed cells of the final layout. The labels give the name and cell count of each block, and the band on the top edge shows the pins.",
      "bullets": [],
-     "light": "img/layout/layout_map.light.png",
-     "dark": "img/layout/layout_map.dark.png",
+     "light": "img/09_layout/layout_map.light.png",
+     "dark": "img/09_layout/layout_map.dark.png",
      "width": 1800,
      "height": 856,
      "sources": [

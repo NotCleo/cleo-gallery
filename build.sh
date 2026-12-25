@@ -2,7 +2,7 @@
 # Rebuild the gallery: images, manifest.json and video/cleo_diagrams.mp4.
 #   ./build.sh [SRC]
 # SRC = JS-PE's diagrams/ folder (default ../JS-PE/diagrams) after its gen/run.py + gen/package.py (PNGs in build/png/, list in _registry.json),
-#       or an unzipped cleo_diagrams.zip (PNGs in png/, list from DIAGRAMS.md).
+#       or an unzipped cleo_diagrams.zip (PNGs in png/, list from README.md).
 # Stops when a file or section that index.html or gallery.json links to is not on JS-PE main.
 # Needs python3 and an ffmpeg with libx264 and drawtext (FFMPEG=/path/to/ffmpeg to choose one).
 # gallery.json: sections, per-diagram section, description and source links, excluded diagrams, video highlights.
@@ -29,10 +29,10 @@ def registry():
     for p in (f"{src}/_registry.json", f"{src}/build/_registry.json"):
         if os.path.exists(p):
             return json.load(open(p))
-    for p in (f"{src}/DIAGRAMS.md", f"{src}/build/DIAGRAMS.md"):
+    for p in (f"{src}/README.md", f"{src}/build/README.md"):
         if os.path.exists(p):
             return from_md(open(p).read())
-    sys.exit(f"no _registry.json or DIAGRAMS.md in {src}")
+    sys.exit(f"no _registry.json or README.md in {src}")
 
 def from_md(md):
     reg, r = [], None

@@ -508,6 +508,7 @@ hard_ip_rx	diagram	Hard IP: receive
 cleo_case_a	diagram	Case 3: hard IP missing, physical interface present (Cleo fills the IP)
 cleo_case_b	diagram	Case 4: hard IP and physical interface missing (Cleo plus a breakout Pmod)
 architecture_diagram	diagram	Cleo architecture: blocks and connections of the RTL
+isa_formats	diagram	The 6 instruction formats, field by field
 how_a_protocol_runs	diagram	How a protocol runs on Cleo (any program, any engine)
 cleo_load	diagram	Cleo: how a protocol program is loaded and started
 cleo_tx	diagram	Cleo: transmit path inside the chip
@@ -543,6 +544,7 @@ bus_monitor	diagram	Bus monitor: Cleo listens and never drives
 protocol_bridge	diagram	Protocol bridge: two engines, the data never passes through the host
 fault_testing	diagram	Fault and robustness testing with -D FAULTS=1
 hil_ci	diagram	Scenario files: one YAML, run on ISS and RTL in CI, board plan ready
+pmod_pins	diagram	Pin headers of the demo board
 i2c_schematic	diagram	Schematic: I2C, SMBus
 i2c_wiring	diagram	Wiring: I2C, SMBus
 spi_cs_schematic	diagram	Schematic: SPI with four chip selects (NCS=4)

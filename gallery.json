@@ -10,6 +10,10 @@
    "Architecture"
   ],
   [
+   "isa",
+   "Instruction set"
+  ],
+  [
    "how_it_runs",
    "How a protocol runs"
   ],
@@ -275,14 +279,14 @@
    "id": "eth_tx_level",
    "sources": [
     "docs/wiring.md#10-spice-plots",
-    "diagrams/schematics/spice/eth_tx.cir"
+    "diagrams/06_schematics/spice/eth_tx.cir"
    ],
    "bullets": [
     "Question: does the Pmod's line driver reach the 2.2 to 2.8 V peak of the standard?",
     "Typical values give 2.45 V, inside the range.",
     "The worst corners do not: 1.88 V low and 2.86 V high. The 15 Ω resistors are therefore to be trimmed on the bench.",
     "Same result as the hand calculation in the Ethernet Pmod design.",
-    "Extra, not required by the competition. Netlist: diagrams/schematics/spice/eth_tx.cir"
+    "Extra, not required by the competition. Netlist: diagrams/06_schematics/spice/eth_tx.cir"
    ]
   },
   "v22_trial": {
@@ -367,11 +371,41 @@
   },
   "eth_pmod": {
    "description": "The Pmod carries a line driver for transmit, a comparator with hysteresis for receive, and ESD protection. The transformers are in the RJ45 jack."
+  },
+  "formats": {
+   "id": "isa_formats",
+   "section": "isa",
+   "description": "Each row is one kind of instruction word, with its bit fields from bit 15 on the left to bit 0 on the right. The picture is drawn from isa.yaml.",
+   "sources": [
+    "docs/isa.md#12-every-encoding",
+    "docs/spec/isa.yaml",
+    "scripts/isa_card.py"
+   ]
+  },
+  "pmod_pins": {
+   "section": "wiring",
+   "order": -1,
+   "description": "The three Pmod headers INPUT, BIDIR and OUTPUT, with the bit of the bus on every pin. The three pins of the host link are marked.",
+   "sources": [
+    "docs/wiring.md#6-io-usage-per-protocol"
+   ]
   }
  },
  "extra": [
   {
-   "folder": "layout",
+   "folder": "08_isa",
+   "name": "formats",
+   "title": "The 6 instruction formats, field by field",
+   "steps": null
+  },
+  {
+   "folder": "09_layout",
+   "name": "pmod_pins",
+   "title": "Pin headers of the demo board",
+   "steps": null
+  },
+  {
+   "folder": "09_layout",
    "name": "layout_map",
    "title": "Labelled layout: where each block sits",
    "steps": null
