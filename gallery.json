@@ -66,147 +66,147 @@
  "seconds": 10,
  "diagrams": {
   "four_cases": {
-   "description": "Four boards, from \"IP and line parts present\" to \"both missing\". Cleo replaces the missing protocol IP; a breakout Pmod adds missing line parts.",
+   "description": "Four boards. The first has both the protocol block and the line parts, the last has neither. Cleo takes the place of the missing protocol block. A breakout Pmod adds the missing line parts.",
    "sources": [
-    "docs/ARCHITECTURE.md#13-concept-diagrams"
+    "docs/architecture.md#13-concept-diagrams"
    ]
   },
   "hard_ip_setup": {
-   "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode registers (speed, framing, controller or target), interrupt and buffer settings, then sets the enable bit.",
+   "description": "How a fixed protocol block in a SoC is set up. The driver writes the mode registers (speed, framing, controller or target) and the interrupt and buffer settings, then sets the enable bit.",
    "sources": [
-    "docs/ARCHITECTURE.md#13-concept-diagrams"
+    "docs/architecture.md#13-concept-diagrams"
    ]
   },
   "hard_ip_tx": {
-   "description": "Sending through hard IP: bytes go into a FIFO or by DMA, the block's state machine frames and times each bit, an interrupt asks for more.",
+   "description": "How a fixed protocol block sends. Bytes go into a FIFO or come by DMA, the state machine of the block frames and times each bit, and an interrupt asks for more.",
    "sources": [
-    "docs/ARCHITECTURE.md#13-concept-diagrams"
+    "docs/architecture.md#13-concept-diagrams"
    ]
   },
   "hard_ip_rx": {
-   "description": "Receiving through hard IP: the block finds the frame start, samples and checks each bit, and hands bytes to the CPU through a FIFO or DMA.",
+   "description": "How a fixed protocol block receives. The block finds the start of the frame, samples and checks each bit, and hands the bytes to the CPU through a FIFO or DMA.",
    "sources": [
-    "docs/ARCHITECTURE.md#13-concept-diagrams"
+    "docs/architecture.md#13-concept-diagrams"
    ]
   },
   "cleo_case_a": {
-   "description": "Line parts present, IP missing: the host loads a protocol program into Cleo, then sends and receives plain bytes over the host link.",
+   "description": "The board has the line parts but no protocol block. The host loads a protocol program into Cleo, then sends and receives plain bytes over the host link.",
    "sources": [
-    "docs/ARCHITECTURE.md#13-concept-diagrams"
+    "docs/architecture.md#13-concept-diagrams"
    ],
    "title": "Case 3: hard IP missing, physical interface present (Cleo fills the IP)"
   },
   "cleo_case_b": {
-   "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and Cleo does the rest: eth_tx.s Manchester-codes frames from memory, the jspe_eth_rx block decodes them and checks CRC-32.",
+   "description": "The board has neither the protocol block nor the line parts, for example for 10BASE-T. A Pmod carries only the analog parts. The program eth_tx.s Manchester-codes the frames from memory, and the jspe_eth_rx block decodes received frames and checks the CRC-32.",
    "sources": [
-    "docs/ARCHITECTURE.md#13-concept-diagrams",
-    "docs/WIRING.md#4-ethernet-10base-t-pmod-simulation-only"
+    "docs/architecture.md#13-concept-diagrams",
+    "docs/wiring.md#4-ethernet-10base-t-pmod-simulation-only"
    ],
    "title": "Case 4: hard IP and physical interface missing (Cleo plus a breakout Pmod)"
   },
   "cleo_load": {
-   "description": "Loading a program: assemble on the PC, then the RP2350 syncs the link, writes and reads back memory, sets the pads and starts the engines together.",
+   "description": "The PC assembles the program. The RP2350 then syncs the link, writes the memory and reads it back, sets the pads and starts the engines together.",
    "section": "how_it_runs",
    "sources": [
-    "docs/ARCHITECTURE.md#106-load-image-and-procedure",
+    "docs/architecture.md#106-load-image-and-procedure",
     "host/jspe.py"
    ]
   },
   "cleo_tx": {
-   "description": "Transmit path inside the chip: host bytes enter an engine's FIFO, and a guarded instruction changes the pad in the clock its timer or event fires.",
+   "description": "Bytes from the host enter the FIFO of an engine. A guarded instruction changes the pad in the clock in which its timer or event fires.",
    "section": "how_it_runs",
    "sources": [
-    "docs/ARCHITECTURE.md#2-data-paths"
+    "docs/architecture.md#2-data-paths"
    ]
   },
   "cleo_rx": {
-   "description": "Receive path inside the chip: pad edges pass a 2-FF synchronizer, the engine samples bits into its shifter, and bytes and events return to the host.",
+   "description": "Pad edges pass a 2-FF synchronizer. The engine samples the bits into its shifter, and bytes and events go back to the host.",
    "section": "how_it_runs",
    "sources": [
-    "docs/ARCHITECTURE.md#2-data-paths"
+    "docs/architecture.md#2-data-paths"
    ]
   },
   "jtag_ctrl": {
-   "description": "JTAG controller on one engine (23 words): the host sends header and data bytes, the engine clocks TCK, TMS and TDI, and returns sampled TDO bytes.",
+   "description": "One engine runs the JTAG controller in 23 words. The host sends header and data bytes. The engine clocks TCK, TMS and TDI and returns the sampled TDO bytes.",
    "sources": [
     "docs/spec/programs/jtag_ctrl.s"
    ]
   },
   "uart": {
-   "description": "UART on two engines: uart_tx.s sends start, 5-9 data bits, parity and stop; uart_rx.s finds the start edge and samples each bit mid-period.",
+   "description": "Two engines run the UART. uart_tx.s sends the start bit, 5 to 9 data bits, parity and stop bit. uart_rx.s finds the start edge and samples each bit in the middle.",
    "sources": [
     "docs/spec/programs/uart_tx.s",
     "docs/spec/programs/uart_rx.s"
    ]
   },
   "spi_ctrl": {
-   "description": "SPI controller on one engine (17-21 words): modes 0-3 and 1-16-bit words, one held instruction pair per byte.",
+   "description": "One engine runs the SPI controller in 17 to 21 words. It covers modes 0 to 3 and words of 1 to 16 bits, with one held instruction pair per byte.",
    "sources": [
     "docs/spec/programs/spi_ctrl.s"
    ]
   },
   "spi_tgt": {
-   "description": "SPI target with a register table (12 words plus table): the engine waits for CS and SCK edges and answers from the table in memory.",
+   "description": "One engine runs the SPI target in 12 words plus the register table. It waits for CS and SCK edges and answers from the table in memory.",
    "sources": [
     "docs/spec/programs/spi_tgt.s"
    ]
   },
   "i2c_ctrl": {
-   "description": "I2C controller on one engine (41-42 words): START, address and data bytes, ACK and STOP, waiting while the target stretches SCL.",
+   "description": "One engine runs the I2C controller in 41 to 42 words. It sends START, address and data bytes, ACK and STOP, and it waits while the target stretches SCL.",
    "sources": [
     "docs/spec/programs/i2c_ctrl.s"
    ]
   },
   "i2c_tgt": {
-   "description": "I2C target, Cleo as the sensor (32 words): matches its address, ACKs, and stretches SCL until the host has supplied the reply.",
+   "description": "One engine runs the I2C target in 32 words, so Cleo takes the place of the sensor. It matches its address, sends the ACK and stretches SCL until the host has supplied the reply.",
    "sources": [
     "docs/spec/programs/i2c_tgt.s"
    ]
   },
   "swd_host": {
-   "description": "Arm SWD host on one engine (68 words): request, turnaround, ACK, data with parity and line reset, driven by host/debug.py.",
+   "description": "One engine runs the Arm SWD host in 68 words: request, turnaround, ACK, data with parity, and line reset. host/debug.py drives it.",
    "sources": [
     "docs/spec/programs/swd_host.s"
    ]
   },
   "mdio_ctrl": {
-   "description": "MDIO station for clause 22 and 45 (48 words): preamble, start, opcode, PHY and register address, turnaround and 16 data bits.",
+   "description": "One engine runs the MDIO station for clauses 22 and 45 in 48 words: preamble, start, opcode, PHY and register address, turnaround and 16 data bits.",
    "sources": [
     "docs/spec/programs/mdio_ctrl.s"
    ]
   },
   "can": {
-   "description": "CAN 2.0A/B node with a transceiver: bit stuffing, CRC-15 and arbitration on transmit; sync, sample point, destuffing and checks on receive.",
+   "description": "A CAN 2.0A/B node with a transceiver. Transmit does bit stuffing, CRC-15 and arbitration. Receive does synchronization, the sample point, destuffing and the checks.",
    "sources": [
     "docs/spec/programs/can2b.s"
    ]
   },
   "ws2812": {
-   "description": "WS2812 (9 words): 1.26 us bits, high 0.42 us for 0 or 0.84 us for 1. SK6812 with QUAD=1 (10 words): 1.2 us bits, high 0.30 or 0.60 us.",
+   "description": "The WS2812 program has 9 words. A bit takes 1.26 us, with the line high for 0.42 us for a 0 and 0.84 us for a 1. With QUAD=1 the program has 10 words and drives SK6812 LEDs: 1.2 us per bit, high for 0.30 or 0.60 us.",
    "sources": [
     "docs/spec/programs/ws2812.s"
    ]
   },
   "manchester": {
-   "description": "Manchester on two engines: TX sends two half-bits per bit, MSB first; RX locks on the mid-bit edge and samples 3/4 of a bit later.",
+   "description": "Two engines run Manchester. The transmitter sends two half-bits per bit, MSB first. The receiver locks on the edge in the middle of a bit and samples 3/4 of a bit later.",
    "sources": [
     "docs/spec/programs/manchester.s"
    ]
   },
   "usb_ls": {
-   "description": "USB 2.0 low-speed device: RX resyncs on every edge, destuffs and checks CRC-16; TX sends NRZI with bit stuffing and replies in about 3 bit times (USB allows 6.5).",
+   "description": "A USB 2.0 low-speed device. The receiver resyncs on every edge, removes stuffed bits and checks the CRC-16. The transmitter sends NRZI with bit stuffing and replies in about 3 bit times (USB allows 6.5).",
    "sources": [
     "docs/spec/programs/usb_ls.s"
    ]
   },
   "eth_tx": {
-   "description": "10BASE-T transmit (31 words at 40 MHz): jspe_feed streams the frame from memory, the engine Manchester-codes it and sends link pulses between frames.",
+   "description": "One engine sends 10BASE-T with 31 words at 40 MHz. The jspe_feed block streams the frame from memory. The engine Manchester-codes it and sends link pulses between frames.",
    "sources": [
     "docs/spec/programs/eth_tx.s"
    ]
   },
   "eth_rx": {
-   "description": "10BASE-T receive in a hardware block: squelch, clock recovery and Manchester decoding, SFD and CRC-32 check, frames written into a memory ring.",
+   "description": "A hardware block receives 10BASE-T. It does squelch, clock recovery, Manchester decoding, start-of-frame detection and the CRC-32 check, and it writes the frames into a ring in memory.",
    "sources": [
     "src/jspe_eth_rx.v"
    ]
@@ -217,37 +217,37 @@
   },
   "layout_map": {
    "section": "implementation",
-   "description": "The GDS picture of the die with the area of each block outlined, computed from the placed cells of the final layout. The labels give the block's name and cell count; the band on the top edge shows where the pins are.",
+   "description": "The GDS picture of the die with the area of each block outlined. The areas are computed from the placed cells of the final layout. The labels give the name and cell count of each block, and the band on the top edge shows the pins.",
    "sources": [
     "scripts/layout_map.py",
-    "docs/AREA.md#4-cells-per-block-after-layout"
+    "docs/area.md#4-cells-per-block-after-layout"
    ]
   },
   "architecture": {
    "order": -1,
-   "description": "Every block of the chip and the connections between them, drawn from the RTL: program load, run, pin I/O and Ethernet receive in 27 numbered steps.",
+   "description": "Every block of the chip and the connections between them, drawn from the RTL. The 27 numbered steps cover program load, run, pin I/O and Ethernet receive.",
    "sources": [
     "src/tt_um_notcleo_jspe.v",
     "src/jspe_engine.v",
-    "docs/ARCHITECTURE.md#2-data-paths"
+    "docs/architecture.md#2-data-paths"
    ],
    "section": "architecture",
    "id": "architecture_diagram"
   },
   "ethernet_10baset": {
-   "description": "Transmit and receive in one picture: a program on one engine sends frames from memory, four small receive blocks (the only protocol-specific RTL on the chip) store frames in a ring, and a Pmod carries only analog parts. Simulation only; the Pmod is not built.",
+   "description": "Transmit and receive in one picture. A program on one engine sends frames from memory. Four small receive blocks, the only protocol-specific RTL on the chip, store frames in a ring. A Pmod carries only analog parts. This is simulation only, and the Pmod is not built.",
    "section": "protocols",
    "sources": [
     "src/jspe_eth_rx.v",
     "src/jspe_eth_dpll.v",
     "docs/spec/programs/eth_tx.s",
-    "docs/WIRING.md#8-ethernet-pmod-parts-and-calculations"
+    "docs/wiring.md#8-ethernet-pmod-parts-and-calculations"
    ]
   },
   "sensor_emulation": {
    "order": -4,
    "sources": [
-    "docs/APPLICATIONS.md#2-sensor-emulation-cleo-as-an-i2c-sensor",
+    "docs/applications.md#2-sensor-emulation-cleo-as-an-i2c-sensor",
     "docs/spec/programs/i2c_tgt.s",
     "test/test_usecases.py",
     "sw/tests/test_usecases.py",
@@ -261,7 +261,7 @@
   "controller_reload": {
    "order": -2,
    "sources": [
-    "docs/APPLICATIONS.md#3-controller-in-a-system-uart-spi-or-i2c-reloaded-as-needed",
+    "docs/applications.md#3-controller-in-a-system-uart-spi-or-i2c-reloaded-as-needed",
     "host/jspe.py",
     "test/test_usecases.py",
     "sw/tests/test_usecases.py"
@@ -274,7 +274,7 @@
   "spice/eth_tx": {
    "id": "eth_tx_level",
    "sources": [
-    "docs/WIRING.md#10-spice-plots",
+    "docs/wiring.md#10-spice-plots",
     "diagrams/schematics/spice/eth_tx.cir"
    ],
    "bullets": [
@@ -287,78 +287,86 @@
   },
   "v22_trial": {
    "sources": [
-    "docs/PROTOCOLS.md#8-flexibility-trial",
+    "docs/protocols.md#8-flexibility-trial",
     "sw/trial/draw.py",
     "sw/trial/new_protocol.py"
    ]
   },
   "v08_random": {
    "doc_section": {
-    "docs/VERIFICATION.md": "10.3"
+    "docs/verification.md": "10.3"
    }
   },
   "v09_coverage": {
    "doc_section": {
-    "docs/VERIFICATION.md": "10"
+    "docs/verification.md": "10"
    }
   },
   "v11_mutation": {
    "doc_section": {
-    "docs/VERIFICATION.md": "11"
+    "docs/verification.md": "11"
    }
   },
   "v15_signoff": {
    "doc_section": {
-    "docs/VERIFICATION.md": "4"
+    "docs/verification.md": "4"
    }
   },
   "driver_test": {
    "sources": [
-    "docs/APPLICATIONS.md#4-driver-and-firmware-test-for-other-devices",
-    "docs/PROTOCOLS.md"
+    "docs/applications.md#4-driver-and-firmware-test-for-other-devices",
+    "docs/protocols.md"
    ]
   },
   "bus_monitor": {
    "sources": [
-    "docs/APPLICATIONS.md#5-bus-monitor",
+    "docs/applications.md#5-bus-monitor",
     "docs/spec/programs/i2c_mon.s",
     "docs/spec/programs/spi_mon.s",
     "docs/spec/programs/uart_mon.s",
     "docs/spec/programs/usb_sniff.s",
     "docs/spec/programs/can2b.s",
-    "docs/PROTOCOLS.md",
-    "docs/spec/PINS.md"
+    "docs/protocols.md",
+    "docs/spec/pins.md"
    ]
   },
   "protocol_bridge": {
    "sources": [
-    "docs/APPLICATIONS.md#6-protocol-bridge",
+    "docs/applications.md#6-protocol-bridge",
     "docs/spec/programs/bridge_uart_spi.s",
     "docs/spec/programs/bridge_i2c_uart.s",
-    "docs/spec/MEMMAP.md",
-    "docs/PROTOCOLS.md"
+    "docs/spec/memmap.md",
+    "docs/protocols.md"
    ]
   },
   "fault_testing": {
    "sources": [
-    "docs/APPLICATIONS.md#7-fault-and-robustness-testing",
+    "docs/applications.md#7-fault-and-robustness-testing",
     "docs/spec/programs/fault_design.md",
     "host/fault.py",
     "scenarios/fault_campaign_uart.yaml",
-    "docs/PROTOCOLS.md"
+    "docs/protocols.md"
    ]
   },
   "eth_schematic": {
    "sources": [
-    "docs/WIRING.md#9-schematics-and-wiring-guides",
+    "docs/wiring.md#9-schematics-and-wiring-guides",
     "docs/spec/programs/eth_tx.s"
    ]
   },
   "eth_wiring": {
    "sources": [
-    "docs/WIRING.md#9-schematics-and-wiring-guides",
+    "docs/wiring.md#9-schematics-and-wiring-guides",
     "docs/spec/programs/eth_tx.s"
    ]
+  },
+  "demo_board_echo": {
+   "section": "how_it_runs",
+   "order": 1,
+   "description": "The RP2350 loads two programs over the host link. Engine 0 sends UART bytes to a second UART of the RP2350, and engine 1 receives the bytes that this UART sends. The picture names the RP2350 pin and the Cleo pin of each wire."
+  },
+  "eth_pmod": {
+   "description": "The Pmod carries a line driver for transmit, a comparator with hysteresis for receive, and ESD protection. The transformers are in the RJ45 jack."
   }
  },
  "extra": [
@@ -370,31 +378,29 @@
   }
  ],
  "doc_names": {
-  "docs/INTERFACING.md": "docs/WIRING.md#2-device-table",
-  "docs/ETHERNET_PMOD.md": "docs/WIRING.md#8-ethernet-pmod-parts-and-calculations",
-  "docs/CAPABILITY.md": "docs/PROTOCOLS.md#2-every-protocol",
-  "docs/PROTOCOL_MATRIX.md": "docs/PROTOCOLS.md#2-every-protocol",
-  "docs/PROGRAMS.md": "docs/PROTOCOLS.md#3-families",
-  "docs/PROGRAMS_BY_PROTOCOL.md": "docs/PROTOCOLS.md#3-families",
-  "docs/FLEXIBILITY_TRIAL.md": "docs/PROTOCOLS.md#8-flexibility-trial",
-  "docs/ISA_REFERENCE.md": "docs/ISA.md",
-  "docs/ISA_CARD.md": "docs/ISA.md#12-every-encoding",
-  "docs/HOST_INTERFACE.md": "docs/ARCHITECTURE.md#10-host-link-chip-side",
-  "docs/DESIGN_RATIONALE.md": "docs/ARCHITECTURE.md#11-why-this-design",
-  "docs/CYCLES.md": "docs/TIMING.md#5-cycle-counts-per-scenario",
-  "docs/IR_DROP.md": "docs/POWER.md#ir-drop-hand-estimate-verif_plan-9",
-  "docs/COVERAGE.md": "docs/VERIFICATION.md#10-coverage",
-  "docs/MUTATION.md": "docs/VERIFICATION.md#11-mutation",
-  "docs/NETLIST_EQUIV.md": "docs/VERIFICATION.md#12-netlist-equivalence",
-  "docs/SDF_SIM.md": "docs/VERIFICATION.md#13-gate-level-with-real-delays-sdf",
-  "docs/SIGROK.md": "docs/VERIFICATION.md#14-sigrok-cross-check",
-  "docs/INTEROP.md": "docs/VERIFICATION.md#15-interoperability-with-outside-software",
-  "docs/MARGIN.md": "docs/VERIFICATION.md#16-timing-margin",
+  "docs/INTERFACING.md": "docs/wiring.md#2-device-table",
+  "docs/ETHERNET_PMOD.md": "docs/wiring.md#8-ethernet-pmod-parts-and-calculations",
+  "docs/CAPABILITY.md": "docs/protocols.md#2-every-protocol",
+  "docs/PROTOCOL_MATRIX.md": "docs/protocols.md#2-every-protocol",
+  "docs/PROGRAMS.md": "docs/protocols.md#3-families",
+  "docs/PROGRAMS_BY_PROTOCOL.md": "docs/protocols.md#3-families",
+  "docs/FLEXIBILITY_TRIAL.md": "docs/protocols.md#8-flexibility-trial",
+  "docs/ISA_REFERENCE.md": "docs/isa.md",
+  "docs/ISA_CARD.md": "docs/isa.md#12-every-encoding",
+  "docs/HOST_INTERFACE.md": "docs/architecture.md#10-host-link-chip-side",
+  "docs/DESIGN_RATIONALE.md": "docs/architecture.md#11-why-this-design",
+  "docs/CYCLES.md": "docs/timing.md#5-cycle-counts-per-scenario",
+  "docs/IR_DROP.md": "docs/power.md#ir-drop-hand-estimate-verif_plan-9",
+  "docs/COVERAGE.md": "docs/verification.md#10-coverage",
+  "docs/MUTATION.md": "docs/verification.md#11-mutation",
+  "docs/NETLIST_EQUIV.md": "docs/verification.md#12-netlist-equivalence",
+  "docs/SDF_SIM.md": "docs/verification.md#13-gate-level-with-real-delays-sdf",
+  "docs/SIGROK.md": "docs/verification.md#14-sigrok-cross-check",
+  "docs/INTEROP.md": "docs/verification.md#15-interoperability-with-outside-software",
+  "docs/MARGIN.md": "docs/verification.md#16-timing-margin",
   "docs/GETTING_STARTED.md": "template/README.md",
   "docs/DEMO_BOARD.md": "template/README.md",
   "docs/REPO_MAP.md": "README.md"
  },
- "planned": [
-  "template/README.md"
- ]
+ "planned": []
 }

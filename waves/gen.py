@@ -15,7 +15,7 @@ import pads as P                                                                
 TMP, IMG = os.path.join(HERE, "tmp"), os.path.join(HERE, "img")
 ROWS = {r["id"]: r for r in scn_load.rows()}
 CYC = {}
-for r in csv.DictReader(open(os.path.join(JSPE, "docs/scenarios/CYCLES.csv"))):
+for r in csv.DictReader(open(os.path.join(JSPE, "docs/scenarios/cycles.csv"))):
     CYC.setdefault(r["id"], []).append(r)
 HOST = [("H_RX", "ui3"), ("H_TX", "uo4"), ("H_RDY", "uo5")]
 
@@ -64,7 +64,7 @@ def plain_path(sid):
 
 
 def recording(sid):
-    # over the host link where that run passed, else the run behind CYCLES.md (host bytes by backdoor, link idle)
+    # over the host link where that run passed, else the run behind docs/timing.md (host bytes by backdoor, link idle)
     if sid == "eth-rx":
         return [(eth_rx(), True)]
     out = []

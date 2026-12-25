@@ -512,6 +512,7 @@ how_a_protocol_runs	diagram	How a protocol runs on Cleo (any program, any engine
 cleo_load	diagram	Cleo: how a protocol program is loaded and started
 cleo_tx	diagram	Cleo: transmit path inside the chip
 cleo_rx	diagram	Cleo: receive path inside the chip
+demo_board_echo	diagram	UART echo on the demo board: which RP2350 pin meets which Cleo pin
 jtag_ctrl	diagram	JTAG controller (jtag_ctrl.s)
 uart	diagram	UART TX and RX (uart_tx.s on E0, uart_rx.s on E1)
 spi_ctrl	diagram	SPI controller (spi_ctrl.s on E0)
@@ -527,6 +528,7 @@ usb_ls	diagram	USB 2.0 low-speed device (usb_ls.s: TX on E0, RX on E1)
 eth_tx	diagram	10BASE-T transmit (eth_tx.s on E0, fed from memory by jspe_feed)
 eth_rx	diagram	10BASE-T receive (hardware block jspe_eth_rx, frames into a memory ring)
 ethernet_10baset	diagram	10BASE-T on Cleo: transmit is a program, receive has dedicated RTL
+eth_pmod	diagram	Ethernet Pmod: the analog parts between Cleo and the RJ45 jack
 bridge_uart_spi	diagram	Bridge UART RX → SPI controller TX (bridge_uart_spi.s on E1 and E0)
 bridge_i2c_uart	diagram	Bridge I2C target write → UART TX (bridge_i2c_uart.s on E0 and E1)
 monitor	diagram	SPI monitor: two engines listen, no pad is driven (spi_mon.s on E0 and E1)

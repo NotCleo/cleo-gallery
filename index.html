@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cleo diagram gallery</title>
-<meta name="description" content="Numbered flow diagrams of Cleo, a programmable protocol emulator chip: what it is for, how a protocol runs on it, and the protocols it runs.">
+<meta name="description" content="Diagrams and simulated waveforms of Cleo, a programmable protocol emulator chip.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   :root {
@@ -99,12 +99,12 @@
 <div class="wrap">
   <header>
     <h1>Cleo diagram gallery</h1>
-    <p>Numbered flow diagrams of Cleo, a programmable protocol emulator chip: blocks, arrows and numbered steps on the arrows. The theme follows your system's light or dark setting; click a diagram to open it full size. Simulated <a href="#waveforms">waveforms</a> of every protocol, with a table of its signals, follow the diagrams.</p>
+    <p>Cleo is a programmable protocol emulator chip. Each diagram shows blocks and arrows, and the numbers on the arrows give the order of the steps. The page follows the light or dark setting of your system. Click a diagram to open it full size. Simulated <a href="#waveforms">waveforms</a> of every protocol, with a table of its signals, follow the diagrams.</p>
     <p id="meta"></p>
     <section id="history" class="video">
       <h2>Project history</h2>
       <video src="video/cleo_history.mp4" poster="video/history_poster.jpg" controls muted loop playsinline preload="none"></video>
-      <p>Every file of JS-PE from the first commit (20 Nov 2026) to 22 Dec 2026, drawn by Gource at 2x speed, 20 s. <a href="video/cleo_history.mp4" download="cleo_history.mp4">Download the MP4</a></p>
+      <p>The files of JS-PE from 20 Nov 2026, the first commit on main, to 22 Dec 2026. Gource drew the video. It runs at 2x speed and takes 20 s. <a href="video/cleo_history.mp4" download="cleo_history.mp4">Download the MP4</a></p>
     </section>
   </header>
   <nav aria-label="Diagram index" id="index-top">
@@ -116,8 +116,8 @@
     <p class="note" id="loading">Loading the pictures ...</p>
     <section id="getting-started">
       <h2>Getting started</h2>
-      <p class="lead">Cleo is a chip that runs a bus protocol as a small program. To try one you need no hardware: write or pick a program, assemble it (the assembler checks the timing), and run it in the simulator and on the RTL. On the Tiny Tapeout demo board the same image is loaded over three pins.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/template/README.md">Getting started</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md">Software</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md">Protocols</a></p>
+      <p class="lead">Cleo is a chip that runs a bus protocol as a small program. You can try one without hardware. Pick or write a program, assemble it, and run it in the simulator and on the RTL. The assembler checks the timing paths that the program marks. On the Tiny Tapeout demo board the host would load the same image over three pins.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/template/README.md">Getting started</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/software.md">Software</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md">Protocols</a></p>
       <pre><code>git clone https://github.com/NotCleo/JS-PE &amp;&amp; cd JS-PE
 mkdir -p build
 python3 sw/jspe_asm.py -D CLK_HZ=50000000 docs/spec/programs/uart_tx.s -o build/uart_tx   # assemble, timing checked
@@ -125,55 +125,55 @@ python3 -m pytest -q sw/tests/test_uart.py -k tx_rates                          
     </section>
     <section id="concepts">
       <h2>Concepts</h2>
-      <p class="lead">When Cleo helps: a board has the protocol block and the line parts, only one of them, or neither.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams">Architecture, concept diagrams</a></p>
+      <p class="lead">A board can have the protocol block and the line parts, only one of them, or neither. The diagrams show what Cleo replaces in each case.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#13-concept-diagrams">Architecture, concept diagrams</a></p>
     </section>
     <section id="architecture">
       <h2>Architecture</h2>
       <p class="lead">Four equal engines share one 512 x 16 program memory. Each engine holds one instruction with a guard (a pin edge, a timer event, a FIFO level or a condition) and carries it out in the clock in which the guard becomes true. Only the 10BASE-T receiver is specific to a protocol.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md">Architecture</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/src/tt_um_notcleo_jspe.v">top module</a></p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md">Architecture</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/src/tt_um_notcleo_jspe.v">top module</a></p>
     </section>
     <section id="isa">
       <h2>Instruction set</h2>
-      <p class="lead">16-bit instructions in 6 formats: 67 instructions and 15 configuration registers. Most instructions read <code>guard : operation</code>, for example <code>@tick : p0 &lt;- out</code>, which puts the next data bit on a pin when the bit timer ticks. One file, isa.yaml, generates the tables of the assembler and the simulator and the header of the RTL.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/ISA.md">Instruction set</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/spec/isa.yaml">isa.yaml</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/uart_tx.s">an example, uart_tx.s</a></p>
+      <p class="lead">Instructions are 16 bits wide. There are 67 instructions in 6 formats, and 15 configuration registers. Most instructions read <code>guard : operation</code>, for example <code>@tick : p0 &lt;- out</code>, which puts the next data bit on a pin when the bit timer ticks. One file, isa.yaml, generates the tables of the assembler and the simulator and the header of the RTL.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/isa.md">Instruction set</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/spec/isa.yaml">isa.yaml</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/uart_tx.s">an example, uart_tx.s</a></p>
     </section>
     <section id="how_it_runs">
       <h2>How a protocol runs</h2>
     </section>
     <section id="protocols">
       <h2>Protocols</h2>
-      <p class="lead">The protocols of the brief and those added later, each as a program. The pins and what they do are listed with the <a href="#waveforms">waveforms</a>.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md">Protocols</a></p>
+      <p class="lead">Each protocol is a program. This section covers the protocols of the brief and some of those added later. The pins and what they do are listed with the <a href="#waveforms">waveforms</a>.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md">Protocols</a></p>
     </section>
     <section id="applications">
       <h2>Applications</h2>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md">Applications</a></p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/applications.md">Applications</a></p>
     </section>
     <section id="wiring">
       <h2>External parts and wiring</h2><span id="parts"></span>
-      <p class="lead">Schematic and wiring picture for each protocol that needs parts outside the chip. Nothing here has been built.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md">Wiring</a></p>
+      <p class="lead">Some protocols need parts outside the chip. Each has a schematic and a wiring picture here. None of these circuits has been built.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/wiring.md">Wiring</a></p>
     </section>
     <section id="software">
       <h2>Software</h2>
-      <p class="lead">On the PC: the assembler, a cycle-accurate simulator (ISS) and the tests. On the RP2350 of the demo board: a MicroPython loader, which syncs the link, loads an image and then moves bytes to and from the engines, and one small module per protocol family on top. The board code has run against the simulator only, not on hardware.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md">Software</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/sw/jspe_asm.py">assembler</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/sw/jspe_iss.py">simulator</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/host/jspe.py">loader</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/host/examples/README.md">host examples</a></p>
+      <p class="lead">The assembler, a cycle-accurate simulator (ISS) and the tests run on the PC. A MicroPython loader runs on the RP2350 of the demo board. It syncs the link, loads an image and then moves bytes to and from the engines. Each protocol family has a small module on top of it. The board code has run against the simulator only, not on hardware.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/software.md">Software</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/sw/jspe_asm.py">assembler</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/sw/jspe_iss.py">simulator</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/host/jspe.py">loader</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/host/examples/README.md">host examples</a></p>
     </section>
     <section id="verification">
       <h2>Verification</h2>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md">Verification</a></p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md">Verification</a></p>
     </section>
     <section id="implementation">
       <h2>Implementation</h2><span id="physical"></span>
-      <p class="lead">The chip is laid out for Tiny Tapeout on the IHP SG13 CMOS5L 130 nm process: 8x4 tiles, rated at 50 MHz, with a 512 x 16 SRAM macro. The layout passes timing in three corners, DRC, LVS, the antenna check and the Tiny Tapeout precheck. There is no silicon yet.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/IMPLEMENTATION.md">Implementation</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/TIMING.md">Timing</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/AREA.md">Area</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/POWER.md">Power</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/AI_USAGE.md">AI usage</a></p>
+      <p class="lead">The layout uses the IHP SG13 CMOS5L 130 nm process and 8x4 Tiny Tapeout tiles, with a 512 x 16 SRAM macro. It is rated at 50 MHz. It passes timing in three corners, DRC, LVS, the antenna check and the Tiny Tapeout precheck. The chip has not been made.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/implementation.md">Implementation</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/timing.md">Timing</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/area.md">Area</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/power.md">Power</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/ai_usage.md">AI usage</a></p>
     </section>
     <section id="waveforms">
       <h2>Waveforms</h2>
-      <p class="lead">Simulation: pads of the chip from the instruction-set simulator (ISS), drawn from VCD files in the look of the Surfer viewer. First panel of each protocol: reset, program load over the host link and the first traffic, with long stretches cut out. Then one panel per mode with one transaction, decoded in the rows on top; time and clocks are counted from the start of the panel. Scroll a panel sideways to follow it. Slow buses are drawn at fewer pixels per clock and have an edge zoom below. The name after the protocol is the scenario in the timing document, which has the measured clock counts.</p>
-      <p class="lead">Above the panels of each protocol, a table names its signals. Pins are the default ones of the program. Directions are seen from Cleo: an open-drain pin only pulls low and needs a pull-up outside; high-Z means that the pin is released.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/WAVEFORMS.md">Waveforms</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/TIMING.md#5-cycle-counts-per-scenario">Timing</a></p>
+      <p class="lead">The waveforms show the pads of the chip in the instruction-set simulator (ISS). They are drawn from VCD files in the look of the Surfer viewer. The first panel of each protocol shows reset, program load over the host link and the first traffic, with long stretches cut out. After it comes one panel per mode with one transaction, decoded in the rows on top. Time and clocks are counted from the start of the panel. Scroll a panel sideways to follow it. Slow buses are drawn at fewer pixels per clock and have an edge zoom below. The name after the protocol is the scenario in the timing document, which has the measured clock counts.</p>
+      <p class="lead">Above the panels of each protocol, a table names its signals. Pins are the default ones of the program. Directions are seen from Cleo. An open-drain pin only pulls low and needs a pull-up outside. High-Z means that the pin is released.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/waveforms.md">Waveforms</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/timing.md#5-cycle-counts-per-scenario">Timing</a></p>
       <div class="tbl" id="wave-host-link"><table class="sig">
         <caption>In every panel: clock, reset and host link</caption>
         <thead><tr><th>Signal</th><th>Pin</th><th>Direction</th><th>What it means</th></tr></thead>
@@ -260,13 +260,13 @@ function waveforms(waves, signals, links) {
 
 Promise.all([getJson("manifest.json"), getJson("waves/waves.json"), getJson("waves/signals.json")]).then(([m, waves, signals]) => {
   const index = document.getElementById("index"), gallery = document.getElementById("gallery");
-  document.getElementById("meta").append(`${m.count} diagrams, more being added. Source: `,
+  document.getElementById("meta").append(`${m.count} diagrams. Source: `,
     el("a", { href: "https://github.com/NotCleo/JS-PE", textContent: "NotCleo/JS-PE" }), ".");
   if (m.video) {
     const v = m.video;
     document.querySelector("header").append(el("div", { className: "video" },
       el("video", { src: v.src, poster: v.poster, controls: true, preload: "none", playsInline: true }),
-      el("p", {}, `Highlights: ${v.diagrams} diagrams, ${v.seconds} s. `, el("a", { href: v.src, download: "cleo_diagrams.mp4", textContent: "Download the MP4" }))));
+      el("p", {}, `This video shows ${v.diagrams} of the diagrams in ${v.seconds} s. `, el("a", { href: v.src, download: "cleo_diagrams.mp4", textContent: "Download the MP4" }))));
   }
   const links = new Map(), pics = [];
   const lists = {};

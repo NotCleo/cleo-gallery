@@ -3,6 +3,7 @@
 #   ./build.sh [SRC]
 # SRC = JS-PE's diagrams/ folder (default ../JS-PE/diagrams) after its gen/run.py + gen/package.py (PNGs in build/png/, list in _registry.json),
 #       or an unzipped cleo_diagrams.zip (PNGs in png/, list from DIAGRAMS.md).
+# Stops when a file or section that index.html or gallery.json links to is not on JS-PE main.
 # Needs python3 and an ffmpeg with libx264 and drawtext (FFMPEG=/path/to/ffmpeg to choose one).
 # gallery.json: sections, per-diagram section, description and source links, excluded diagrams, video highlights.
 # Bullets (or the Note steps) and the free-text sources of _registry.json become each diagram's list and links.
@@ -80,6 +81,7 @@ def size(p):
 def text_fix(t):
     # no em dash on the site, docs under their new names
     t = re.sub(r"\s*\u2014\s*", ", ", t)
+    t = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", t)   # the page shows plain text, no Markdown links
     for a, b in docs.items():
         t = t.replace(a, b.split("#")[0])
     return t
@@ -114,6 +116,15 @@ for new in docs.values():
         sys.exit(f"doc_names: {file} is not on JS-PE main")
     if sec and heads(file) and sec not in map(anchor, heads(file)):
         sys.exit(f"doc_names: {file} has no section #{sec}")
+
+# links to JS-PE written by hand: in index.html and as sources in gallery.json
+page = re.findall(r'github\.com/NotCleo/JS-PE/(?:blob|tree)/main/([^"\s]+)"', open("index.html").read())
+for path in page + [p for o in over.values() for p in o.get("sources", [])]:
+    file, _, sec = path.partition("#")
+    if exists_in_jspe(file.rstrip("/")) is False and file not in cfg.get("planned", []):
+        sys.exit(f"link to {file}, which is not on JS-PE main")
+    if sec and heads(file) and sec not in map(anchor, heads(file)):
+        sys.exit(f"link to {file}#{sec}: no such section")
 
 # pictures of diagrams/ that the generator does not list (gallery.json "extra")
 # _parts.json: schematics, wiring guides and SPICE plots (gen/external.py)

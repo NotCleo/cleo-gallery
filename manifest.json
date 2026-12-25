@@ -1,5 +1,5 @@
 {
- "count": 146,
+ "count": 148,
  "sections": [
   {
    "key": "concepts",
@@ -8,7 +8,7 @@
     {
      "id": "four_cases",
      "title": "When Cleo helps: hard IP and physical interface present or missing",
-     "description": "Four boards, from \"IP and line parts present\" to \"both missing\". Cleo replaces the missing protocol IP; a breakout Pmod adds missing line parts.",
+     "description": "Four boards. The first has both the protocol block and the line parts, the last has neither. Cleo takes the place of the missing protocol block. A breakout Pmod adds the missing line parts.",
      "bullets": [],
      "light": "img/01_concepts/four_cases.light.png",
      "dark": "img/01_concepts/four_cases.dark.png",
@@ -16,15 +16,15 @@
      "height": 1256,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
+       "path": "docs/architecture.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#13-concept-diagrams"
       }
      ]
     },
     {
      "id": "hard_ip_setup",
      "title": "Hard IP: mode setup",
-     "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode registers (speed, framing, controller or target), interrupt and buffer settings, then sets the enable bit.",
+     "description": "How a fixed protocol block in a SoC is set up. The driver writes the mode registers (speed, framing, controller or target) and the interrupt and buffer settings, then sets the enable bit.",
      "bullets": [],
      "light": "img/01_concepts/hard_ip_setup.light.png",
      "dark": "img/01_concepts/hard_ip_setup.dark.png",
@@ -32,15 +32,15 @@
      "height": 1316,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
+       "path": "docs/architecture.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#13-concept-diagrams"
       }
      ]
     },
     {
      "id": "hard_ip_tx",
      "title": "Hard IP: transmit",
-     "description": "Sending through hard IP: bytes go into a FIFO or by DMA, the block's state machine frames and times each bit, an interrupt asks for more.",
+     "description": "How a fixed protocol block sends. Bytes go into a FIFO or come by DMA, the state machine of the block frames and times each bit, and an interrupt asks for more.",
      "bullets": [],
      "light": "img/01_concepts/hard_ip_tx.light.png",
      "dark": "img/01_concepts/hard_ip_tx.dark.png",
@@ -48,15 +48,15 @@
      "height": 1464,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
+       "path": "docs/architecture.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#13-concept-diagrams"
       }
      ]
     },
     {
      "id": "hard_ip_rx",
      "title": "Hard IP: receive",
-     "description": "Receiving through hard IP: the block finds the frame start, samples and checks each bit, and hands bytes to the CPU through a FIFO or DMA.",
+     "description": "How a fixed protocol block receives. The block finds the start of the frame, samples and checks each bit, and hands the bytes to the CPU through a FIFO or DMA.",
      "bullets": [],
      "light": "img/01_concepts/hard_ip_rx.light.png",
      "dark": "img/01_concepts/hard_ip_rx.dark.png",
@@ -64,15 +64,15 @@
      "height": 1464,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
+       "path": "docs/architecture.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#13-concept-diagrams"
       }
      ]
     },
     {
      "id": "cleo_case_a",
      "title": "Case 3: hard IP missing, physical interface present (Cleo fills the IP)",
-     "description": "Line parts present, IP missing: the host loads a protocol program into Cleo, then sends and receives plain bytes over the host link.",
+     "description": "The board has the line parts but no protocol block. The host loads a protocol program into Cleo, then sends and receives plain bytes over the host link.",
      "bullets": [],
      "light": "img/01_concepts/cleo_case_a.light.png",
      "dark": "img/01_concepts/cleo_case_a.dark.png",
@@ -80,15 +80,15 @@
      "height": 1772,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
+       "path": "docs/architecture.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#13-concept-diagrams"
       }
      ]
     },
     {
      "id": "cleo_case_b",
      "title": "Case 4: hard IP and physical interface missing (Cleo plus a breakout Pmod)",
-     "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and Cleo does the rest: eth_tx.s Manchester-codes frames from memory, the jspe_eth_rx block decodes them and checks CRC-32.",
+     "description": "The board has neither the protocol block nor the line parts, for example for 10BASE-T. A Pmod carries only the analog parts. The program eth_tx.s Manchester-codes the frames from memory, and the jspe_eth_rx block decodes received frames and checks the CRC-32.",
      "bullets": [],
      "light": "img/01_concepts/cleo_case_b.light.png",
      "dark": "img/01_concepts/cleo_case_b.dark.png",
@@ -96,12 +96,12 @@
      "height": 1988,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
+       "path": "docs/architecture.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#13-concept-diagrams"
       },
       {
-       "path": "docs/WIRING.md#4-ethernet-10base-t-pmod-simulation-only",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md#4-ethernet-10base-t-pmod-simulation-only"
+       "path": "docs/wiring.md#4-ethernet-10base-t-pmod-simulation-only",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/wiring.md#4-ethernet-10base-t-pmod-simulation-only"
       }
      ]
     }
@@ -114,7 +114,7 @@
     {
      "id": "architecture_diagram",
      "title": "Cleo architecture: blocks and connections of the RTL",
-     "description": "Every block of the chip and the connections between them, drawn from the RTL: program load, run, pin I/O and Ethernet receive in 27 numbered steps.",
+     "description": "Every block of the chip and the connections between them, drawn from the RTL. The 27 numbered steps cover program load, run, pin I/O and Ethernet receive.",
      "bullets": [
       "Not drawn: clk goes to every block, rst_n (synchronized in the top) to the control logic; the host link can also read all 16 pin levels; the feeder sets a flag when it is done; the receiver can take TXP as its input for a loopback test",
       "Build option: JSPE_MEM_FLOP replaces the SRAM by 128 x 16 flip-flops"
@@ -133,8 +133,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/src/jspe_engine.v"
       },
       {
-       "path": "docs/ARCHITECTURE.md#2-data-paths",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#2-data-paths"
+       "path": "docs/architecture.md#2-data-paths",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#2-data-paths"
       }
      ]
     }
@@ -149,8 +149,8 @@
      "title": "How a protocol runs on Cleo (any program, any engine)",
      "description": "",
      "bullets": [
-      "Per protocol: Three things change: the program (.s file and -D options), the pads (PAD owner, pin, open drain, invert) and the external parts (docs/spec/PINS.md section 5).",
-      "Which program: Every program and its pads: the index under Protocols in DIAGRAMS.md (130 rows of docs/PROTOCOLS.md).",
+      "Per protocol: Three things change: the program (.s file and -D options), the pads (PAD owner, pin, open drain, invert) and the external parts (docs/spec/pins.md section 5).",
+      "Which program: Every program and its pads: the index under Protocols in DIAGRAMS.md (130 rows of docs/protocols.md).",
       "Status: All programs run in simulation (ISS, RTL); nothing has run on silicon."
      ],
      "light": "img/03_protocols/how_a_protocol_runs.light.png",
@@ -159,27 +159,27 @@
      "height": 2632,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+       "path": "docs/architecture.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md"
       },
       {
        "path": "host/jspe.py",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/host/jspe.py"
       },
       {
-       "path": "docs/PROTOCOLS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
+       "path": "docs/protocols.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md"
       },
       {
-       "path": "docs/spec/PINS.md#5-external-parts-pmod",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
+       "path": "docs/spec/pins.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pins.md#5-external-parts-pmod"
       }
      ]
     },
     {
      "id": "cleo_load",
      "title": "Cleo: how a protocol program is loaded and started",
-     "description": "Loading a program: assemble on the PC, then the RP2350 syncs the link, writes and reads back memory, sets the pads and starts the engines together.",
+     "description": "The PC assembles the program. The RP2350 then syncs the link, writes the memory and reads it back, sets the pads and starts the engines together.",
      "bullets": [],
      "light": "img/01_concepts/cleo_load.light.png",
      "dark": "img/01_concepts/cleo_load.dark.png",
@@ -187,8 +187,8 @@
      "height": 1812,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md#106-load-image-and-procedure",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#106-load-image-and-procedure"
+       "path": "docs/architecture.md#106-load-image-and-procedure",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#106-load-image-and-procedure"
       },
       {
        "path": "host/jspe.py",
@@ -199,7 +199,7 @@
     {
      "id": "cleo_tx",
      "title": "Cleo: transmit path inside the chip",
-     "description": "Transmit path inside the chip: host bytes enter an engine's FIFO, and a guarded instruction changes the pad in the clock its timer or event fires.",
+     "description": "Bytes from the host enter the FIFO of an engine. A guarded instruction changes the pad in the clock in which its timer or event fires.",
      "bullets": [],
      "light": "img/01_concepts/cleo_tx.light.png",
      "dark": "img/01_concepts/cleo_tx.dark.png",
@@ -207,15 +207,15 @@
      "height": 1624,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md#2-data-paths",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#2-data-paths"
+       "path": "docs/architecture.md#2-data-paths",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#2-data-paths"
       }
      ]
     },
     {
      "id": "cleo_rx",
      "title": "Cleo: receive path inside the chip",
-     "description": "Receive path inside the chip: pad edges pass a 2-FF synchronizer, the engine samples bits into its shifter, and bytes and events return to the host.",
+     "description": "Pad edges pass a 2-FF synchronizer. The engine samples the bits into its shifter, and bytes and events go back to the host.",
      "bullets": [],
      "light": "img/01_concepts/cleo_rx.light.png",
      "dark": "img/01_concepts/cleo_rx.dark.png",
@@ -223,8 +223,34 @@
      "height": 1532,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md#2-data-paths",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#2-data-paths"
+       "path": "docs/architecture.md#2-data-paths",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#2-data-paths"
+      }
+     ]
+    },
+    {
+     "id": "demo_board_echo",
+     "title": "UART echo on the demo board: which RP2350 pin meets which Cleo pin",
+     "description": "The RP2350 loads two programs over the host link. Engine 0 sends UART bytes to a second UART of the RP2350, and engine 1 receives the bytes that this UART sends. The picture names the RP2350 pin and the Cleo pin of each wire.",
+     "bullets": [
+      "Not run on a board: the script is checked against the simulator."
+     ],
+     "light": "img/01_concepts/demo_board_echo.light.png",
+     "dark": "img/01_concepts/demo_board_echo.dark.png",
+     "width": 2192,
+     "height": 1672,
+     "sources": [
+      {
+       "path": "docs/spec/pins.md#2-fixed-pins-host-link-d031",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pins.md#2-fixed-pins-host-link-d031"
+      },
+      {
+       "path": "host/examples/tt_demoboard/cleo_uart_echo.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/examples/tt_demoboard/cleo_uart_echo.py"
+      },
+      {
+       "path": "docs/wiring.md#7-the-demo-board",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/wiring.md#7-the-demo-board"
       }
      ]
     }
@@ -237,7 +263,7 @@
     {
      "id": "jtag_ctrl",
      "title": "JTAG controller (jtag_ctrl.s)",
-     "description": "JTAG controller on one engine (23 words): the host sends header and data bytes, the engine clocks TCK, TMS and TDI, and returns sampled TDO bytes.",
+     "description": "One engine runs the JTAG controller in 23 words. The host sends header and data bytes. The engine clocks TCK, TMS and TDI and returns the sampled TDO bytes.",
      "bullets": [],
      "light": "img/03_protocols/jtag_ctrl.light.png",
      "dark": "img/03_protocols/jtag_ctrl.dark.png",
@@ -253,7 +279,7 @@
     {
      "id": "uart",
      "title": "UART TX and RX (uart_tx.s on E0, uart_rx.s on E1)",
-     "description": "UART on two engines: uart_tx.s sends start, 5-9 data bits, parity and stop; uart_rx.s finds the start edge and samples each bit mid-period.",
+     "description": "Two engines run the UART. uart_tx.s sends the start bit, 5 to 9 data bits, parity and stop bit. uart_rx.s finds the start edge and samples each bit in the middle.",
      "bullets": [
       "Limits at 50 MHz: TX 4.5 Mbaud, RX 3.3 Mbaud 8N1 (program bounds). RS-485, LIN, DMX512, MIDI, IrDA use the same pads with uart_frm.s, uart_brk.s and related programs."
      ],
@@ -275,7 +301,7 @@
     {
      "id": "spi_ctrl",
      "title": "SPI controller (spi_ctrl.s on E0)",
-     "description": "SPI controller on one engine (17-21 words): modes 0-3 and 1-16-bit words, one held instruction pair per byte.",
+     "description": "One engine runs the SPI controller in 17 to 21 words. It covers modes 0 to 3 and words of 1 to 16 bits, with one held instruction pair per byte.",
      "bullets": [
       "Rates at 50 MHz: 6.25 MHz read/write, 8.3 MHz write-only, 12.5 MHz with the solo slot map. WL > 8 adds 3 words. NCS=4 adds open-drain chip selects on uio[4], uio[5], uio[6]."
      ],
@@ -293,7 +319,7 @@
     {
      "id": "spi_tgt",
      "title": "SPI target with a register table (spi_tgt.s on E0)",
-     "description": "SPI target with a register table (12 words plus table): the engine waits for CS and SCK edges and answers from the table in memory.",
+     "description": "One engine runs the SPI target in 12 words plus the register table. It waits for CS and SCK edges and answers from the table in memory.",
      "bullets": [
       "Timing rule: CS high ≥ 500 ns between transfers, first sampling edge ≥ 140 ns after CS falls, SCK ≤ 4 MHz (2 MHz is the requirement; about 6 MHz in the solo slot map). The host can rewrite the table while the bus is idle."
      ],
@@ -311,7 +337,7 @@
     {
      "id": "i2c_ctrl",
      "title": "I2C controller (i2c_ctrl.s on E0)",
-     "description": "I2C controller on one engine (41-42 words): START, address and data bytes, ACK and STOP, waiting while the target stretches SCL.",
+     "description": "One engine runs the I2C controller in 41 to 42 words. It sends START, address and data bytes, ACK and STOP, and it waits while the target stretches SCL.",
      "bullets": [
       "Rates: 100 and 400 kHz; Fast-mode Plus controller 0.83 MHz. RECOV=1 adds bus recovery (up to 9 SCL pulses, then STOP)."
      ],
@@ -329,7 +355,7 @@
     {
      "id": "i2c_tgt",
      "title": "I2C target: Cleo plays the sensor (i2c_tgt.s on E0)",
-     "description": "I2C target, Cleo as the sensor (32 words): matches its address, ACKs, and stretches SCL until the host has supplied the reply.",
+     "description": "One engine runs the I2C target in 32 words, so Cleo takes the place of the sensor. It matches its address, sends the ACK and stretches SCL until the host has supplied the reply.",
      "bullets": [
       "Fault build: -D FAULTS=1 adds a fault word per engine: NACK chosen ACK slots, stretch SCL, ignore its address, or hold SDA low. Options: TEN (10-bit address), GC (general call), PEC (SMBus CRC)."
      ],
@@ -347,7 +373,7 @@
     {
      "id": "swd_host",
      "title": "SWD host (swd_host.s on E0)",
-     "description": "Arm SWD host on one engine (68 words): request, turnaround, ACK, data with parity and line reset, driven by host/debug.py.",
+     "description": "One engine runs the Arm SWD host in 68 words: request, turnaround, ACK, data with parity, and line reset. host/debug.py drives it.",
      "bullets": [],
      "light": "img/03_protocols/swd_host.light.png",
      "dark": "img/03_protocols/swd_host.dark.png",
@@ -363,7 +389,7 @@
     {
      "id": "mdio_ctrl",
      "title": "MDIO station, clause 22 and 45 (mdio_ctrl.s on E0)",
-     "description": "MDIO station for clause 22 and 45 (48 words): preamble, start, opcode, PHY and register address, turnaround and 16 data bits.",
+     "description": "One engine runs the MDIO station for clauses 22 and 45 in 48 words: preamble, start, opcode, PHY and register address, turnaround and 16 data bits.",
      "bullets": [],
      "light": "img/03_protocols/mdio_ctrl.light.png",
      "dark": "img/03_protocols/mdio_ctrl.dark.png",
@@ -379,7 +405,7 @@
     {
      "id": "can",
      "title": "CAN 2.0A/B node with a transceiver (can2b.s, XCVR=1)",
-     "description": "CAN 2.0A/B node with a transceiver: bit stuffing, CRC-15 and arbitration on transmit; sync, sample point, destuffing and checks on receive.",
+     "description": "A CAN 2.0A/B node with a transceiver. Transmit does bit stuffing, CRC-15 and arbitration. Receive does synchronization, the sample point, destuffing and the checks.",
      "bullets": [
       "Without a transceiver: Bench build: one open-drain wire on uio[4] with a 2.2 kΩ pull-up, the RP2350 as the other node. LISTEN=1 runs E1 alone and drives no pad. The ACK slot is driven by E0 from E1's result."
      ],
@@ -397,7 +423,7 @@
     {
      "id": "ws2812",
      "title": "WS2812 / SK6812 LEDs (ws2812.s on E0)",
-     "description": "WS2812 (9 words): 1.26 us bits, high 0.42 us for 0 or 0.84 us for 1. SK6812 with QUAD=1 (10 words): 1.2 us bits, high 0.30 or 0.60 us.",
+     "description": "The WS2812 program has 9 words. A bit takes 1.26 us, with the line high for 0.42 us for a 0 and 0.84 us for a 1. With QUAD=1 the program has 10 words and drives SK6812 LEDs: 1.2 us per bit, high for 0.30 or 0.60 us.",
      "bullets": [
       "SK6812: QUAD=1: 10 words, bit 1.2 µs, high 0.30 or 0.60 µs, 4 bytes per RGBW LED, a pause ≥ 80 µs latches.",
       "Short strips: A few LEDs run straight from the 3.3 V pad without the buffer."
@@ -416,7 +442,7 @@
     {
      "id": "manchester",
      "title": "Manchester TX and RX (manchester.s: TX on E0, RX on E1)",
-     "description": "Manchester on two engines: TX sends two half-bits per bit, MSB first; RX locks on the mid-bit edge and samples 3/4 of a bit later.",
+     "description": "Two engines run Manchester. The transmitter sends two half-bits per bit, MSB first. The receiver locks on the edge in the middle of a bit and samples 3/4 of a bit later.",
      "bullets": [],
      "light": "img/03_protocols/manchester.light.png",
      "dark": "img/03_protocols/manchester.dark.png",
@@ -432,7 +458,7 @@
     {
      "id": "usb_ls",
      "title": "USB 2.0 low-speed device (usb_ls.s: TX on E0, RX on E1)",
-     "description": "USB 2.0 low-speed device: RX resyncs on every edge, destuffs and checks CRC-16; TX sends NRZI with bit stuffing and replies in about 3 bit times (USB allows 6.5).",
+     "description": "A USB 2.0 low-speed device. The receiver resyncs on every edge, removes stuffed bits and checks the CRC-16. The transmitter sends NRZI with bit stuffing and replies in about 3 bit times (USB allows 6.5).",
      "bullets": [
       "Rule: No host command with a reply while the bus is active: a reply holds the chip → host link and the 4-entry FIFO would overflow. Line levels are read on the RP2350's own GPIOs instead."
      ],
@@ -450,7 +476,7 @@
     {
      "id": "eth_tx",
      "title": "10BASE-T transmit (eth_tx.s on E0, fed from memory by jspe_feed)",
-     "description": "10BASE-T transmit (31 words at 40 MHz): jspe_feed streams the frame from memory, the engine Manchester-codes it and sends link pulses between frames.",
+     "description": "One engine sends 10BASE-T with 31 words at 40 MHz. The jspe_feed block streams the frame from memory. The engine Manchester-codes it and sends link pulses between frames.",
      "bullets": [
       "Clock and status: 10BASE-T runs at clk = 40 MHz. The FCS (CRC-32) is in the frame written by the host. Simulation only; the analog Pmod is unbuilt."
      ],
@@ -468,7 +494,7 @@
     {
      "id": "eth_rx",
      "title": "10BASE-T receive (hardware block jspe_eth_rx, frames into a memory ring)",
-     "description": "10BASE-T receive in a hardware block: squelch, clock recovery and Manchester decoding, SFD and CRC-32 check, frames written into a memory ring.",
+     "description": "A hardware block receives 10BASE-T. It does squelch, clock recovery, Manchester decoding, start-of-frame detection and the CRC-32 check, and it writes the frames into a ring in memory.",
      "bullets": [
       "Without an engine: Reception is a fixed hardware block: no engine, no FIFO. Engines can still wait on rxg as a pin. Simulation only; the analog Pmod is unbuilt."
      ],
@@ -486,7 +512,7 @@
     {
      "id": "ethernet_10baset",
      "title": "10BASE-T on Cleo: transmit is a program, receive has dedicated RTL",
-     "description": "Transmit and receive in one picture: a program on one engine sends frames from memory, four small receive blocks (the only protocol-specific RTL on the chip) store frames in a ring, and a Pmod carries only analog parts. Simulation only; the Pmod is not built.",
+     "description": "Transmit and receive in one picture. A program on one engine sends frames from memory. Four small receive blocks, the only protocol-specific RTL on the chip, store frames in a ring. A Pmod carries only analog parts. This is simulation only, and the Pmod is not built.",
      "bullets": [
       "Not drawn: The arbiter between the memory and its users (host link first, then receiver, then feeder), the output flip-flops of the pads, and the loopback from TXP to the receiver for tests"
      ],
@@ -508,8 +534,26 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/eth_tx.s"
       },
       {
-       "path": "docs/WIRING.md#8-ethernet-pmod-parts-and-calculations",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md#8-ethernet-pmod-parts-and-calculations"
+       "path": "docs/wiring.md#8-ethernet-pmod-parts-and-calculations",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/wiring.md#8-ethernet-pmod-parts-and-calculations"
+      }
+     ]
+    },
+    {
+     "id": "eth_pmod",
+     "title": "Ethernet Pmod: the analog parts between Cleo and the RJ45 jack",
+     "description": "The Pmod carries a line driver for transmit, a comparator with hysteresis for receive, and ESD protection. The transformers are in the RJ45 jack.",
+     "bullets": [
+      "Nothing here has been built; amplitudes are calculated in docs/wiring.md 8.3 and 8.4."
+     ],
+     "light": "img/03_protocols/eth_pmod.light.png",
+     "dark": "img/03_protocols/eth_pmod.dark.png",
+     "width": 2192,
+     "height": 1764,
+     "sources": [
+      {
+       "path": "docs/wiring.md#8-ethernet-pmod-parts-and-calculations",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/wiring.md#8-ethernet-pmod-parts-and-calculations"
       }
      ]
     },
@@ -535,24 +579,24 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/bridge_design.md"
       },
       {
-       "path": "docs/spec/MEMMAP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/MEMMAP.md"
+       "path": "docs/spec/memmap.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/memmap.md"
       },
       {
        "path": "host/examples/bridge.py",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/host/examples/bridge.py"
       },
       {
-       "path": "docs/PROTOCOLS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
+       "path": "docs/protocols.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md"
       },
       {
-       "path": "docs/spec/PINS.md#5-external-parts-pmod",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
+       "path": "docs/spec/pins.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pins.md#5-external-parts-pmod"
       },
       {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+       "path": "docs/architecture.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md"
       }
      ]
     },
@@ -578,24 +622,24 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/bridge_design.md"
       },
       {
-       "path": "docs/spec/MEMMAP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/MEMMAP.md"
+       "path": "docs/spec/memmap.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/memmap.md"
       },
       {
        "path": "host/examples/bridge.py",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/host/examples/bridge.py"
       },
       {
-       "path": "docs/PROTOCOLS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
+       "path": "docs/protocols.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md"
       },
       {
-       "path": "docs/spec/PINS.md#5-external-parts-pmod",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
+       "path": "docs/spec/pins.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pins.md#5-external-parts-pmod"
       },
       {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+       "path": "docs/architecture.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md"
       }
      ]
     },
@@ -630,16 +674,16 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/host/monitor.py"
       },
       {
-       "path": "docs/PROTOCOLS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
+       "path": "docs/protocols.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md"
       },
       {
-       "path": "docs/spec/PINS.md#5-external-parts-pmod",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
+       "path": "docs/spec/pins.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pins.md#5-external-parts-pmod"
       },
       {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+       "path": "docs/architecture.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md"
       }
      ]
     },
@@ -674,16 +718,16 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/scenarios/fault_campaign_uart.yaml"
       },
       {
-       "path": "docs/PROTOCOLS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
+       "path": "docs/protocols.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md"
       },
       {
-       "path": "docs/spec/PINS.md#5-external-parts-pmod",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
+       "path": "docs/spec/pins.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pins.md#5-external-parts-pmod"
       },
       {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+       "path": "docs/architecture.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md"
       }
      ]
     },
@@ -702,8 +746,8 @@
      "height": 2688,
      "sources": [
       {
-       "path": "docs/spec/MEMMAP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/MEMMAP.md"
+       "path": "docs/spec/memmap.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/memmap.md"
       },
       {
        "path": "docs/spec/programs/i2c_eeprom.s",
@@ -730,16 +774,16 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/rx_ring.inc"
       },
       {
-       "path": "docs/PROTOCOLS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
+       "path": "docs/protocols.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md"
       },
       {
-       "path": "docs/spec/PINS.md#5-external-parts-pmod",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
+       "path": "docs/spec/pins.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pins.md#5-external-parts-pmod"
       },
       {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+       "path": "docs/architecture.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md"
       }
      ]
     }
@@ -767,8 +811,8 @@
      "height": 1644,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md#2-sensor-emulation-cleo-as-an-i2c-sensor",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#2-sensor-emulation-cleo-as-an-i2c-sensor"
+       "path": "docs/applications.md#2-sensor-emulation-cleo-as-an-i2c-sensor",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/applications.md#2-sensor-emulation-cleo-as-an-i2c-sensor"
       },
       {
        "path": "docs/spec/programs/i2c_tgt.s",
@@ -826,8 +870,8 @@
      "height": 1644,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md#3-controller-in-a-system-uart-spi-or-i2c-reloaded-as-needed",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#3-controller-in-a-system-uart-spi-or-i2c-reloaded-as-needed"
+       "path": "docs/applications.md#3-controller-in-a-system-uart-spi-or-i2c-reloaded-as-needed",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/applications.md#3-controller-in-a-system-uart-spi-or-i2c-reloaded-as-needed"
       },
       {
        "path": "host/jspe.py",
@@ -881,12 +925,12 @@
      "height": 1172,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md#4-driver-and-firmware-test-for-other-devices",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#4-driver-and-firmware-test-for-other-devices"
+       "path": "docs/applications.md#4-driver-and-firmware-test-for-other-devices",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/applications.md#4-driver-and-firmware-test-for-other-devices"
       },
       {
-       "path": "docs/PROTOCOLS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
+       "path": "docs/protocols.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md"
       }
      ]
     },
@@ -897,7 +941,7 @@
      "bullets": [
       "Pick the program for the bus: i2c_mon.s, spi_mon.s (MOSI and MISO on two engines), uart_mon.s (both directions on two engines), usb_sniff.s, or can2b.s with LISTEN=1 (FD=1 for a CAN FD monitor).",
       "Wire the bus lines to the input pads named in the program header.",
-      "The image sets no pad enable, so Cleo cannot drive any pad: it is safe on a live bus (docs/spec/PINS.md 3.8).",
+      "The image sets no pad enable, so Cleo cannot drive any pad: it is safe on a live bus (docs/spec/pins.md 3.8).",
       "Read bytes and events from the engine's stream; host/monitor.py splits and decodes them.",
       "uart_mon.s with TS=1 or TS=2 adds timestamps; i2c_mon.s reports long SCL low phases (clock stretching).",
       "Shown by: sw/tests/test_i2c_mon.py, test_spi_mon.py, test_uart_mon.py, test_usb_sniff.py (ISS), test_f4_listen_fd (RTL), scenarios/uart_monitor.yaml. Example setup: a real bus."
@@ -908,8 +952,8 @@
      "height": 1412,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md#5-bus-monitor",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#5-bus-monitor"
+       "path": "docs/applications.md#5-bus-monitor",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/applications.md#5-bus-monitor"
       },
       {
        "path": "docs/spec/programs/i2c_mon.s",
@@ -932,12 +976,12 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/can2b.s"
       },
       {
-       "path": "docs/PROTOCOLS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
+       "path": "docs/protocols.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md"
       },
       {
-       "path": "docs/spec/PINS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+       "path": "docs/spec/pins.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pins.md"
       }
      ]
     },
@@ -959,8 +1003,8 @@
      "height": 1736,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md#6-protocol-bridge",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#6-protocol-bridge"
+       "path": "docs/applications.md#6-protocol-bridge",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/applications.md#6-protocol-bridge"
       },
       {
        "path": "docs/spec/programs/bridge_uart_spi.s",
@@ -971,12 +1015,12 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/bridge_i2c_uart.s"
       },
       {
-       "path": "docs/spec/MEMMAP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/MEMMAP.md"
+       "path": "docs/spec/memmap.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/memmap.md"
       },
       {
-       "path": "docs/PROTOCOLS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
+       "path": "docs/protocols.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md"
       }
      ]
     },
@@ -998,8 +1042,8 @@
      "height": 1616,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md#7-fault-and-robustness-testing",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#7-fault-and-robustness-testing"
+       "path": "docs/applications.md#7-fault-and-robustness-testing",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/applications.md#7-fault-and-robustness-testing"
       },
       {
        "path": "docs/spec/programs/fault_design.md",
@@ -1014,8 +1058,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/scenarios/fault_campaign_uart.yaml"
       },
       {
-       "path": "docs/PROTOCOLS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
+       "path": "docs/protocols.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md"
       }
      ]
     },
@@ -1029,7 +1073,7 @@
       "make scenario S=scenarios/<name>.yaml runs it on the ISS; BACKEND=rtl runs the RTL in lockstep with the ISS for scenarios that list rtl (uart_echo, can_uart, i2c_sensor_stretch).",
       "BACKEND=board writes a JSON plan and the .bin for host/scenario_board.py, so the same file can drive a bench with a TT demo board (example setup: not run on hardware).",
       "Eight scenarios ship in scenarios/: uart_echo, i2c_sensor_stretch, can_uart, bridge_uart_spi, fault_campaign_uart, meter, uart_monitor, usb_enum.",
-      "The verification view of the same runner, with its tests and the board backend's limits: [diagram 21, scenario runner](04_verification/v21_scenario.light.svg)."
+      "The verification view of the same runner, with its tests and the board backend's limits: diagram 21, scenario runner."
      ],
      "light": "img/02_applications/hil_ci.light.png",
      "dark": "img/02_applications/hil_ci.dark.png",
@@ -1037,8 +1081,8 @@
      "height": 1644,
      "sources": [
       {
-       "path": "docs/SOFTWARE.md#6-cold-start-and-scenario-runner",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md#6-cold-start-and-scenario-runner"
+       "path": "docs/software.md#6-cold-start-and-scenario-runner",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/software.md#6-cold-start-and-scenario-runner"
       },
       {
        "path": "docs/spec/scenario_design.md",
@@ -2391,8 +2435,8 @@
      "height": 1336,
      "sources": [
       {
-       "path": "docs/WIRING.md#9-schematics-and-wiring-guides",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md#9-schematics-and-wiring-guides"
+       "path": "docs/wiring.md#9-schematics-and-wiring-guides",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/wiring.md#9-schematics-and-wiring-guides"
       },
       {
        "path": "docs/spec/programs/eth_tx.s",
@@ -2413,8 +2457,8 @@
      "height": 1090,
      "sources": [
       {
-       "path": "docs/WIRING.md#9-schematics-and-wiring-guides",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md#9-schematics-and-wiring-guides"
+       "path": "docs/wiring.md#9-schematics-and-wiring-guides",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/wiring.md#9-schematics-and-wiring-guides"
       },
       {
        "path": "docs/spec/programs/eth_tx.s",
@@ -2438,8 +2482,8 @@
      "height": 788,
      "sources": [
       {
-       "path": "docs/spec/PINS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+       "path": "docs/spec/pins.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pins.md"
       }
      ]
     },
@@ -2460,8 +2504,8 @@
      "height": 788,
      "sources": [
       {
-       "path": "docs/WIRING.md#10-spice-plots",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md#10-spice-plots"
+       "path": "docs/wiring.md#10-spice-plots",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/wiring.md#10-spice-plots"
       },
       {
        "path": "diagrams/schematics/spice/eth_tx.cir",
@@ -2485,8 +2529,8 @@
      "height": 788,
      "sources": [
       {
-       "path": "docs/spec/PINS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+       "path": "docs/spec/pins.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/pins.md"
       }
      ]
     }
@@ -2510,12 +2554,12 @@
      "height": 2080,
      "sources": [
       {
-       "path": "docs/SOFTWARE.md#2-assembler",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md#2-assembler"
+       "path": "docs/software.md#2-assembler",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/software.md#2-assembler"
       },
       {
-       "path": "docs/ISA.md#7-assembler",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ISA.md#7-assembler"
+       "path": "docs/isa.md#7-assembler",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/isa.md#7-assembler"
       },
       {
        "path": "sw/jspe_asm.py",
@@ -2553,12 +2597,12 @@
      "height": 2236,
      "sources": [
       {
-       "path": "docs/SOFTWARE.md#5-host-library-hostjspepy",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md#5-host-library-hostjspepy"
+       "path": "docs/software.md#5-host-library-hostjspepy",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/software.md#5-host-library-hostjspepy"
       },
       {
-       "path": "docs/ARCHITECTURE.md#10-host-link-chip-side",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#10-host-link-chip-side"
+       "path": "docs/architecture.md#10-host-link-chip-side",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#10-host-link-chip-side"
       },
       {
        "path": "host/jspe.py",
@@ -2587,8 +2631,8 @@
      "height": 2056,
      "sources": [
       {
-       "path": "docs/SOFTWARE.md#8-trial-kit",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md#8-trial-kit"
+       "path": "docs/software.md#8-trial-kit",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/software.md#8-trial-kit"
       },
       {
        "path": "sw/trial/new_protocol.py",
@@ -2629,8 +2673,8 @@
      "height": 1536,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#2-methods",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
+       "path": "docs/verification.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#2-methods"
       },
       {
        "path": "Makefile",
@@ -2656,8 +2700,8 @@
      "height": 1556,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#2-methods",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
+       "path": "docs/verification.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#2-methods"
       },
       {
        "path": "sw/gen_isa.py",
@@ -2675,7 +2719,7 @@
      "description": "",
      "bullets": [
       "Proves: Each of the 112 programs meets the protocol timing its tests check in the ISS, against models that share no code with it.",
-      "Slow tests: The other 8 slow tests pass locally, outside CI (VERIFICATION.md 2).",
+      "Slow tests: The other 8 slow tests pass locally, outside CI (verification.md 2).",
       "Does not prove: That the RTL does the same (lockstep checks that); a timing rule that the ISS and a model both misread stays hidden."
      ],
      "light": "img/04_verification/v03_iss_tests.light.png",
@@ -2684,8 +2728,8 @@
      "height": 1604,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#2-methods",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
+       "path": "docs/verification.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#2-methods"
       },
       {
        "path": "sw/tests/",
@@ -2712,12 +2756,12 @@
      "height": 1892,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#2-methods",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
+       "path": "docs/verification.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#2-methods"
       },
       {
-       "path": "docs/ISA.md#8-static-arming-bound",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ISA.md#8-static-arming-bound"
+       "path": "docs/isa.md#8-static-arming-bound",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/isa.md#8-static-arming-bound"
       },
       {
        "path": "sw/tests/test_bounds.py",
@@ -2730,8 +2774,8 @@
      "title": "5 · RTL block tests: one cocotb test file per block",
      "description": "",
      "bullets": [
-      "Proves: Each of the 9 blocks behaves as ARCH.md says at its ports, in the cases the tests drive.",
-      "Does not prove: Blocks without a block test (jspe_mem, alu, timer, shift, epins, seq; the Ethernet helpers): engine lockstep, the eth_rx tests, system tests and formal cover them (VERIFICATION.md 7); the three Ethernet helpers are proven only inside the eth_rx proof. Nor the glue between blocks."
+      "Proves: Each of the 9 blocks behaves as arch.md says at its ports, in the cases the tests drive.",
+      "Does not prove: Blocks without a block test (jspe_mem, alu, timer, shift, epins, seq; the Ethernet helpers): engine lockstep, the eth_rx tests, system tests and formal cover them (verification.md 7); the three Ethernet helpers are proven only inside the eth_rx proof. Nor the glue between blocks."
      ],
      "light": "img/04_verification/v05_block_tests.light.png",
      "dark": "img/04_verification/v05_block_tests.dark.png",
@@ -2739,8 +2783,8 @@
      "height": 1400,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#2-methods",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
+       "path": "docs/verification.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#2-methods"
       },
       {
        "path": "test/unit/",
@@ -2767,8 +2811,8 @@
      "height": 1612,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#2-methods",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
+       "path": "docs/verification.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#2-methods"
       },
       {
        "path": "test/unit/jspe_engine/test_jspe_engine.py",
@@ -2794,8 +2838,8 @@
      "height": 1596,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#2-methods",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
+       "path": "docs/verification.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#2-methods"
       },
       {
        "path": "test/test.py",
@@ -2822,8 +2866,8 @@
      "height": 1888,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#103-random-regression-rnd2",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#103-random-regression-rnd2"
+       "path": "docs/verification.md#103-random-regression-rnd2",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#103-random-regression-rnd2"
       },
       {
        "path": "test/test.py",
@@ -2844,7 +2888,7 @@
      "title": "9 · Coverage: what the tests and proofs reach",
      "description": "",
      "bullets": [
-      "Unhit lines: The 2 unhit lines are unreachable defaults of the link state machines (VERIFICATION.md 7).",
+      "Unhit lines: The 2 unhit lines are unreachable defaults of the link state machines (verification.md 7).",
       "Proves: Which lines, branches, covers and protocol rows the tests reach.",
       "Does not prove: That what is reached is checked correctly; ISS functional coverage bins are planned, not collected."
      ],
@@ -2854,8 +2898,8 @@
      "height": 2004,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#10-coverage",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#10-coverage"
+       "path": "docs/verification.md#10-coverage",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#10-coverage"
       },
       {
        "path": "docs/spec/protocol_tests.yaml",
@@ -2878,8 +2922,8 @@
      "height": 1592,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#3-formal-results-per-block",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#3-formal-results-per-block"
+       "path": "docs/verification.md#3-formal-results-per-block",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#3-formal-results-per-block"
       },
       {
        "path": "formal/RESULTS.md",
@@ -2909,8 +2953,8 @@
      "height": 1408,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#11-mutation",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#11-mutation"
+       "path": "docs/verification.md#11-mutation",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#11-mutation"
       },
       {
        "path": "scripts/mutate.py",
@@ -2937,8 +2981,8 @@
      "height": 1656,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#8-gate-level-run",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#8-gate-level-run"
+       "path": "docs/verification.md#8-gate-level-run",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#8-gate-level-run"
       },
       {
        "path": "test/Makefile",
@@ -2968,8 +3012,8 @@
      "height": 1592,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#13-gate-level-with-real-delays-sdf",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#13-gate-level-with-real-delays-sdf"
+       "path": "docs/verification.md#13-gate-level-with-real-delays-sdf",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#13-gate-level-with-real-delays-sdf"
       },
       {
        "path": ".github/workflows/sdf.yaml",
@@ -3003,8 +3047,8 @@
      "height": 1740,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#12-netlist-equivalence",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#12-netlist-equivalence"
+       "path": "docs/verification.md#12-netlist-equivalence",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#12-netlist-equivalence"
       },
       {
        "path": "scripts/neteq.py",
@@ -3035,8 +3079,8 @@
      "height": 1900,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#4-timing-physical-and-power-sign-off",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#4-timing-physical-and-power-sign-off"
+       "path": "docs/verification.md#4-timing-physical-and-power-sign-off",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#4-timing-physical-and-power-sign-off"
       },
       {
        "path": "CI run 49389605957",
@@ -3058,8 +3102,8 @@
      "height": 2176,
      "sources": [
       {
-       "path": "docs/POWER.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/POWER.md"
+       "path": "docs/power.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/power.md"
       },
       {
        "path": ".github/workflows/power.yaml",
@@ -3100,8 +3144,8 @@
      "height": 1788,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#16-timing-margin",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#16-timing-margin"
+       "path": "docs/verification.md#16-timing-margin",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#16-timing-margin"
       },
       {
        "path": "docs/spec/margin_design.md",
@@ -3131,8 +3175,8 @@
      "height": 1768,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#14-sigrok-cross-check",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#14-sigrok-cross-check"
+       "path": "docs/verification.md#14-sigrok-cross-check",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#14-sigrok-cross-check"
       },
       {
        "path": "docs/spec/sigrok_check.md",
@@ -3167,8 +3211,8 @@
      "height": 1656,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#15-interoperability-with-outside-software",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#15-interoperability-with-outside-software"
+       "path": "docs/verification.md#15-interoperability-with-outside-software",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#15-interoperability-with-outside-software"
       },
       {
        "path": "test/interop_openocd.py",
@@ -3195,8 +3239,8 @@
      "height": 1732,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#15-interoperability-with-outside-software",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#15-interoperability-with-outside-software"
+       "path": "docs/verification.md#15-interoperability-with-outside-software",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#15-interoperability-with-outside-software"
       },
       {
        "path": "scripts/usbip_cleo.py",
@@ -3227,8 +3271,8 @@
      "height": 1820,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#15-interoperability-with-outside-software",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#15-interoperability-with-outside-software"
+       "path": "docs/verification.md#15-interoperability-with-outside-software",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#15-interoperability-with-outside-software"
       },
       {
        "path": "docs/spec/arp_tap_design.md",
@@ -3258,8 +3302,8 @@
      "height": 1808,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md#101-physical-layer",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#101-physical-layer"
+       "path": "docs/architecture.md#101-physical-layer",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/architecture.md#101-physical-layer"
       },
       {
        "path": "docs/spec/pio_link_design.md",
@@ -3298,8 +3342,8 @@
      "height": 1820,
      "sources": [
       {
-       "path": "docs/SOFTWARE.md#6-cold-start-and-scenario-runner",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md#6-cold-start-and-scenario-runner"
+       "path": "docs/software.md#6-cold-start-and-scenario-runner",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/software.md#6-cold-start-and-scenario-runner"
       },
       {
        "path": "docs/spec/scenario_design.md",
@@ -3343,8 +3387,8 @@
      "height": 1892,
      "sources": [
       {
-       "path": "docs/PROTOCOLS.md#8-flexibility-trial",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md#8-flexibility-trial"
+       "path": "docs/protocols.md#8-flexibility-trial",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/protocols.md#8-flexibility-trial"
       },
       {
        "path": "sw/trial/draw.py",
@@ -3378,8 +3422,8 @@
      "height": 2804,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md#1-strategy-in-one-paragraph",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#1-strategy-in-one-paragraph"
+       "path": "docs/verification.md#1-strategy-in-one-paragraph",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/verification.md#1-strategy-in-one-paragraph"
       }
      ]
     }
@@ -3392,7 +3436,7 @@
     {
      "id": "layout_map",
      "title": "Labelled layout: where each block sits",
-     "description": "The GDS picture of the die with the area of each block outlined, computed from the placed cells of the final layout. The labels give the block's name and cell count; the band on the top edge shows where the pins are.",
+     "description": "The GDS picture of the die with the area of each block outlined. The areas are computed from the placed cells of the final layout. The labels give the name and cell count of each block, and the band on the top edge shows the pins.",
      "bullets": [],
      "light": "img/layout/layout_map.light.png",
      "dark": "img/layout/layout_map.dark.png",
@@ -3404,8 +3448,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/layout_map.py"
       },
       {
-       "path": "docs/AREA.md#4-cells-per-block-after-layout",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/AREA.md#4-cells-per-block-after-layout"
+       "path": "docs/area.md#4-cells-per-block-after-layout",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/area.md#4-cells-per-block-after-layout"
       }
      ]
     }
