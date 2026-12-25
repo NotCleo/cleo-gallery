@@ -1,0 +1,3171 @@
+{
+ "uart-transmitter": {
+  "id": "wave-uart-tx",
+  "also": [
+   "wave-uart",
+   "wave-uart-transmitter"
+  ],
+  "panels": {
+   "0": [
+    "wave-uart-tx-start-up"
+   ],
+   "1": [
+    "wave-uart-tx-8n1-1m"
+   ],
+   "2": [
+    "wave-uart-tx-8n1-115200"
+   ],
+   "3": [
+    "wave-uart-tx-8n1-921600"
+   ],
+   "4": [
+    "wave-uart-tx-8n1-300"
+   ],
+   "5": [
+    "wave-uart-tx-8n1-4m5"
+   ],
+   "6": [
+    "wave-uart-tx-5bit"
+   ],
+   "7": [
+    "wave-uart-tx-6bit"
+   ],
+   "8": [
+    "wave-uart-tx-7bit"
+   ],
+   "9": [
+    "wave-uart-tx-9bit"
+   ],
+   "10": [
+    "wave-uart-tx-even"
+   ],
+   "11": [
+    "wave-uart-tx-odd"
+   ],
+   "12": [
+    "wave-uart-tx-mark"
+   ],
+   "13": [
+    "wave-uart-tx-space"
+   ],
+   "14": [
+    "wave-uart-tx-stop1.5"
+   ],
+   "15": [
+    "wave-uart-tx-stop2"
+   ],
+   "16": [
+    "wave-uart-tx-inv"
+   ],
+   "17": [
+    "wave-uart-tx-msb"
+   ],
+   "18": [
+    "wave-uart-tx-cts"
+   ],
+   "19": [
+    "wave-midi"
+   ],
+   "20": [
+    "wave-sbus"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TXD",
+    "pin": "uo[0]",
+    "direction": "output",
+    "meaning": "Serial data to the partner: idle high, start bit low, data bits, parity if set, stop bit high",
+    "only": ""
+   },
+   {
+    "signal": "CTS",
+    "pin": "ui[2]",
+    "direction": "input",
+    "meaning": "Clear to send from the partner, low = Cleo may send; only uart-tx-cts looks at it",
+    "only": ""
+   },
+   {
+    "signal": "RXD",
+    "pin": "ui[7]",
+    "direction": "input",
+    "meaning": "Serial data from the partner; in this mode a receiver runs on a second engine",
+    "only": "uart_gap.s, uart_rx.s"
+   }
+  ]
+ },
+ "uart-receiver": {
+  "id": "wave-uart-rx",
+  "also": [
+   "wave-uart-receiver"
+  ],
+  "panels": {
+   "0": [
+    "wave-uart-rx-start-up"
+   ],
+   "1": [
+    "wave-uart-rx-8n1-1m"
+   ],
+   "2": [
+    "wave-uart-rx-8n1-115200"
+   ],
+   "3": [
+    "wave-uart-rx-8n1-921600"
+   ],
+   "4": [
+    "wave-uart-rx-8n1-3m"
+   ],
+   "5": [
+    "wave-uart-rx-5bit"
+   ],
+   "6": [
+    "wave-uart-rx-6bit"
+   ],
+   "7": [
+    "wave-uart-rx-7bit"
+   ],
+   "8": [
+    "wave-uart-rx-9bit"
+   ],
+   "9": [
+    "wave-uart-rx-even"
+   ],
+   "10": [
+    "wave-uart-rx-odd"
+   ],
+   "11": [
+    "wave-uart-rx-mark"
+   ],
+   "12": [
+    "wave-uart-rx-space"
+   ],
+   "13": [
+    "wave-uart-rx-inv"
+   ],
+   "14": [
+    "wave-uart-rx-msb"
+   ],
+   "15": [
+    "wave-uart-rx-rts"
+   ],
+   "16": [
+    "wave-uart-rx-stop2"
+   ],
+   "17": [
+    "wave-autobaud-9600",
+    "wave-autobaud"
+   ],
+   "18": [
+    "wave-autobaud-115200"
+   ],
+   "19": [
+    "wave-autobaud-1000000"
+   ],
+   "20": [
+    "wave-uart-mon-ts0",
+    "wave-uart-mon"
+   ],
+   "21": [
+    "wave-uart-mon-ts1"
+   ],
+   "22": [
+    "wave-uart-mon-ts2"
+   ],
+   "23": [
+    "wave-uart-gap-idle",
+    "wave-uart-gap"
+   ],
+   "24": [
+    "wave-uart-gap-modbus"
+   ],
+   "25": [
+    "wave-uart-brk"
+   ],
+   "26": [
+    "wave-uart-brk-even"
+   ],
+   "27": [
+    "wave-multidrop-rx",
+    "wave-uart-md"
+   ],
+   "28": [
+    "wave-uart-maj-500k",
+    "wave-uart-maj"
+   ],
+   "29": [
+    "wave-uart-maj-even"
+   ],
+   "30": [
+    "wave-swo-nrz"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "RXD",
+    "pin": "ui[7]",
+    "direction": "input",
+    "meaning": "Serial data from the partner; the falling edge of the start bit starts the bit timer",
+    "only": "autobaud.s, uart_brk.s, uart_gap.s, uart_maj.s, uart_md.s, uart_rx.s"
+   },
+   {
+    "signal": "RTS",
+    "pin": "uo[1]",
+    "direction": "output",
+    "meaning": "Request to send, low = the partner may send",
+    "only": "uart-rx-rts"
+   },
+   {
+    "signal": "LINE_A",
+    "pin": "ui[7]",
+    "direction": "input",
+    "meaning": "First line of a UART link between two other devices; Cleo only listens",
+    "only": "uart_mon.s"
+   },
+   {
+    "signal": "LINE_B",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Second line of that link, the other direction; Cleo only listens",
+    "only": "uart_mon.s"
+   }
+  ]
+ },
+ "spi-controller": {
+  "id": "wave-spi-ctrl",
+  "also": [
+   "wave-spi",
+   "wave-spi-controller"
+  ],
+  "panels": {
+   "0": [
+    "wave-spi-ctrl-start-up"
+   ],
+   "1": [
+    "wave-spi-ctrl-mode0"
+   ],
+   "2": [
+    "wave-spi-ctrl-mode1"
+   ],
+   "3": [
+    "wave-spi-ctrl-mode2"
+   ],
+   "4": [
+    "wave-spi-ctrl-mode3"
+   ],
+   "5": [
+    "wave-spi-ctrl-5m"
+   ],
+   "6": [
+    "wave-spi-ctrl-1m"
+   ],
+   "7": [
+    "wave-spi-ctrl-lsb"
+   ],
+   "8": [
+    "wave-spi-ctrl-wl4"
+   ],
+   "9": [
+    "wave-spi-ctrl-wl16"
+   ],
+   "10": [
+    "wave-spi-ctrl-cshi"
+   ],
+   "11": [
+    "wave-spi-ctrl-ncs2"
+   ],
+   "12": [
+    "wave-spi-ctrl-ncs4"
+   ],
+   "13": [
+    "wave-max7219"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SCK",
+    "pin": "uio[3]",
+    "direction": "output",
+    "meaning": "SPI clock made by Cleo; idle level and sampling edge follow the mode (0 to 3)",
+    "only": ""
+   },
+   {
+    "signal": "CS",
+    "pin": "uio[0]",
+    "direction": "output",
+    "meaning": "Chip select, low during a transfer (high in the active-high mode)",
+    "only": ""
+   },
+   {
+    "signal": "MOSI",
+    "pin": "uio[1]",
+    "direction": "output",
+    "meaning": "Data from Cleo to the target",
+    "only": ""
+   },
+   {
+    "signal": "MISO",
+    "pin": "uio[2]",
+    "direction": "input",
+    "meaning": "Data from the target to Cleo",
+    "only": ""
+   },
+   {
+    "signal": "CS0",
+    "pin": "uio[0]",
+    "direction": "output (spi-ctrl-ncs2), open drain (spi-ctrl-ncs4)",
+    "meaning": "Chip select of target 0, low = selected",
+    "only": "spi-ctrl-ncs2, spi-ctrl-ncs4"
+   },
+   {
+    "signal": "CS1",
+    "pin": "uio[4]",
+    "direction": "output (spi-ctrl-ncs2), open drain (spi-ctrl-ncs4)",
+    "meaning": "Chip select of target 1, low = selected",
+    "only": "spi-ctrl-ncs2, spi-ctrl-ncs4"
+   },
+   {
+    "signal": "CS2",
+    "pin": "uio[5]",
+    "direction": "open drain",
+    "meaning": "Chip select of target 2, low = selected",
+    "only": "spi-ctrl-ncs4"
+   },
+   {
+    "signal": "CS3",
+    "pin": "uio[6]",
+    "direction": "open drain",
+    "meaning": "Chip select of target 3, low = selected",
+    "only": "spi-ctrl-ncs4"
+   }
+  ]
+ },
+ "spi-target-and-monitor": {
+  "id": "wave-spi-tgt",
+  "also": [
+   "wave-spi-target-and-monitor"
+  ],
+  "panels": {
+   "0": [
+    "wave-spi-tgt-start-up"
+   ],
+   "1": [
+    "wave-spi-tgt-mode0"
+   ],
+   "2": [
+    "wave-spi-tgt-mode1"
+   ],
+   "3": [
+    "wave-spi-tgt-mode2"
+   ],
+   "4": [
+    "wave-spi-tgt-mode3"
+   ],
+   "5": [
+    "wave-spi-tgt-cshi"
+   ],
+   "6": [
+    "wave-spi-mon-mode0",
+    "wave-spi-mon"
+   ],
+   "7": [
+    "wave-spi-mon-mode1"
+   ],
+   "8": [
+    "wave-spi-mon-mode2"
+   ],
+   "9": [
+    "wave-spi-mon-mode3"
+   ],
+   "10": [
+    "wave-spi-mon-ts"
+   ],
+   "11": [
+    "wave-spi-chain"
+   ],
+   "12": [
+    "wave-spi-word-24",
+    "wave-spi-wtgt"
+   ],
+   "13": [
+    "wave-spi-word-32"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SCK",
+    "pin": "uio[3]",
+    "direction": "input",
+    "meaning": "SPI clock from the controller",
+    "only": ""
+   },
+   {
+    "signal": "CS",
+    "pin": "uio[0]",
+    "direction": "input",
+    "meaning": "Chip select from the controller, low while Cleo is addressed (high in the active-high mode)",
+    "only": ""
+   },
+   {
+    "signal": "MOSI",
+    "pin": "uio[1]",
+    "direction": "input",
+    "meaning": "Data from the controller; a target or a monitor samples it on the SCK edge of the mode",
+    "only": "spi_mon.s, spi_tgt.s, spi_wtgt.s"
+   },
+   {
+    "signal": "MISO",
+    "pin": "uio[2]",
+    "direction": "output or high-Z (spi_tgt.s, spi_wtgt.s), input (spi_mon.s)",
+    "meaning": "Answer of the target, high-Z while CS is inactive; the monitor only reads it",
+    "only": "spi_mon.s, spi_tgt.s, spi_wtgt.s"
+   },
+   {
+    "signal": "DIN",
+    "pin": "uio[1]",
+    "direction": "input",
+    "meaning": "Data from the previous device of the daisy chain",
+    "only": "spi_chain.s"
+   },
+   {
+    "signal": "DOUT",
+    "pin": "uio[2]",
+    "direction": "output or high-Z",
+    "meaning": "Data to the next device of the chain, high-Z while CS is inactive",
+    "only": "spi_chain.s"
+   }
+  ]
+ },
+ "i2c-controller": {
+  "id": "wave-i2c-ctrl",
+  "also": [
+   "wave-i2c",
+   "wave-i2c-controller"
+  ],
+  "panels": {
+   "0": [
+    "wave-i2c-ctrl-start-up"
+   ],
+   "1": [
+    "wave-i2c-ctrl-400k"
+   ],
+   "2": [
+    "wave-i2c-ctrl-100k"
+   ],
+   "3": [
+    "wave-i2c-ctrl-10bit"
+   ],
+   "4": [
+    "wave-i2c-ctrl-stretch"
+   ],
+   "5": [
+    "wave-i2c-ctrl-recov"
+   ],
+   "6": [
+    "wave-i2c-mc-400k",
+    "wave-i2c-mc",
+    "wave-i2c-busw"
+   ],
+   "7": [
+    "wave-i2c-mc-100k"
+   ],
+   "8": [
+    "wave-smbus-pec-100k",
+    "wave-i2c-pec"
+   ],
+   "9": [
+    "wave-smbus-pec-400k"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SCL",
+    "pin": "uio[6]",
+    "direction": "open drain",
+    "meaning": "I2C clock, driven low or released by Cleo; the target can hold it low to stretch",
+    "only": ""
+   },
+   {
+    "signal": "SDA",
+    "pin": "uio[5]",
+    "direction": "open drain",
+    "meaning": "I2C data: address, data bytes and ACK; changes only while SCL is low, except for START and STOP",
+    "only": ""
+   }
+  ]
+ },
+ "i2c-target-and-monitor": {
+  "id": "wave-i2c-tgt",
+  "also": [
+   "wave-i2c-target-and-monitor"
+  ],
+  "panels": {
+   "0": [
+    "wave-i2c-tgt-start-up"
+   ],
+   "1": [
+    "wave-i2c-tgt-400k"
+   ],
+   "2": [
+    "wave-i2c-tgt-ten"
+   ],
+   "3": [
+    "wave-i2c-tgt-gc"
+   ],
+   "4": [
+    "wave-i2c-tgt-pec"
+   ],
+   "5": [
+    "wave-i2c-tgt-100k"
+   ],
+   "6": [
+    "wave-i2c-mon-100k",
+    "wave-i2c-mon"
+   ],
+   "7": [
+    "wave-i2c-mon-400k"
+   ],
+   "8": [
+    "wave-i2c-mon-1000k"
+   ],
+   "9": [
+    "wave-i2c-eeprom"
+   ],
+   "10": [
+    "wave-i2c-regs"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SCL",
+    "pin": "uio[6]",
+    "direction": "open drain (i2c_eeprom.s, i2c_regs.s, i2c_tgt.s), input (i2c_mon.s)",
+    "meaning": "I2C clock of the controller; Cleo as target holds it low to stretch until the host is ready",
+    "only": ""
+   },
+   {
+    "signal": "SDA",
+    "pin": "uio[5]",
+    "direction": "open drain (i2c_eeprom.s, i2c_regs.s, i2c_tgt.s), input (i2c_mon.s)",
+    "meaning": "I2C data: Cleo as target drives the ACK and the bytes that are read; the monitor only listens",
+    "only": ""
+   }
+  ]
+ },
+ "rs-485-lin-dmx512-modbus-profibus": {
+  "id": "wave-rs485",
+  "also": [
+   "wave-rs-485-lin-dmx512-modbus-profibus"
+  ],
+  "panels": {
+   "0": [
+    "wave-rs485-start-up"
+   ],
+   "1": [
+    "wave-rs485-tx",
+    "wave-uart-frm"
+   ],
+   "2": [
+    "wave-lin-resp-19200",
+    "wave-lin-resp"
+   ],
+   "3": [
+    "wave-lin-resp-125000"
+   ],
+   "4": [
+    "wave-dmx512"
+   ],
+   "5": [
+    "wave-modbus-rtu",
+    "wave-modbus"
+   ],
+   "6": [
+    "wave-lin-ctrl",
+    "wave-lin"
+   ],
+   "7": [
+    "wave-profibus"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TXD",
+    "pin": "uo[0]",
+    "direction": "output",
+    "meaning": "Serial data to the bus transceiver, idle high; a long low is the break of LIN and DMX512",
+    "only": ""
+   },
+   {
+    "signal": "DE",
+    "pin": "uo[1]",
+    "direction": "output",
+    "meaning": "Driver enable of the RS-485 transceiver, high while Cleo sends",
+    "only": "uart_frm.s"
+   },
+   {
+    "signal": "RXD",
+    "pin": "ui[7]",
+    "direction": "input",
+    "meaning": "Serial data from the bus transceiver",
+    "only": "lin_resp.s, uart_brk.s, uart_gap.s"
+   }
+  ]
+ },
+ "half-duplex-sdi-12-updi-iso-7816": {
+  "id": "wave-uart-hd",
+  "also": [
+   "wave-half-duplex-sdi-12-updi-iso-7816"
+  ],
+  "panels": {
+   "0": [
+    "wave-uart-hd-start-up"
+   ],
+   "1": [
+    "wave-uart-hd-1m"
+   ],
+   "2": [
+    "wave-iso7816-direct",
+    "wave-iso7816"
+   ],
+   "3": [
+    "wave-iso7816-inverse"
+   ],
+   "4": [
+    "wave-sdi12-1200",
+    "wave-sdi12"
+   ],
+   "5": [
+    "wave-updi-225k",
+    "wave-updi"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "WIRE",
+    "pin": "uio[4]",
+    "direction": "open drain (uart-hd-1m, updi-225k), input and output (sdi12-1200)",
+    "meaning": "The one wire for both directions; Cleo releases it when it is not sending",
+    "only": "uart_hd.s"
+   },
+   {
+    "signal": "IO",
+    "pin": "uio[4]",
+    "direction": "open drain",
+    "meaning": "Card I/O line for both directions, with a pull-up; pulled low after a character to report a parity error",
+    "only": "iso7816.s"
+   }
+  ]
+ },
+ "irda": {
+  "id": "wave-irda",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-irda-start-up"
+   ],
+   "1": [
+    "wave-irda-tx-9600",
+    "wave-irda-tx"
+   ],
+   "2": [
+    "wave-irda-rx-9600",
+    "wave-irda-rx"
+   ],
+   "3": [
+    "wave-irda-tx-115200"
+   ],
+   "4": [
+    "wave-irda-rx-115200"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "IR_TXD",
+    "pin": "uo[0]",
+    "direction": "output",
+    "meaning": "To the LED driver of the transceiver: a short high pulse for each 0 bit, nothing for a 1",
+    "only": "irda_tx.s"
+   },
+   {
+    "signal": "IR_RXD",
+    "pin": "ui[7]",
+    "direction": "input",
+    "meaning": "From the transceiver: a short low pulse for each 0 bit",
+    "only": "irda_rx.s"
+   }
+  ]
+ },
+ "3-wire-and-dual-spi": {
+  "id": "wave-spi-hd",
+  "also": [
+   "wave-3-wire-and-dual-spi"
+  ],
+  "panels": {
+   "0": [
+    "wave-spi-hd-start-up"
+   ],
+   "1": [
+    "wave-spi-hd-mode0",
+    "wave-spi-3wire"
+   ],
+   "2": [
+    "wave-spi-hd-mode1"
+   ],
+   "3": [
+    "wave-spi-hd-mode2"
+   ],
+   "4": [
+    "wave-spi-hd-mode3"
+   ],
+   "5": [
+    "wave-spi-hd-ta2"
+   ],
+   "6": [
+    "wave-spi-dual-read",
+    "wave-spi-dual",
+    "wave-spi-dsmp"
+   ],
+   "7": [
+    "wave-spi-3wt"
+   ],
+   "8": [
+    "wave-spi-3wt-nsm"
+   ],
+   "9": [
+    "wave-qspi-read",
+    "wave-qspi",
+    "wave-qspi-smp"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SCK",
+    "pin": "uio[3]",
+    "direction": "output (spi_hd.s), input (spi_3wt.s)",
+    "meaning": "SPI clock: made by Cleo, or by the controller when Cleo is the 3-wire target",
+    "only": ""
+   },
+   {
+    "signal": "CS",
+    "pin": "uio[0]",
+    "direction": "output (spi_hd.s), input (spi_3wt.s)",
+    "meaning": "Chip select, low during a transfer",
+    "only": ""
+   },
+   {
+    "signal": "IO0",
+    "pin": "uio[1]",
+    "direction": "input and output",
+    "meaning": "Shared data line: command and address out, then data in; bit 0 of each pair or nibble in dual and quad reads",
+    "only": "spi_hd.s"
+   },
+   {
+    "signal": "IO1",
+    "pin": "uio[2]",
+    "direction": "input (spi-hd-mode0, spi-hd-mode1, spi-hd-mode2, spi-hd-mode3, spi-hd-ta2), input and output (qspi_smp.s, spi_dsmp.s)",
+    "meaning": "Second data line of dual and quad transfers; unused in 3-wire modes",
+    "only": "spi_hd.s"
+   },
+   {
+    "signal": "SDIO",
+    "pin": "uio[1]",
+    "direction": "input and output",
+    "meaning": "One data line for both directions: Cleo reads the command, then drives the answer",
+    "only": "spi-3wt"
+   },
+   {
+    "signal": "SK",
+    "pin": "uio[3]",
+    "direction": "input",
+    "meaning": "Clock from the controller",
+    "only": "spi-3wt-nsm"
+   },
+   {
+    "signal": "DI",
+    "pin": "uio[1]",
+    "direction": "input",
+    "meaning": "Data from the controller to Cleo",
+    "only": "spi-3wt-nsm"
+   },
+   {
+    "signal": "DO",
+    "pin": "uio[2]",
+    "direction": "output or high-Z",
+    "meaning": "Data from Cleo to the controller, high-Z when unused",
+    "only": "spi-3wt-nsm"
+   },
+   {
+    "signal": "IO2",
+    "pin": "uio[4]",
+    "direction": "input",
+    "meaning": "Third data line of a quad read, from the flash",
+    "only": "qspi_smp.s"
+   },
+   {
+    "signal": "IO3",
+    "pin": "uio[5]",
+    "direction": "input",
+    "meaning": "Fourth data line of a quad read, from the flash",
+    "only": "qspi_smp.s"
+   }
+  ]
+ },
+ "microwire": {
+  "id": "wave-microwire",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-microwire-start-up"
+   ],
+   "1": [
+    "wave-microwire-93c46",
+    "wave-spi-mw"
+   ],
+   "2": [
+    "wave-microwire-nsm"
+   ],
+   "3": [
+    "wave-microwire-tgt",
+    "wave-spi-mwt"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SK",
+    "pin": "uio[3]",
+    "direction": "output (spi_mw.s), input (spi_mwt.s)",
+    "meaning": "Microwire clock, made by the controller",
+    "only": ""
+   },
+   {
+    "signal": "CS",
+    "pin": "uio[0]",
+    "direction": "output (spi_mw.s), input (spi_mwt.s)",
+    "meaning": "Chip select, high during a transfer (low in the National frame mode)",
+    "only": ""
+   },
+   {
+    "signal": "DI",
+    "pin": "uio[1]",
+    "direction": "output (spi_mw.s), input (spi_mwt.s)",
+    "meaning": "Command, address and data into the memory device",
+    "only": ""
+   },
+   {
+    "signal": "DO",
+    "pin": "uio[2]",
+    "direction": "input (spi_mw.s), output or high-Z (spi_mwt.s)",
+    "meaning": "Data out of the memory device, also its ready signal after a write",
+    "only": ""
+   }
+  ]
+ },
+ "ti-ssi": {
+  "id": "wave-ti-ssi",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-ti-ssi-start-up"
+   ],
+   "1": [
+    "wave-ti-ssi-ctrl-wl8",
+    "wave-spi-ssi"
+   ],
+   "2": [
+    "wave-ti-ssi-ctrl-wl16"
+   ],
+   "3": [
+    "wave-ti-ssi-tgt",
+    "wave-spi-ssit"
+   ],
+   "4": [
+    "wave-ti-ssi-tgt-rx"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SCK",
+    "pin": "uio[3]",
+    "direction": "output (spi_ssi.s), input (spi_ssit.s)",
+    "meaning": "Serial clock, made by the controller",
+    "only": ""
+   },
+   {
+    "signal": "FS",
+    "pin": "uio[0]",
+    "direction": "output (spi_ssi.s), input (spi_ssit.s)",
+    "meaning": "Frame sync: one clock high before the first bit of a word",
+    "only": ""
+   },
+   {
+    "signal": "TXD",
+    "pin": "uio[1]",
+    "direction": "output",
+    "meaning": "Data sent by Cleo",
+    "only": "spi_ssi.s"
+   },
+   {
+    "signal": "RXD",
+    "pin": "uio[2]",
+    "direction": "input",
+    "meaning": "Data received by Cleo",
+    "only": "spi_ssi.s"
+   },
+   {
+    "signal": "RXD",
+    "pin": "uio[1]",
+    "direction": "input",
+    "meaning": "Data received by Cleo",
+    "only": "spi_ssit.s"
+   },
+   {
+    "signal": "TXD",
+    "pin": "uio[2]",
+    "direction": "output or high-Z (ti-ssi-tgt), input (ti-ssi-tgt-rx)",
+    "meaning": "Data sent by Cleo",
+    "only": "spi_ssit.s"
+   }
+  ]
+ },
+ "spi-flash-and-sd-card": {
+  "id": "wave-spi-flash",
+  "also": [
+   "wave-spi-flash-and-sd-card"
+  ],
+  "panels": {
+   "0": [
+    "wave-spi-flash-start-up"
+   ],
+   "1": [
+    "wave-spi-flash-mode"
+   ],
+   "2": [
+    "wave-spi-flash-dual"
+   ],
+   "3": [
+    "wave-sd-spi"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SCK",
+    "pin": "uio[3]",
+    "direction": "input (spi_flash.s), output (sd_spi.s)",
+    "meaning": "SPI clock: from the controller when Cleo is the flash, made by Cleo for the SD card",
+    "only": ""
+   },
+   {
+    "signal": "CS",
+    "pin": "uio[0]",
+    "direction": "input (spi_flash.s), output (sd_spi.s)",
+    "meaning": "Chip select, low during a command",
+    "only": ""
+   },
+   {
+    "signal": "MOSI",
+    "pin": "uio[1]",
+    "direction": "input (spi-flash), input and output (spi-flash-dual), output (sd_spi.s)",
+    "meaning": "Data from controller to device: command, address, data; also an output of the flash in a dual read",
+    "only": ""
+   },
+   {
+    "signal": "MISO",
+    "pin": "uio[2]",
+    "direction": "output or high-Z (spi_flash.s), input (sd_spi.s)",
+    "meaning": "Data from device to controller",
+    "only": ""
+   }
+  ]
+ },
+ "uart-spi-and-i2c-bridges": {
+  "id": "wave-bridge",
+  "also": [
+   "wave-uart-spi-and-i2c-bridges"
+  ],
+  "panels": {
+   "0": [
+    "wave-bridge-start-up"
+   ],
+   "1": [
+    "wave-bridge-uart-spi-14",
+    "wave-bridge-uart-spi"
+   ],
+   "2": [
+    "wave-bridge-uart-spi-50"
+   ],
+   "3": [
+    "wave-bridge-uart-spi-434"
+   ],
+   "4": [
+    "wave-bridge-i2c-uart-50",
+    "wave-bridge-i2c-uart"
+   ],
+   "5": [
+    "wave-bridge-i2c-uart-434"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "RXD",
+    "pin": "ui[7]",
+    "direction": "input",
+    "meaning": "UART input: each byte received here goes out on SPI",
+    "only": "bridge_uart_spi.s"
+   },
+   {
+    "signal": "SCK",
+    "pin": "uio[3]",
+    "direction": "output",
+    "meaning": "SPI clock made by Cleo",
+    "only": "bridge_uart_spi.s"
+   },
+   {
+    "signal": "CS",
+    "pin": "uio[0]",
+    "direction": "output",
+    "meaning": "Chip select, low while a byte is sent",
+    "only": "bridge_uart_spi.s"
+   },
+   {
+    "signal": "MOSI",
+    "pin": "uio[1]",
+    "direction": "output",
+    "meaning": "The UART byte, now as SPI data",
+    "only": "bridge_uart_spi.s"
+   },
+   {
+    "signal": "SCL",
+    "pin": "uio[6]",
+    "direction": "open drain",
+    "meaning": "I2C clock of the controller; held low to stretch while the UART side is busy",
+    "only": "bridge_i2c_uart.s"
+   },
+   {
+    "signal": "SDA",
+    "pin": "uio[5]",
+    "direction": "open drain",
+    "meaning": "I2C data: the bytes written here go out on the UART",
+    "only": "bridge_i2c_uart.s"
+   },
+   {
+    "signal": "TXD",
+    "pin": "uo[0]",
+    "direction": "output",
+    "meaning": "UART output with the bytes written over I2C",
+    "only": "bridge_i2c_uart.s"
+   }
+  ]
+ },
+ "usb-low-speed": {
+  "id": "wave-usb-ls",
+  "also": [
+   "wave-usb",
+   "wave-usb-low-speed"
+  ],
+  "panels": {
+   "0": [
+    "wave-usb-ls-start-up"
+   ],
+   "1": [
+    "wave-usb-dev-in"
+   ],
+   "2": [
+    "wave-usb-dev-out"
+   ],
+   "3": [
+    "wave-usb-dev-setup"
+   ],
+   "4": [
+    "wave-usb-dev-opts"
+   ],
+   "5": [
+    "wave-usb-host-in",
+    "wave-usb-hc"
+   ],
+   "6": [
+    "wave-usb-host-out"
+   ],
+   "7": [
+    "wave-usb-host-setup"
+   ],
+   "8": [
+    "wave-usb-sniff"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "DP",
+    "pin": "uio[4]",
+    "direction": "input and output (usb_hc.s, usb_ls.s), input (usb_sniff.s)",
+    "meaning": "D+ of the USB pair. J (idle): D+ low, D- high. K: the opposite. Both low: end of packet",
+    "only": ""
+   },
+   {
+    "signal": "DM",
+    "pin": "uio[5]",
+    "direction": "input and output (usb_hc.s, usb_ls.s), input (usb_sniff.s)",
+    "meaning": "D- of the USB pair",
+    "only": ""
+   },
+   {
+    "signal": "PULLUP",
+    "pin": "uio[6]",
+    "direction": "output",
+    "meaning": "Drives the 1.5 kOhm pull-up on D-; high = the device shows itself to the host",
+    "only": "usb_ls.s"
+   }
+  ]
+ },
+ "10base-t-ethernet": {
+  "id": "wave-ethernet",
+  "also": [
+   "wave-10base-t-ethernet"
+  ],
+  "panels": {
+   "0": [
+    "wave-ethernet-start-up"
+   ],
+   "1": [
+    "wave-eth-tx-40m",
+    "wave-eth-tx"
+   ],
+   "2": [
+    "wave-eth-tx-20m"
+   ],
+   "3": [
+    "wave-eth-rx"
+   ],
+   "4": [
+    "wave-eth-nlp",
+    "wave-lp-tx"
+   ],
+   "5": [
+    "wave-eth-flp"
+   ],
+   "6": [
+    "wave-eth-lp-rx",
+    "wave-lp-rx"
+   ],
+   "7": [
+    "wave-mii-tx"
+   ],
+   "8": [
+    "wave-crc32"
+   ],
+   "9": [
+    "wave-arp-udp-tx"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TXP",
+    "pin": "uio[0]",
+    "direction": "output or high-Z (eth_tx.s), output (lp_tx.s)",
+    "meaning": "Positive half of the transmit pair, to the line driver: Manchester bits and link pulses, low when idle",
+    "only": "eth_tx.s, lp_tx.s"
+   },
+   {
+    "signal": "TXN",
+    "pin": "uio[1]",
+    "direction": "output or high-Z (eth_tx.s), output (lp_tx.s)",
+    "meaning": "Negative half of the transmit pair: the inverse of TXP while a frame is sent, low when idle",
+    "only": "eth_tx.s, lp_tx.s"
+   },
+   {
+    "signal": "RXD",
+    "pin": "uio[2]",
+    "direction": "input",
+    "meaning": "Received line from the comparator: Manchester bits and link pulses",
+    "only": "eth-rx, eth-lp-rx, arp-udp-tx"
+   },
+   {
+    "signal": "LED",
+    "pin": "uio[3]",
+    "direction": "output",
+    "meaning": "Link state, high = link up",
+    "only": "lp_rx.s"
+   },
+   {
+    "signal": "TX_CLK",
+    "pin": "uio[7]",
+    "direction": "input",
+    "meaning": "Transmit clock from the PHY (MII)",
+    "only": "mii_tx.s"
+   },
+   {
+    "signal": "TX_EN",
+    "pin": "uio[6]",
+    "direction": "output",
+    "meaning": "Transmit enable, high during a frame (MII)",
+    "only": "mii_tx.s"
+   },
+   {
+    "signal": "TXD0",
+    "pin": "uio[0]",
+    "direction": "output",
+    "meaning": "Bit 0 of the transmit nibble (MII)",
+    "only": "mii_tx.s"
+   },
+   {
+    "signal": "TXD1",
+    "pin": "uio[1]",
+    "direction": "output",
+    "meaning": "Bit 1 of the transmit nibble (MII)",
+    "only": "mii_tx.s"
+   },
+   {
+    "signal": "TXD2",
+    "pin": "uio[2]",
+    "direction": "output",
+    "meaning": "Bit 2 of the transmit nibble (MII)",
+    "only": "mii_tx.s"
+   },
+   {
+    "signal": "TXD3",
+    "pin": "uio[3]",
+    "direction": "output",
+    "meaning": "Bit 3 of the transmit nibble (MII)",
+    "only": "mii_tx.s"
+   }
+  ]
+ },
+ "mdio": {
+  "id": "wave-mdio",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-mdio-start-up"
+   ],
+   "1": [
+    "wave-mdio-ctrl-c22",
+    "wave-mdio-ctrl"
+   ],
+   "2": [
+    "wave-mdio-ctrl-c45"
+   ],
+   "3": [
+    "wave-mdio-phy-c22",
+    "wave-mdio-phy"
+   ],
+   "4": [
+    "wave-mdio-phy-c45"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "MDC",
+    "pin": "uio[4]",
+    "direction": "output (mdio_ctrl.s), input (mdio_phy.s)",
+    "meaning": "Management clock, made by the station",
+    "only": ""
+   },
+   {
+    "signal": "MDIO",
+    "pin": "uio[5]",
+    "direction": "input and output",
+    "meaning": "Management data with a pull-up: the station sends the address, the side that owns the data drives the 16 data bits",
+    "only": ""
+   }
+  ]
+ },
+ "can": {
+  "id": "wave-can",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-can-start-up"
+   ],
+   "1": [
+    "wave-can-legacy"
+   ],
+   "2": [
+    "wave-can-2a-500k",
+    "wave-can2b"
+   ],
+   "3": [
+    "wave-can-2b-500k"
+   ],
+   "4": [
+    "wave-can-1m"
+   ],
+   "5": [
+    "wave-can-sjw"
+   ],
+   "6": [
+    "wave-can-triple"
+   ],
+   "7": [
+    "wave-can-xcvr"
+   ],
+   "8": [
+    "wave-can-listen"
+   ],
+   "9": [
+    "wave-can-fd-listen"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "CAN",
+    "pin": "uio[4]",
+    "direction": "open drain (can-2a-500k, can-legacy, can-2b-500k, can-1m, can-sjw, can-triple), input (can-listen, can-fd-listen)",
+    "meaning": "The bus as one wire with a pull-up: low = dominant (0), high = recessive (1)",
+    "only": ""
+   },
+   {
+    "signal": "TXD",
+    "pin": "uio[4]",
+    "direction": "output",
+    "meaning": "To the CAN transceiver, low = dominant",
+    "only": "can-xcvr"
+   },
+   {
+    "signal": "RXD",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "From the CAN transceiver: the state of the bus, low = dominant",
+    "only": "can-xcvr"
+   }
+  ]
+ },
+ "jtag": {
+  "id": "wave-jtag",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-jtag-start-up"
+   ],
+   "1": [
+    "wave-jtag-ctrl-6m25",
+    "wave-jtag-ctrl"
+   ],
+   "2": [
+    "wave-jtag-ctrl-4m17"
+   ],
+   "3": [
+    "wave-jtag-tap"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TCK",
+    "pin": "uio[3]",
+    "direction": "output (jtag_ctrl.s), input (jtag_tap.s)",
+    "meaning": "Test clock, made by the controller",
+    "only": ""
+   },
+   {
+    "signal": "TMS",
+    "pin": "uio[0]",
+    "direction": "output (jtag_ctrl.s), input (jtag_tap.s)",
+    "meaning": "Mode select: steps the state machine of the test port on each rising TCK edge",
+    "only": ""
+   },
+   {
+    "signal": "TDI",
+    "pin": "uio[1]",
+    "direction": "output (jtag_ctrl.s), input (jtag_tap.s)",
+    "meaning": "Data into the device",
+    "only": ""
+   },
+   {
+    "signal": "TDO",
+    "pin": "uio[2]",
+    "direction": "input (jtag_ctrl.s), output or high-Z (jtag_tap.s)",
+    "meaning": "Data out of the device, high-Z when nothing is shifted",
+    "only": ""
+   },
+   {
+    "signal": "TRST",
+    "pin": "uio[4]",
+    "direction": "input",
+    "meaning": "Test reset, low = reset",
+    "only": "jtag_tap.s"
+   }
+  ]
+ },
+ "swd-and-swo": {
+  "id": "wave-swd",
+  "also": [
+   "wave-swd-and-swo"
+  ],
+  "panels": {
+   "0": [
+    "wave-swd-start-up"
+   ],
+   "1": [
+    "wave-swd-host"
+   ],
+   "2": [
+    "wave-swd-host-8m3"
+   ],
+   "3": [
+    "wave-swd-dp"
+   ],
+   "4": [
+    "wave-swd-dp-mdrop"
+   ],
+   "5": [
+    "wave-swo-man",
+    "wave-swo"
+   ],
+   "6": [
+    "wave-swo-man-pol"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SWCLK",
+    "pin": "uio[3]",
+    "direction": "output (swd_host.s), input (swd_dp.s)",
+    "meaning": "Debug clock, made by the debug host",
+    "only": "swd_dp.s, swd_host.s"
+   },
+   {
+    "signal": "SWDIO",
+    "pin": "uio[1]",
+    "direction": "input and output",
+    "meaning": "Debug data for both directions: request, then ACK and data, with a turnaround clock in between",
+    "only": "swd_dp.s, swd_host.s"
+   },
+   {
+    "signal": "SWO",
+    "pin": "ui[7]",
+    "direction": "input",
+    "meaning": "Trace output of the target, one line",
+    "only": "swo_man.s"
+   }
+  ]
+ },
+ "swim": {
+  "id": "wave-swim",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-swim-start-up"
+   ],
+   "1": [
+    "wave-swim-low"
+   ],
+   "2": [
+    "wave-swim-high"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SWIM",
+    "pin": "uio[4]",
+    "direction": "open drain",
+    "meaning": "Single-wire debug line with a pull-up, both directions: a short low is a 1, a long low is a 0",
+    "only": ""
+   }
+  ]
+ },
+ "ps-2": {
+  "id": "wave-ps2",
+  "also": [
+   "wave-ps-2"
+  ],
+  "panels": {
+   "0": [
+    "wave-ps2-start-up"
+   ],
+   "1": [
+    "wave-ps2-dev"
+   ],
+   "2": [
+    "wave-ps2-host"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "CLK",
+    "pin": "uio[6]",
+    "direction": "open drain",
+    "meaning": "Clock, made by the device; the host holds it low to stop the device or to ask for a transfer",
+    "only": ""
+   },
+   {
+    "signal": "DATA",
+    "pin": "uio[5]",
+    "direction": "open drain",
+    "meaning": "Data: start bit, 8 bits LSB first, odd parity, stop bit",
+    "only": ""
+   }
+  ]
+ },
+ "manchester-and-differential-manchester": {
+  "id": "wave-manchester",
+  "also": [
+   "wave-manchester-and-differential-manchester"
+  ],
+  "panels": {
+   "0": [
+    "wave-manchester-start-up"
+   ],
+   "1": [
+    "wave-manch-802.3"
+   ],
+   "2": [
+    "wave-manch-inv"
+   ],
+   "3": [
+    "wave-manch-cvchk"
+   ],
+   "4": [
+    "wave-dman-tx-one0",
+    "wave-dman",
+    "wave-dman-tx"
+   ],
+   "5": [
+    "wave-dman-rx-one0",
+    "wave-dman-rx"
+   ],
+   "6": [
+    "wave-dman-tx-one1"
+   ],
+   "7": [
+    "wave-dman-rx-one1"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TX",
+    "pin": "uo[3]",
+    "direction": "output",
+    "meaning": "Manchester output: an edge in the middle of every bit, its direction is the value",
+    "only": "manchester.s"
+   },
+   {
+    "signal": "RX",
+    "pin": "ui[4]",
+    "direction": "input",
+    "meaning": "Manchester input, timed from the mid-bit edges",
+    "only": "manchester.s"
+   },
+   {
+    "signal": "LINE",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Differential Manchester output: an edge in the middle of every bit, a further edge at its start gives the value",
+    "only": "dman_tx.s"
+   },
+   {
+    "signal": "LINE",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Differential Manchester input",
+    "only": "dman_rx.s"
+   }
+  ]
+ },
+ "dali": {
+  "id": "wave-dali",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-dali-start-up"
+   ],
+   "1": [
+    "wave-dali-mode"
+   ],
+   "2": [
+    "wave-dali-gear"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TX",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Cleo as controller, to the bus interface: Manchester bits, high = idle",
+    "only": "dali.s"
+   },
+   {
+    "signal": "RX",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Cleo as controller, from the bus interface: the answer of the gear",
+    "only": "dali.s"
+   },
+   {
+    "signal": "TX",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "Cleo as control gear, to the bus interface: its one-byte answer",
+    "only": "dali_gear.s"
+   },
+   {
+    "signal": "RX",
+    "pin": "ui[5]",
+    "direction": "input",
+    "meaning": "Cleo as control gear, from the bus interface: the command of the controller",
+    "only": "dali_gear.s"
+   }
+  ]
+ },
+ "hdmi-cec": {
+  "id": "wave-hdmi-cec",
+  "also": [
+   "wave-cec"
+  ],
+  "panels": {
+   "0": [
+    "wave-cec-init"
+   ],
+   "1": [
+    "wave-cec-fol"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "CEC",
+    "pin": "uio[4]",
+    "direction": "open drain",
+    "meaning": "The CEC wire with a pull-up; Cleo as initiator sends, the follower pulls the ACK bit low",
+    "only": "cec_init.s"
+   },
+   {
+    "signal": "CEC",
+    "pin": "uio[7]",
+    "direction": "open drain",
+    "meaning": "The CEC wire with a pull-up; Cleo as follower listens and pulls the ACK bit low",
+    "only": "cec_fol.s"
+   }
+  ]
+ },
+ "j1850": {
+  "id": "wave-j1850",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-j1850-start-up"
+   ],
+   "1": [
+    "wave-j1850-vpw"
+   ],
+   "2": [
+    "wave-j1850-pwm"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TXD",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "To the bus transceiver, high = drive the bus active",
+    "only": ""
+   },
+   {
+    "signal": "RXD",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "From the bus transceiver, high = the bus is active",
+    "only": ""
+   }
+  ]
+ },
+ "i2s": {
+  "id": "wave-i2s",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-i2s-start-up"
+   ],
+   "1": [
+    "wave-i2s-tx"
+   ],
+   "2": [
+    "wave-i2s-duplex"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "BCLK",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Bit clock, made by Cleo",
+    "only": ""
+   },
+   {
+    "signal": "WS",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "Word select: low = left channel, high = right, one bit ahead of the data",
+    "only": ""
+   },
+   {
+    "signal": "SD",
+    "pin": "uo[3]",
+    "direction": "output",
+    "meaning": "Audio data from Cleo, MSB first",
+    "only": ""
+   },
+   {
+    "signal": "SDIN",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Audio data to Cleo; used only in the duplex mode",
+    "only": ""
+   }
+  ]
+ },
+ "s-pdif": {
+  "id": "wave-spdif",
+  "also": [
+   "wave-s-pdif"
+  ],
+  "panels": {
+   "0": [
+    "wave-spdif-start-up"
+   ],
+   "1": [
+    "wave-spdif-tx-32000",
+    "wave-spdif-tx"
+   ],
+   "2": [
+    "wave-spdif-rx-32000",
+    "wave-spdif-rx"
+   ],
+   "3": [
+    "wave-spdif-tx-44100"
+   ],
+   "4": [
+    "wave-spdif-rx-44100"
+   ],
+   "5": [
+    "wave-spdif-tx-48000"
+   ],
+   "6": [
+    "wave-spdif-rx-48000"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SPDIF",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Digital audio output, biphase mark: an edge at every bit start, a further one in the middle for a 1",
+    "only": "spdif_tx.s"
+   },
+   {
+    "signal": "SPDIF",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Digital audio input, biphase mark; polarity does not matter",
+    "only": "spdif_rx.s"
+   }
+  ]
+ },
+ "tm1637": {
+  "id": "wave-tm1637",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-tm1637-start-up"
+   ],
+   "1": [
+    "wave-tm1637-mode"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "CLK",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Clock to the display driver",
+    "only": ""
+   },
+   {
+    "signal": "DIO",
+    "pin": "uio[4]",
+    "direction": "open drain",
+    "meaning": "Data to the display driver with a pull-up; the driver pulls it low for the ACK",
+    "only": ""
+   }
+  ]
+ },
+ "irig-b": {
+  "id": "wave-irig-b",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-irig-tx"
+   ],
+   "1": [
+    "wave-irig-rx"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "IRIG",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Time code output: 10 ms elements, the length of the high pulse gives 0, 1 or a marker",
+    "only": "irig_tx.s"
+   },
+   {
+    "signal": "PPS",
+    "pin": "ui[7]",
+    "direction": "input",
+    "meaning": "One pulse per second from a reference, can start the frame; not used in this mode",
+    "only": "irig_tx.s"
+   },
+   {
+    "signal": "IRIG",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Time code input",
+    "only": "irig_rx.s"
+   },
+   {
+    "signal": "PPS",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "One pulse per second made by Cleo from the received code",
+    "only": "irig_rx.s"
+   }
+  ]
+ },
+ "smpte-ltc": {
+  "id": "wave-ltc",
+  "also": [
+   "wave-smpte-ltc"
+  ],
+  "panels": {
+   "0": [
+    "wave-ltc-start-up"
+   ],
+   "1": [
+    "wave-ltc-tx-24",
+    "wave-ltc-tx"
+   ],
+   "2": [
+    "wave-ltc-rx-24",
+    "wave-ltc-rx"
+   ],
+   "3": [
+    "wave-ltc-tx-25"
+   ],
+   "4": [
+    "wave-ltc-rx-25"
+   ],
+   "5": [
+    "wave-ltc-tx-30"
+   ],
+   "6": [
+    "wave-ltc-rx-30"
+   ],
+   "7": [
+    "wave-ltc-tx-30df"
+   ],
+   "8": [
+    "wave-ltc-rx-30df"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "LTC",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Time code output, biphase mark, 80 bits per video frame",
+    "only": "ltc_tx.s"
+   },
+   {
+    "signal": "LTC",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Time code input; polarity does not matter",
+    "only": "ltc_rx.s"
+   }
+  ]
+ },
+ "spacewire": {
+  "id": "wave-spacewire",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-spacewire-start-up"
+   ],
+   "1": [
+    "wave-spw-tx-10m",
+    "wave-spw-tx"
+   ],
+   "2": [
+    "wave-spw-tx-25m"
+   ],
+   "3": [
+    "wave-spw-rx"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "D",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Data to the line driver",
+    "only": "spw_tx.s"
+   },
+   {
+    "signal": "S",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "Strobe to the line driver: changes in every bit where the data does not",
+    "only": "spw_tx.s"
+   },
+   {
+    "signal": "D",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Data from the line receiver",
+    "only": "spw_rx.s"
+   },
+   {
+    "signal": "S",
+    "pin": "ui[5]",
+    "direction": "input",
+    "meaning": "Strobe from the line receiver; data and strobe together give the clock",
+    "only": "spw_rx.s"
+   }
+  ]
+ },
+ "ws2812-and-sk6812": {
+  "id": "wave-ws2812",
+  "also": [
+   "wave-ws2812-and-sk6812"
+  ],
+  "panels": {
+   "0": [
+    "wave-ws2812-start-up"
+   ],
+   "1": [
+    "wave-ws2812-mode"
+   ],
+   "2": [
+    "wave-sk6812"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "DOUT",
+    "pin": "uo[2]",
+    "direction": "output",
+    "meaning": "LED data: every bit starts high, the length of the high part gives 0 or 1; a long low latches the colours",
+    "only": ""
+   }
+  ]
+ },
+ "apa102": {
+  "id": "wave-apa102",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-apa102-start-up"
+   ],
+   "1": [
+    "wave-apa102-mode"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "CKI",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Clock to the LED string, idle low",
+    "only": ""
+   },
+   {
+    "signal": "DI",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "Data to the LED string: changes when the clock falls, read when it rises",
+    "only": ""
+   }
+  ]
+ },
+ "dshot": {
+  "id": "wave-dshot",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-dshot-start-up"
+   ],
+   "1": [
+    "wave-dshot150"
+   ],
+   "2": [
+    "wave-dshot300"
+   ],
+   "3": [
+    "wave-dshot600"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "ESC",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Throttle frame to the motor controller: 16 bits, high for 3/8 of a bit = 0, for 3/4 = 1",
+    "only": ""
+   }
+  ]
+ },
+ "pwm-servo-and-ppm": {
+  "id": "wave-pwm",
+  "also": [
+   "wave-pwm-servo-and-ppm"
+  ],
+  "panels": {
+   "0": [
+    "wave-pwm-start-up"
+   ],
+   "1": [
+    "wave-pwm-50k"
+   ],
+   "2": [
+    "wave-servo"
+   ],
+   "3": [
+    "wave-ppm"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "PWM",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Pulse output: the width of the high part is the value",
+    "only": "pwm.s"
+   },
+   {
+    "signal": "PPM",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Several servo channels in one line: the distance from pulse to pulse is the value",
+    "only": "ppm.s"
+   }
+  ]
+ },
+ "quadrature": {
+  "id": "wave-quadrature",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-quadrature-start-up"
+   ],
+   "1": [
+    "wave-quad-dec",
+    "wave-quad"
+   ],
+   "2": [
+    "wave-quad-gen"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "A",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "First encoder phase, made by Cleo",
+    "only": "quad_gen.s"
+   },
+   {
+    "signal": "B",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "Second encoder phase, a quarter period apart; which one leads gives the direction",
+    "only": "quad_gen.s"
+   },
+   {
+    "signal": "A",
+    "pin": "ui[5]",
+    "direction": "input",
+    "meaning": "First encoder phase, read by Cleo",
+    "only": "quad.s"
+   },
+   {
+    "signal": "B",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Second encoder phase, read by Cleo; the count goes up when A leads",
+    "only": "quad.s"
+   }
+  ]
+ },
+ "step-and-direction": {
+  "id": "wave-stepdir",
+  "also": [
+   "wave-step-and-direction"
+  ],
+  "panels": {
+   "0": [
+    "wave-stepdir-start-up"
+   ],
+   "1": [
+    "wave-stepdir-pre0"
+   ],
+   "2": [
+    "wave-stepdir-pre1"
+   ],
+   "3": [
+    "wave-stepdir-pre2"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "STEP",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "One high pulse per motor step",
+    "only": ""
+   },
+   {
+    "signal": "DIR",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "Direction, set before the first step of a move",
+    "only": ""
+   },
+   {
+    "signal": "ESTOP",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Emergency stop, high = stop at once",
+    "only": ""
+   }
+  ]
+ },
+ "infrared-remote-control": {
+  "id": "wave-ir",
+  "also": [
+   "wave-infrared-remote-control"
+  ],
+  "panels": {
+   "0": [
+    "wave-ir-start-up"
+   ],
+   "1": [
+    "wave-nec-rx",
+    "wave-nec"
+   ],
+   "2": [
+    "wave-ir-tx-36k",
+    "wave-ir-tx"
+   ],
+   "3": [
+    "wave-ir-tx-38k"
+   ],
+   "4": [
+    "wave-ir-tx-40k"
+   ],
+   "5": [
+    "wave-ir-rx-nec",
+    "wave-ir-rx"
+   ],
+   "6": [
+    "wave-ir-rx-rc5"
+   ],
+   "7": [
+    "wave-ir-rx-rc6"
+   ],
+   "8": [
+    "wave-ir-rx-sony"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "IR_LED",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "To the LED driver: bursts of the carrier (36, 38 or 40 kHz), high = LED on",
+    "only": "ir_tx.s"
+   },
+   {
+    "signal": "IR_LOOP",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Not used by the program: the LED line looped back by the test bench",
+    "only": "ir_tx.s"
+   },
+   {
+    "signal": "IR_IN",
+    "pin": "ui[0]",
+    "direction": "input",
+    "meaning": "Output of an infrared receiver module, low while it sees the carrier",
+    "only": "nec.s"
+   },
+   {
+    "signal": "IR_IN",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Output of an infrared receiver module, low while it sees the carrier",
+    "only": "ir_rx.s"
+   }
+  ]
+ },
+ "hc-sr04": {
+  "id": "wave-hcsr04",
+  "also": [
+   "wave-hc-sr04"
+  ],
+  "panels": {
+   "0": [
+    "wave-hcsr04-start-up"
+   ],
+   "1": [
+    "wave-hcsr04-mode"
+   ],
+   "2": [
+    "wave-hcsr04-dev"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TRIG",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Trigger pulse to the sensor",
+    "only": "hcsr04.s"
+   },
+   {
+    "signal": "ECHO",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Echo from the sensor: the high time is the distance",
+    "only": "hcsr04.s"
+   },
+   {
+    "signal": "TRIG",
+    "pin": "ui[5]",
+    "direction": "input",
+    "meaning": "Trigger pulse from the controller; Cleo plays the sensor",
+    "only": "hcsr04_dev.s"
+   },
+   {
+    "signal": "ECHO",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "Echo made by Cleo: the high time is the distance",
+    "only": "hcsr04_dev.s"
+   }
+  ]
+ },
+ "1-wire": {
+  "id": "wave-1-wire",
+  "also": [
+   "wave-onewire"
+  ],
+  "panels": {
+   "0": [
+    "wave-1-wire-start-up"
+   ],
+   "1": [
+    "wave-onewire-std"
+   ],
+   "2": [
+    "wave-onewire-od"
+   ],
+   "3": [
+    "wave-onewire-dev"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "DQ",
+    "pin": "uio[4]",
+    "direction": "open drain",
+    "meaning": "The one data wire with a pull-up; Cleo as controller starts every bit with a low pulse",
+    "only": "onewire.s"
+   },
+   {
+    "signal": "DQ",
+    "pin": "uio[7]",
+    "direction": "open drain",
+    "meaning": "The one data wire with a pull-up; Cleo as device answers in the slots of the controller",
+    "only": "onewire_dev.s"
+   }
+  ]
+ },
+ "dht22": {
+  "id": "wave-dht",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-dht-start-up"
+   ],
+   "1": [
+    "wave-dht22"
+   ],
+   "2": [
+    "wave-dht22-dev",
+    "wave-dht-dev"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "DATA",
+    "pin": "uio[4]",
+    "direction": "open drain",
+    "meaning": "The one data wire with a pull-up: start pulse from Cleo, then 40 bits from the sensor",
+    "only": "dht.s"
+   },
+   {
+    "signal": "DATA",
+    "pin": "uio[7]",
+    "direction": "open drain",
+    "meaning": "The one data wire with a pull-up; Cleo plays the sensor and sends the 40 bits",
+    "only": "dht_dev.s"
+   }
+  ]
+ },
+ "hx711": {
+  "id": "wave-hx711",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-hx711-start-up"
+   ],
+   "1": [
+    "wave-hx711-mode"
+   ],
+   "2": [
+    "wave-hx711-dev"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "PD_SCK",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Clock to the converter; held high it powers the part down",
+    "only": "hx711.s"
+   },
+   {
+    "signal": "DOUT",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Data from the converter: low = ready, then 24 bits, MSB first",
+    "only": "hx711.s"
+   },
+   {
+    "signal": "PD_SCK",
+    "pin": "ui[5]",
+    "direction": "input",
+    "meaning": "Clock from the controller; Cleo plays the converter",
+    "only": "hx711_dev.s"
+   },
+   {
+    "signal": "DOUT",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "Data from Cleo as the converter: high = not ready, then 24 bits",
+    "only": "hx711_dev.s"
+   }
+  ]
+ },
+ "ssi-and-biss-c": {
+  "id": "wave-ssi",
+  "also": [
+   "wave-ssi-and-biss-c"
+  ],
+  "panels": {
+   "0": [
+    "wave-ssi-start-up"
+   ],
+   "1": [
+    "wave-ssi-enc-ctrl"
+   ],
+   "2": [
+    "wave-ssi-enc-dev",
+    "wave-ssi-enc"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "MA",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Clock to the encoder, idle high",
+    "only": "ssi.s"
+   },
+   {
+    "signal": "SLO",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Position data from the encoder",
+    "only": "ssi.s"
+   },
+   {
+    "signal": "MA",
+    "pin": "ui[5]",
+    "direction": "input",
+    "meaning": "Clock from the controller; Cleo plays the encoder",
+    "only": "ssi_enc.s"
+   },
+   {
+    "signal": "SLO",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "Position data from Cleo as the encoder, idle high",
+    "only": "ssi_enc.s"
+   }
+  ]
+ },
+ "sent": {
+  "id": "wave-sent",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-sent-start-up"
+   ],
+   "1": [
+    "wave-sent-rx-3us",
+    "wave-sent-rx"
+   ],
+   "2": [
+    "wave-sent-tx-3us",
+    "wave-sent-tx"
+   ],
+   "3": [
+    "wave-sent-rx-90us"
+   ],
+   "4": [
+    "wave-sent-tx-90us"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SENT",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Sensor line: the time from one falling edge to the next is a 4-bit value",
+    "only": "sent_rx.s"
+   },
+   {
+    "signal": "SENT",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Sensor line made by Cleo: the time from one falling edge to the next is a 4-bit value",
+    "only": "sent_tx.s"
+   }
+  ]
+ },
+ "psi5": {
+  "id": "wave-psi5",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-psi5-start-up"
+   ],
+   "1": [
+    "wave-psi5-tx-125k",
+    "wave-psi5-tx"
+   ],
+   "2": [
+    "wave-psi5-rx-125k",
+    "wave-psi5-rx"
+   ],
+   "3": [
+    "wave-psi5-tx-189k"
+   ],
+   "4": [
+    "wave-psi5-rx-189k"
+   ],
+   "5": [
+    "wave-psi5-tx-sync"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "DATA",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "To the current-loop transmitter: Manchester bits, high = sink current",
+    "only": "psi5_tx.s"
+   },
+   {
+    "signal": "SYNC",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Sync pulse from the control unit, seen by a comparator; used only in psi5-tx-sync",
+    "only": "psi5_tx.s"
+   },
+   {
+    "signal": "DATA",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "From the current comparator: Manchester bits, high = the sensor sinks current",
+    "only": "psi5_rx.s"
+   }
+  ]
+ },
+ "wiegand": {
+  "id": "wave-wiegand",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-wiegand-start-up"
+   ],
+   "1": [
+    "wave-wiegand-tx"
+   ],
+   "2": [
+    "wave-wiegand-rx"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "D0",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "A low pulse here is a 0; idle high",
+    "only": "wiegand_tx.s"
+   },
+   {
+    "signal": "D1",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "A low pulse here is a 1; idle high",
+    "only": "wiegand_tx.s"
+   },
+   {
+    "signal": "D0",
+    "pin": "ui[5]",
+    "direction": "input",
+    "meaning": "From the reader: a low pulse is a 0",
+    "only": "wiegand_rx.s"
+   },
+   {
+    "signal": "D1",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "From the reader: a low pulse is a 1",
+    "only": "wiegand_rx.s"
+   }
+  ]
+ },
+ "pulse-and-frequency-meter": {
+  "id": "wave-meter",
+  "also": [
+   "wave-pulse-and-frequency-meter"
+  ],
+  "panels": {
+   "0": [
+    "wave-meter-start-up"
+   ],
+   "1": [
+    "wave-meter-pre0"
+   ],
+   "2": [
+    "wave-meter-pre1"
+   ],
+   "3": [
+    "wave-meter-ext"
+   ],
+   "4": [
+    "wave-freq"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "IN",
+    "pin": "ui[0]",
+    "direction": "input",
+    "meaning": "The signal to measure; Cleo never drives it",
+    "only": ""
+   }
+  ]
+ },
+ "tdm": {
+  "id": "wave-tdm",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-tdm-start-up"
+   ],
+   "1": [
+    "wave-tdm-mode"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TX_BCLK",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Bit clock of the transmitter, made by Cleo",
+    "only": ""
+   },
+   {
+    "signal": "TX_FS",
+    "pin": "uo[7]",
+    "direction": "output",
+    "meaning": "Frame sync of the transmitter: high for one bit before slot 1",
+    "only": ""
+   },
+   {
+    "signal": "TX_SD",
+    "pin": "uo[3]",
+    "direction": "output",
+    "meaning": "Data of the transmitter: 8 slots of 16 bits, MSB first",
+    "only": ""
+   },
+   {
+    "signal": "RX_BCLK",
+    "pin": "ui[4]",
+    "direction": "input",
+    "meaning": "Bit clock into the receiver",
+    "only": ""
+   },
+   {
+    "signal": "RX_FS",
+    "pin": "ui[5]",
+    "direction": "input",
+    "meaning": "Frame sync into the receiver",
+    "only": ""
+   },
+   {
+    "signal": "RX_SD",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Data into the receiver, read when the clock rises",
+    "only": ""
+   }
+  ]
+ },
+ "lpc": {
+  "id": "wave-lpc",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-lpc-start-up"
+   ],
+   "1": [
+    "wave-lpc-mode"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "LCLK",
+    "pin": "uio[4]",
+    "direction": "output",
+    "meaning": "Bus clock, made by Cleo as host",
+    "only": ""
+   },
+   {
+    "signal": "LFRAME",
+    "pin": "uio[5]",
+    "direction": "output",
+    "meaning": "Start of a cycle, active low",
+    "only": ""
+   },
+   {
+    "signal": "LAD0",
+    "pin": "uio[0]",
+    "direction": "input and output",
+    "meaning": "Bit 0 of the shared command, address and data nibble; released for the answer of the peripheral",
+    "only": ""
+   },
+   {
+    "signal": "LAD1",
+    "pin": "uio[1]",
+    "direction": "input and output",
+    "meaning": "Bit 1 of the shared command, address and data nibble; released for the answer of the peripheral",
+    "only": ""
+   },
+   {
+    "signal": "LAD2",
+    "pin": "uio[2]",
+    "direction": "input and output",
+    "meaning": "Bit 2 of the shared command, address and data nibble; released for the answer of the peripheral",
+    "only": ""
+   },
+   {
+    "signal": "LAD3",
+    "pin": "uio[3]",
+    "direction": "input and output",
+    "meaning": "Bit 3 of the shared command, address and data nibble; released for the answer of the peripheral",
+    "only": ""
+   }
+  ]
+ },
+ "em4100": {
+  "id": "wave-em4100",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-em4100-start-up"
+   ],
+   "1": [
+    "wave-em4100-mode"
+   ],
+   "2": [
+    "wave-em4100-inv"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TAG_OUT",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Tag side, to the load modulator: Manchester bits, the 64-bit frame repeats",
+    "only": ""
+   },
+   {
+    "signal": "READER_IN",
+    "pin": "ui[5]",
+    "direction": "input",
+    "meaning": "Reader side, from the demodulator: the same code",
+    "only": ""
+   }
+  ]
+ },
+ "qi": {
+  "id": "wave-qi",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-qi-start-up"
+   ],
+   "1": [
+    "wave-qi-mode"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TX_MOD",
+    "pin": "uo[6]",
+    "direction": "output",
+    "meaning": "Power receiver side, to the load switch: biphase bits at 2 kbit/s",
+    "only": ""
+   },
+   {
+    "signal": "RX",
+    "pin": "ui[5]",
+    "direction": "input",
+    "meaning": "Power transmitter side: the demodulated line, either polarity",
+    "only": ""
+   }
+  ]
+ },
+ "maple": {
+  "id": "wave-maple",
+  "also": [],
+  "panels": {
+   "0": [
+    "wave-maple-start-up"
+   ],
+   "1": [
+    "wave-maple-mode"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "SDCKA",
+    "pin": "uio[6]",
+    "direction": "input and output",
+    "meaning": "One of two lines that take turns as clock and data; released while the device answers",
+    "only": ""
+   },
+   {
+    "signal": "SDCKB",
+    "pin": "uio[7]",
+    "direction": "input and output",
+    "meaning": "The other line; when it falls, SDCKA holds the data bit",
+    "only": ""
+   }
+  ]
+ },
+ "several-protocols-at-once": {
+  "id": "wave-multi",
+  "also": [
+   "wave-several-protocols-at-once"
+  ],
+  "panels": {
+   "0": [
+    "wave-multi-start-up"
+   ],
+   "1": [
+    "wave-multi-uart-echo"
+   ],
+   "2": [
+    "wave-multi-uart-spi"
+   ],
+   "3": [
+    "wave-multi-c2-full"
+   ],
+   "4": [
+    "wave-multi-can-uart"
+   ],
+   "5": [
+    "wave-multi-can2b-uart"
+   ],
+   "6": [
+    "wave-multi-listen-uart"
+   ],
+   "7": [
+    "wave-multi-spi-pair-mon"
+   ],
+   "8": [
+    "wave-multi-uart-mon"
+   ],
+   "9": [
+    "wave-multi-i2c-mon"
+   ],
+   "10": [
+    "wave-multi-i2c-pair"
+   ],
+   "11": [
+    "wave-multi-meter-freq"
+   ],
+   "12": [
+    "wave-multi-jtag-pair"
+   ],
+   "13": [
+    "wave-multi-swd-pair"
+   ],
+   "14": [
+    "wave-multi-ps2-pair"
+   ],
+   "15": [
+    "wave-multi-mdio-pair"
+   ],
+   "16": [
+    "wave-multi-lp-crc"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TXD",
+    "pin": "uo[0]",
+    "direction": "output",
+    "meaning": "UART transmitter",
+    "only": ""
+   },
+   {
+    "signal": "CTS",
+    "pin": "ui[2]",
+    "direction": "input",
+    "meaning": "Clear to send of the UART transmitter; not used in these runs",
+    "only": "multi-uart-echo, multi-can-uart, multi-can2b-uart, multi-listen-uart"
+   },
+   {
+    "signal": "RXD",
+    "pin": "ui[1]",
+    "direction": "input",
+    "meaning": "UART receiver, on the pin of the echo demo",
+    "only": "multi-uart-echo"
+   },
+   {
+    "signal": "RXD",
+    "pin": "ui[7]",
+    "direction": "input",
+    "meaning": "UART receiver",
+    "only": "multi-uart-spi, multi-c2-full, multi-can-uart, multi-can2b-uart, multi-listen-uart"
+   },
+   {
+    "signal": "SCK",
+    "pin": "uio[3]",
+    "direction": "output (multi-uart-spi, multi-spi-pair-mon), input (multi-c2-full)",
+    "meaning": "SPI clock",
+    "only": "multi-uart-spi, multi-c2-full, multi-spi-pair-mon"
+   },
+   {
+    "signal": "CS",
+    "pin": "uio[0]",
+    "direction": "output (multi-uart-spi, multi-spi-pair-mon), input (multi-c2-full)",
+    "meaning": "SPI chip select, low during a transfer",
+    "only": "multi-uart-spi, multi-c2-full, multi-spi-pair-mon"
+   },
+   {
+    "signal": "MOSI",
+    "pin": "uio[1]",
+    "direction": "output (multi-uart-spi, multi-spi-pair-mon), input (multi-c2-full)",
+    "meaning": "SPI data from controller to target",
+    "only": "multi-uart-spi, multi-c2-full, multi-spi-pair-mon"
+   },
+   {
+    "signal": "MISO",
+    "pin": "uio[2]",
+    "direction": "output or high-Z (multi-c2-full, multi-spi-pair-mon), input (multi-uart-spi)",
+    "meaning": "SPI data from target to controller",
+    "only": "multi-uart-spi, multi-c2-full, multi-spi-pair-mon"
+   },
+   {
+    "signal": "SCL",
+    "pin": "uio[6]",
+    "direction": "open drain",
+    "meaning": "I2C clock with a pull-up",
+    "only": "multi-c2-full, multi-i2c-mon, multi-i2c-pair"
+   },
+   {
+    "signal": "SDA",
+    "pin": "uio[5]",
+    "direction": "open drain",
+    "meaning": "I2C data with a pull-up",
+    "only": "multi-c2-full, multi-i2c-mon, multi-i2c-pair"
+   },
+   {
+    "signal": "CAN",
+    "pin": "uio[4]",
+    "direction": "open drain (multi-can-uart, multi-can2b-uart), input (multi-listen-uart)",
+    "meaning": "CAN bus as one wire: low = dominant (0), high = recessive (1)",
+    "only": "multi-can-uart, multi-can2b-uart, multi-listen-uart"
+   },
+   {
+    "signal": "RXD",
+    "pin": "ui[0]",
+    "direction": "input",
+    "meaning": "UART receiver, moved here because the monitor uses ui[7]",
+    "only": "multi-uart-mon"
+   },
+   {
+    "signal": "LINE_A",
+    "pin": "ui[7]",
+    "direction": "input",
+    "meaning": "First UART line, listened to by the monitor",
+    "only": "multi-uart-mon"
+   },
+   {
+    "signal": "LINE_B",
+    "pin": "ui[6]",
+    "direction": "input",
+    "meaning": "Second UART line, listened to by the monitor",
+    "only": "multi-uart-mon"
+   },
+   {
+    "signal": "TGT_SCL",
+    "pin": "uio[2]",
+    "direction": "open drain",
+    "meaning": "I2C clock at the target engine, wired to uio[6] outside the chip",
+    "only": "multi-i2c-pair"
+   },
+   {
+    "signal": "TGT_SDA",
+    "pin": "uio[1]",
+    "direction": "open drain",
+    "meaning": "I2C data at the target engine, wired to uio[5] outside the chip",
+    "only": "multi-i2c-pair"
+   },
+   {
+    "signal": "IN",
+    "pin": "ui[0]",
+    "direction": "input",
+    "meaning": "The signal measured by the pulse meter and the frequency counter together",
+    "only": "multi-meter-freq"
+   },
+   {
+    "signal": "TCK",
+    "pin": "uio[3]",
+    "direction": "output",
+    "meaning": "JTAG clock from the controller engine",
+    "only": "multi-jtag-pair"
+   },
+   {
+    "signal": "TMS",
+    "pin": "uio[0]",
+    "direction": "output",
+    "meaning": "JTAG mode select",
+    "only": "multi-jtag-pair"
+   },
+   {
+    "signal": "TDI",
+    "pin": "uio[1]",
+    "direction": "output",
+    "meaning": "JTAG data into the device engine",
+    "only": "multi-jtag-pair"
+   },
+   {
+    "signal": "TDO",
+    "pin": "uio[2]",
+    "direction": "output or high-Z",
+    "meaning": "JTAG data from the device engine back to the controller engine",
+    "only": "multi-jtag-pair"
+   },
+   {
+    "signal": "SWCLK",
+    "pin": "uio[3]",
+    "direction": "output",
+    "meaning": "SWD clock from the host engine",
+    "only": "multi-swd-pair"
+   },
+   {
+    "signal": "SWDIO",
+    "pin": "uio[4]",
+    "direction": "input and output",
+    "meaning": "SWD data, shared by the host engine and the device engine",
+    "only": "multi-swd-pair"
+   },
+   {
+    "signal": "HOST_CLK",
+    "pin": "uio[6]",
+    "direction": "open drain",
+    "meaning": "PS/2 clock at the host engine",
+    "only": "multi-ps2-pair"
+   },
+   {
+    "signal": "HOST_DATA",
+    "pin": "uio[5]",
+    "direction": "open drain",
+    "meaning": "PS/2 data at the host engine",
+    "only": "multi-ps2-pair"
+   },
+   {
+    "signal": "DEV_CLK",
+    "pin": "uio[4]",
+    "direction": "open drain",
+    "meaning": "PS/2 clock at the device engine, wired to uio[6] outside the chip",
+    "only": "multi-ps2-pair"
+   },
+   {
+    "signal": "DEV_DATA",
+    "pin": "uio[7]",
+    "direction": "open drain",
+    "meaning": "PS/2 data at the device engine, wired to uio[5] outside the chip",
+    "only": "multi-ps2-pair"
+   },
+   {
+    "signal": "MDC",
+    "pin": "uio[4]",
+    "direction": "output",
+    "meaning": "Management clock from the station engine",
+    "only": "multi-mdio-pair"
+   },
+   {
+    "signal": "MDIO",
+    "pin": "uio[5]",
+    "direction": "input and output",
+    "meaning": "Management data at the station engine",
+    "only": "multi-mdio-pair"
+   },
+   {
+    "signal": "PHY_MDC",
+    "pin": "uio[6]",
+    "direction": "input",
+    "meaning": "Management clock at the PHY engine, wired to uio[4] outside the chip",
+    "only": "multi-mdio-pair"
+   },
+   {
+    "signal": "PHY_MDIO",
+    "pin": "uio[7]",
+    "direction": "input and output",
+    "meaning": "Management data at the PHY engine, wired to uio[5] outside the chip",
+    "only": "multi-mdio-pair"
+   },
+   {
+    "signal": "TXP",
+    "pin": "uio[0]",
+    "direction": "output",
+    "meaning": "Link pulses to the line driver",
+    "only": "multi-lp-crc"
+   },
+   {
+    "signal": "TXN",
+    "pin": "uio[1]",
+    "direction": "output",
+    "meaning": "Negative half of the transmit pair, held low by the link-pulse program",
+    "only": "multi-lp-crc"
+   },
+   {
+    "signal": "RXD",
+    "pin": "uio[2]",
+    "direction": "input",
+    "meaning": "Received Ethernet line from the comparator: link pulses",
+    "only": "multi-lp-crc"
+   },
+   {
+    "signal": "LED",
+    "pin": "uio[3]",
+    "direction": "output",
+    "meaning": "Link state, high = link up",
+    "only": "multi-lp-crc"
+   }
+  ]
+ },
+ "fault-injection": {
+  "id": "wave-fault",
+  "also": [
+   "wave-fault-injection"
+  ],
+  "panels": {
+   "0": [
+    "wave-fault-start-up"
+   ],
+   "1": [
+    "wave-fault-uart-tx"
+   ],
+   "2": [
+    "wave-fault-spi-tgt"
+   ],
+   "3": [
+    "wave-fault-i2c-tgt"
+   ],
+   "4": [
+    "wave-fault-can"
+   ]
+  },
+  "signals": [
+   {
+    "signal": "TXD",
+    "pin": "uo[0]",
+    "direction": "output",
+    "meaning": "UART output with the injected fault",
+    "only": "uart_tx.s"
+   },
+   {
+    "signal": "CTS",
+    "pin": "ui[2]",
+    "direction": "input",
+    "meaning": "Clear to send; not used in this run",
+    "only": "uart_tx.s"
+   },
+   {
+    "signal": "SCK",
+    "pin": "uio[3]",
+    "direction": "input",
+    "meaning": "SPI clock from the controller",
+    "only": "spi_tgt.s"
+   },
+   {
+    "signal": "CS",
+    "pin": "uio[0]",
+    "direction": "input",
+    "meaning": "Chip select from the controller, low while Cleo is addressed",
+    "only": "spi_tgt.s"
+   },
+   {
+    "signal": "MOSI",
+    "pin": "uio[1]",
+    "direction": "input",
+    "meaning": "SPI data from the controller",
+    "only": "spi_tgt.s"
+   },
+   {
+    "signal": "MISO",
+    "pin": "uio[2]",
+    "direction": "output or high-Z",
+    "meaning": "SPI answer of Cleo with the injected fault",
+    "only": "spi_tgt.s"
+   },
+   {
+    "signal": "SCL",
+    "pin": "uio[6]",
+    "direction": "open drain",
+    "meaning": "I2C clock of the controller; Cleo can hold it low",
+    "only": "i2c_tgt.s"
+   },
+   {
+    "signal": "SDA",
+    "pin": "uio[5]",
+    "direction": "open drain",
+    "meaning": "I2C data; Cleo's part carries the injected fault",
+    "only": "i2c_tgt.s"
+   },
+   {
+    "signal": "CAN",
+    "pin": "uio[4]",
+    "direction": "open drain",
+    "meaning": "CAN bus as one wire: low = dominant; the frame of Cleo carries the injected fault",
+    "only": "can.s"
+   }
+  ]
+ }
+}

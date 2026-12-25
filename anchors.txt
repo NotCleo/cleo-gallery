@@ -1,0 +1,646 @@
+# id, kind, title (or the id it is the same place as). Address: https://notcleo.github.io/cleo-gallery/#<id>. Written by waves/signals.py
+history	section	Project history
+getting-started	section	Getting started
+concepts	section	Concepts
+architecture	section	Architecture
+isa	section	Instruction set
+how_it_runs	section	How a protocol runs
+protocols	section	Protocols
+applications	section	Applications
+wiring	section	External parts and wiring
+software	section	Software
+verification	section	Verification
+implementation	section	Implementation
+waveforms	section	Waveforms
+wave-host-link	protocol	Clock, reset and host link: the table for every panel
+wave-uart-tx	protocol	UART transmitter
+wave-uart-rx	protocol	UART receiver
+wave-spi-ctrl	protocol	SPI controller
+wave-spi-tgt	protocol	SPI target and monitor
+wave-i2c-ctrl	protocol	I2C controller
+wave-i2c-tgt	protocol	I2C target and monitor
+wave-rs485	protocol	RS-485, LIN, DMX512, Modbus, PROFIBUS
+wave-uart-hd	protocol	Half duplex, SDI-12, UPDI, ISO 7816
+wave-irda	protocol	IrDA
+wave-spi-hd	protocol	3-wire and dual SPI
+wave-microwire	protocol	Microwire
+wave-ti-ssi	protocol	TI SSI
+wave-spi-flash	protocol	SPI flash and SD card
+wave-bridge	protocol	UART, SPI and I2C bridges
+wave-usb-ls	protocol	USB low speed
+wave-ethernet	protocol	10BASE-T Ethernet
+wave-mdio	protocol	MDIO
+wave-can	protocol	CAN
+wave-jtag	protocol	JTAG
+wave-swd	protocol	SWD and SWO
+wave-swim	protocol	SWIM
+wave-ps2	protocol	PS/2
+wave-manchester	protocol	Manchester and differential Manchester
+wave-dali	protocol	DALI
+wave-hdmi-cec	protocol	HDMI CEC
+wave-j1850	protocol	J1850
+wave-i2s	protocol	I2S
+wave-spdif	protocol	S/PDIF
+wave-tm1637	protocol	TM1637
+wave-irig-b	protocol	IRIG-B
+wave-ltc	protocol	SMPTE LTC
+wave-spacewire	protocol	SpaceWire
+wave-ws2812	protocol	WS2812 and SK6812
+wave-apa102	protocol	APA102
+wave-dshot	protocol	DShot
+wave-pwm	protocol	PWM, servo and PPM
+wave-quadrature	protocol	Quadrature
+wave-stepdir	protocol	Step and direction
+wave-ir	protocol	Infrared remote control
+wave-hcsr04	protocol	HC-SR04
+wave-1-wire	protocol	1-Wire
+wave-dht	protocol	DHT22
+wave-hx711	protocol	HX711
+wave-ssi	protocol	SSI and BiSS-C
+wave-sent	protocol	SENT
+wave-psi5	protocol	PSI5
+wave-wiegand	protocol	Wiegand
+wave-meter	protocol	Pulse and frequency meter
+wave-tdm	protocol	TDM
+wave-lpc	protocol	LPC
+wave-em4100	protocol	EM4100
+wave-qi	protocol	Qi
+wave-maple	protocol	Maple
+wave-multi	protocol	Several protocols at once
+wave-fault	protocol	Fault injection
+parts	same as	wiring
+physical	same as	implementation
+wave-uart	same as	wave-uart-tx
+wave-uart-transmitter	same as	wave-uart-tx
+wave-uart-gap	same as	wave-uart-gap-idle
+wave-uart-receiver	same as	wave-uart-rx
+wave-spi	same as	wave-spi-ctrl
+wave-spi-controller	same as	wave-spi-ctrl
+wave-spi-target-and-monitor	same as	wave-spi-tgt
+wave-i2c	same as	wave-i2c-ctrl
+wave-i2c-controller	same as	wave-i2c-ctrl
+wave-i2c-target-and-monitor	same as	wave-i2c-tgt
+wave-lin	same as	wave-lin-ctrl
+wave-modbus	same as	wave-modbus-rtu
+wave-rs-485-lin-dmx512-modbus-profibus	same as	wave-rs485
+wave-sdi12	same as	wave-sdi12-1200
+wave-updi	same as	wave-updi-225k
+wave-iso7816	same as	wave-iso7816-direct
+wave-half-duplex-sdi-12-updi-iso-7816	same as	wave-uart-hd
+wave-spi-3wire	same as	wave-spi-hd-mode0
+wave-spi-dual	same as	wave-spi-dual-read
+wave-qspi	same as	wave-qspi-read
+wave-3-wire-and-dual-spi	same as	wave-spi-hd
+wave-spi-flash-and-sd-card	same as	wave-spi-flash
+wave-uart-spi-and-i2c-bridges	same as	wave-bridge
+wave-usb	same as	wave-usb-ls
+wave-usb-low-speed	same as	wave-usb-ls
+wave-10base-t-ethernet	same as	wave-ethernet
+wave-swo	same as	wave-swo-man
+wave-swd-and-swo	same as	wave-swd
+wave-ps-2	same as	wave-ps2
+wave-dman	same as	wave-dman-tx-one0
+wave-manchester-and-differential-manchester	same as	wave-manchester
+wave-cec	same as	wave-hdmi-cec
+wave-s-pdif	same as	wave-spdif
+wave-smpte-ltc	same as	wave-ltc
+wave-ws2812-and-sk6812	same as	wave-ws2812
+wave-pwm-servo-and-ppm	same as	wave-pwm
+wave-step-and-direction	same as	wave-stepdir
+wave-nec	same as	wave-nec-rx
+wave-infrared-remote-control	same as	wave-ir
+wave-hc-sr04	same as	wave-hcsr04
+wave-onewire	same as	wave-1-wire
+wave-ssi-and-biss-c	same as	wave-ssi
+wave-pulse-and-frequency-meter	same as	wave-meter
+wave-several-protocols-at-once	same as	wave-multi
+wave-fault-injection	same as	wave-fault
+wave-autobaud	same as	wave-autobaud-9600
+wave-uart-mon	same as	wave-uart-mon-ts0
+wave-uart-md	same as	wave-multidrop-rx
+wave-uart-maj	same as	wave-uart-maj-500k
+wave-spi-mon	same as	wave-spi-mon-mode0
+wave-spi-wtgt	same as	wave-spi-word-24
+wave-i2c-mc	same as	wave-i2c-mc-400k
+wave-i2c-busw	same as	wave-i2c-mc-400k
+wave-i2c-pec	same as	wave-smbus-pec-100k
+wave-i2c-mon	same as	wave-i2c-mon-100k
+wave-uart-frm	same as	wave-rs485-tx
+wave-lin-resp	same as	wave-lin-resp-19200
+wave-irda-tx	same as	wave-irda-tx-9600
+wave-irda-rx	same as	wave-irda-rx-9600
+wave-spi-dsmp	same as	wave-spi-dual-read
+wave-qspi-smp	same as	wave-qspi-read
+wave-spi-mw	same as	wave-microwire-93c46
+wave-spi-mwt	same as	wave-microwire-tgt
+wave-spi-ssi	same as	wave-ti-ssi-ctrl-wl8
+wave-spi-ssit	same as	wave-ti-ssi-tgt
+wave-bridge-uart-spi	same as	wave-bridge-uart-spi-14
+wave-bridge-i2c-uart	same as	wave-bridge-i2c-uart-50
+wave-usb-hc	same as	wave-usb-host-in
+wave-eth-tx	same as	wave-eth-tx-40m
+wave-lp-tx	same as	wave-eth-nlp
+wave-lp-rx	same as	wave-eth-lp-rx
+wave-mdio-ctrl	same as	wave-mdio-ctrl-c22
+wave-mdio-phy	same as	wave-mdio-phy-c22
+wave-can2b	same as	wave-can-2a-500k
+wave-jtag-ctrl	same as	wave-jtag-ctrl-6m25
+wave-dman-tx	same as	wave-dman-tx-one0
+wave-dman-rx	same as	wave-dman-rx-one0
+wave-spdif-tx	same as	wave-spdif-tx-32000
+wave-spdif-rx	same as	wave-spdif-rx-32000
+wave-ltc-tx	same as	wave-ltc-tx-24
+wave-ltc-rx	same as	wave-ltc-rx-24
+wave-spw-tx	same as	wave-spw-tx-10m
+wave-quad	same as	wave-quad-dec
+wave-ir-tx	same as	wave-ir-tx-36k
+wave-ir-rx	same as	wave-ir-rx-nec
+wave-dht-dev	same as	wave-dht22-dev
+wave-ssi-enc	same as	wave-ssi-enc-dev
+wave-sent-rx	same as	wave-sent-rx-3us
+wave-sent-tx	same as	wave-sent-tx-3us
+wave-psi5-tx	same as	wave-psi5-tx-125k
+wave-psi5-rx	same as	wave-psi5-rx-125k
+wave-uart-tx-start-up	panel	UART transmitter, start-up
+wave-uart-tx-8n1-1m	panel	UART transmitter, uart-tx-8n1-1m
+wave-uart-tx-8n1-115200	panel	UART transmitter, uart-tx-8n1-115200
+wave-uart-tx-8n1-921600	panel	UART transmitter, uart-tx-8n1-921600
+wave-uart-tx-8n1-300	panel	UART transmitter, uart-tx-8n1-300
+wave-uart-tx-8n1-4m5	panel	UART transmitter, uart-tx-8n1-4m5
+wave-uart-tx-5bit	panel	UART transmitter, uart-tx-5bit
+wave-uart-tx-6bit	panel	UART transmitter, uart-tx-6bit
+wave-uart-tx-7bit	panel	UART transmitter, uart-tx-7bit
+wave-uart-tx-9bit	panel	UART transmitter, uart-tx-9bit
+wave-uart-tx-even	panel	UART transmitter, uart-tx-even
+wave-uart-tx-odd	panel	UART transmitter, uart-tx-odd
+wave-uart-tx-mark	panel	UART transmitter, uart-tx-mark
+wave-uart-tx-space	panel	UART transmitter, uart-tx-space
+wave-uart-tx-stop1.5	panel	UART transmitter, uart-tx-stop1.5
+wave-uart-tx-stop2	panel	UART transmitter, uart-tx-stop2
+wave-uart-tx-inv	panel	UART transmitter, uart-tx-inv
+wave-uart-tx-msb	panel	UART transmitter, uart-tx-msb
+wave-uart-tx-cts	panel	UART transmitter, uart-tx-cts
+wave-midi	panel	UART transmitter, midi
+wave-sbus	panel	UART transmitter, sbus
+wave-uart-rx-start-up	panel	UART receiver, start-up
+wave-uart-rx-8n1-1m	panel	UART receiver, uart-rx-8n1-1m
+wave-uart-rx-8n1-115200	panel	UART receiver, uart-rx-8n1-115200
+wave-uart-rx-8n1-921600	panel	UART receiver, uart-rx-8n1-921600
+wave-uart-rx-8n1-3m	panel	UART receiver, uart-rx-8n1-3m
+wave-uart-rx-5bit	panel	UART receiver, uart-rx-5bit
+wave-uart-rx-6bit	panel	UART receiver, uart-rx-6bit
+wave-uart-rx-7bit	panel	UART receiver, uart-rx-7bit
+wave-uart-rx-9bit	panel	UART receiver, uart-rx-9bit
+wave-uart-rx-even	panel	UART receiver, uart-rx-even
+wave-uart-rx-odd	panel	UART receiver, uart-rx-odd
+wave-uart-rx-mark	panel	UART receiver, uart-rx-mark
+wave-uart-rx-space	panel	UART receiver, uart-rx-space
+wave-uart-rx-inv	panel	UART receiver, uart-rx-inv
+wave-uart-rx-msb	panel	UART receiver, uart-rx-msb
+wave-uart-rx-rts	panel	UART receiver, uart-rx-rts
+wave-uart-rx-stop2	panel	UART receiver, uart-rx-stop2
+wave-autobaud-9600	panel	UART receiver, autobaud-9600
+wave-autobaud-115200	panel	UART receiver, autobaud-115200
+wave-autobaud-1000000	panel	UART receiver, autobaud-1000000
+wave-uart-mon-ts0	panel	UART receiver, uart-mon-ts0
+wave-uart-mon-ts1	panel	UART receiver, uart-mon-ts1
+wave-uart-mon-ts2	panel	UART receiver, uart-mon-ts2
+wave-uart-gap-idle	panel	UART receiver, uart-gap-idle
+wave-uart-gap-modbus	panel	UART receiver, uart-gap-modbus
+wave-uart-brk	panel	UART receiver, uart-brk
+wave-uart-brk-even	panel	UART receiver, uart-brk-even
+wave-multidrop-rx	panel	UART receiver, multidrop-rx
+wave-uart-maj-500k	panel	UART receiver, uart-maj-500k
+wave-uart-maj-even	panel	UART receiver, uart-maj-even
+wave-swo-nrz	panel	UART receiver, swo-nrz
+wave-spi-ctrl-start-up	panel	SPI controller, start-up
+wave-spi-ctrl-mode0	panel	SPI controller, spi-ctrl-mode0
+wave-spi-ctrl-mode1	panel	SPI controller, spi-ctrl-mode1
+wave-spi-ctrl-mode2	panel	SPI controller, spi-ctrl-mode2
+wave-spi-ctrl-mode3	panel	SPI controller, spi-ctrl-mode3
+wave-spi-ctrl-5m	panel	SPI controller, spi-ctrl-5m
+wave-spi-ctrl-1m	panel	SPI controller, spi-ctrl-1m
+wave-spi-ctrl-lsb	panel	SPI controller, spi-ctrl-lsb
+wave-spi-ctrl-wl4	panel	SPI controller, spi-ctrl-wl4
+wave-spi-ctrl-wl16	panel	SPI controller, spi-ctrl-wl16
+wave-spi-ctrl-cshi	panel	SPI controller, spi-ctrl-cshi
+wave-spi-ctrl-ncs2	panel	SPI controller, spi-ctrl-ncs2
+wave-spi-ctrl-ncs4	panel	SPI controller, spi-ctrl-ncs4
+wave-max7219	panel	SPI controller, max7219
+wave-spi-tgt-start-up	panel	SPI target and monitor, start-up
+wave-spi-tgt-mode0	panel	SPI target and monitor, spi-tgt-mode0
+wave-spi-tgt-mode1	panel	SPI target and monitor, spi-tgt-mode1
+wave-spi-tgt-mode2	panel	SPI target and monitor, spi-tgt-mode2
+wave-spi-tgt-mode3	panel	SPI target and monitor, spi-tgt-mode3
+wave-spi-tgt-cshi	panel	SPI target and monitor, spi-tgt-cshi
+wave-spi-mon-mode0	panel	SPI target and monitor, spi-mon-mode0
+wave-spi-mon-mode1	panel	SPI target and monitor, spi-mon-mode1
+wave-spi-mon-mode2	panel	SPI target and monitor, spi-mon-mode2
+wave-spi-mon-mode3	panel	SPI target and monitor, spi-mon-mode3
+wave-spi-mon-ts	panel	SPI target and monitor, spi-mon-ts
+wave-spi-chain	panel	SPI target and monitor, spi-chain
+wave-spi-word-24	panel	SPI target and monitor, spi-word-24
+wave-spi-word-32	panel	SPI target and monitor, spi-word-32
+wave-i2c-ctrl-start-up	panel	I2C controller, start-up
+wave-i2c-ctrl-400k	panel	I2C controller, i2c-ctrl-400k
+wave-i2c-ctrl-100k	panel	I2C controller, i2c-ctrl-100k
+wave-i2c-ctrl-10bit	panel	I2C controller, i2c-ctrl-10bit
+wave-i2c-ctrl-stretch	panel	I2C controller, i2c-ctrl-stretch
+wave-i2c-ctrl-recov	panel	I2C controller, i2c-ctrl-recov
+wave-i2c-mc-400k	panel	I2C controller, i2c-mc-400k
+wave-i2c-mc-100k	panel	I2C controller, i2c-mc-100k
+wave-smbus-pec-100k	panel	I2C controller, smbus-pec-100k
+wave-smbus-pec-400k	panel	I2C controller, smbus-pec-400k
+wave-i2c-tgt-start-up	panel	I2C target and monitor, start-up
+wave-i2c-tgt-400k	panel	I2C target and monitor, i2c-tgt-400k
+wave-i2c-tgt-ten	panel	I2C target and monitor, i2c-tgt-ten
+wave-i2c-tgt-gc	panel	I2C target and monitor, i2c-tgt-gc
+wave-i2c-tgt-pec	panel	I2C target and monitor, i2c-tgt-pec
+wave-i2c-tgt-100k	panel	I2C target and monitor, i2c-tgt-100k
+wave-i2c-mon-100k	panel	I2C target and monitor, i2c-mon-100k
+wave-i2c-mon-400k	panel	I2C target and monitor, i2c-mon-400k
+wave-i2c-mon-1000k	panel	I2C target and monitor, i2c-mon-1000k
+wave-i2c-eeprom	panel	I2C target and monitor, i2c-eeprom
+wave-i2c-regs	panel	I2C target and monitor, i2c-regs
+wave-rs485-start-up	panel	RS-485, LIN, DMX512, Modbus, PROFIBUS, start-up
+wave-rs485-tx	panel	RS-485, LIN, DMX512, Modbus, PROFIBUS, rs485-tx
+wave-lin-resp-19200	panel	RS-485, LIN, DMX512, Modbus, PROFIBUS, lin-resp-19200
+wave-lin-resp-125000	panel	RS-485, LIN, DMX512, Modbus, PROFIBUS, lin-resp-125000
+wave-dmx512	panel	RS-485, LIN, DMX512, Modbus, PROFIBUS, dmx512
+wave-modbus-rtu	panel	RS-485, LIN, DMX512, Modbus, PROFIBUS, modbus-rtu
+wave-lin-ctrl	panel	RS-485, LIN, DMX512, Modbus, PROFIBUS, lin-ctrl
+wave-profibus	panel	RS-485, LIN, DMX512, Modbus, PROFIBUS, profibus
+wave-uart-hd-start-up	panel	Half duplex, SDI-12, UPDI, ISO 7816, start-up
+wave-uart-hd-1m	panel	Half duplex, SDI-12, UPDI, ISO 7816, uart-hd-1m
+wave-iso7816-direct	panel	Half duplex, SDI-12, UPDI, ISO 7816, iso7816-direct
+wave-iso7816-inverse	panel	Half duplex, SDI-12, UPDI, ISO 7816, iso7816-inverse
+wave-sdi12-1200	panel	Half duplex, SDI-12, UPDI, ISO 7816, sdi12-1200
+wave-updi-225k	panel	Half duplex, SDI-12, UPDI, ISO 7816, updi-225k
+wave-irda-start-up	panel	IrDA, start-up
+wave-irda-tx-9600	panel	IrDA, irda-tx-9600
+wave-irda-rx-9600	panel	IrDA, irda-rx-9600
+wave-irda-tx-115200	panel	IrDA, irda-tx-115200
+wave-irda-rx-115200	panel	IrDA, irda-rx-115200
+wave-spi-hd-start-up	panel	3-wire and dual SPI, start-up
+wave-spi-hd-mode0	panel	3-wire and dual SPI, spi-hd-mode0
+wave-spi-hd-mode1	panel	3-wire and dual SPI, spi-hd-mode1
+wave-spi-hd-mode2	panel	3-wire and dual SPI, spi-hd-mode2
+wave-spi-hd-mode3	panel	3-wire and dual SPI, spi-hd-mode3
+wave-spi-hd-ta2	panel	3-wire and dual SPI, spi-hd-ta2
+wave-spi-dual-read	panel	3-wire and dual SPI, spi-dual-read
+wave-spi-3wt	panel	3-wire and dual SPI, spi-3wt
+wave-spi-3wt-nsm	panel	3-wire and dual SPI, spi-3wt-nsm
+wave-qspi-read	panel	3-wire and dual SPI, qspi-read
+wave-microwire-start-up	panel	Microwire, start-up
+wave-microwire-93c46	panel	Microwire, microwire-93c46
+wave-microwire-nsm	panel	Microwire, microwire-nsm
+wave-microwire-tgt	panel	Microwire, microwire-tgt
+wave-ti-ssi-start-up	panel	TI SSI, start-up
+wave-ti-ssi-ctrl-wl8	panel	TI SSI, ti-ssi-ctrl-wl8
+wave-ti-ssi-ctrl-wl16	panel	TI SSI, ti-ssi-ctrl-wl16
+wave-ti-ssi-tgt	panel	TI SSI, ti-ssi-tgt
+wave-ti-ssi-tgt-rx	panel	TI SSI, ti-ssi-tgt-rx
+wave-spi-flash-start-up	panel	SPI flash and SD card, start-up
+wave-spi-flash-mode	panel	SPI flash and SD card, spi-flash
+wave-spi-flash-dual	panel	SPI flash and SD card, spi-flash-dual
+wave-sd-spi	panel	SPI flash and SD card, sd-spi
+wave-bridge-start-up	panel	UART, SPI and I2C bridges, start-up
+wave-bridge-uart-spi-14	panel	UART, SPI and I2C bridges, bridge-uart-spi-14
+wave-bridge-uart-spi-50	panel	UART, SPI and I2C bridges, bridge-uart-spi-50
+wave-bridge-uart-spi-434	panel	UART, SPI and I2C bridges, bridge-uart-spi-434
+wave-bridge-i2c-uart-50	panel	UART, SPI and I2C bridges, bridge-i2c-uart-50
+wave-bridge-i2c-uart-434	panel	UART, SPI and I2C bridges, bridge-i2c-uart-434
+wave-usb-ls-start-up	panel	USB low speed, start-up
+wave-usb-dev-in	panel	USB low speed, usb-dev-in
+wave-usb-dev-out	panel	USB low speed, usb-dev-out
+wave-usb-dev-setup	panel	USB low speed, usb-dev-setup
+wave-usb-dev-opts	panel	USB low speed, usb-dev-opts
+wave-usb-host-in	panel	USB low speed, usb-host-in
+wave-usb-host-out	panel	USB low speed, usb-host-out
+wave-usb-host-setup	panel	USB low speed, usb-host-setup
+wave-usb-sniff	panel	USB low speed, usb-sniff
+wave-ethernet-start-up	panel	10BASE-T Ethernet, start-up
+wave-eth-tx-40m	panel	10BASE-T Ethernet, eth-tx-40m
+wave-eth-tx-20m	panel	10BASE-T Ethernet, eth-tx-20m
+wave-eth-rx	panel	10BASE-T Ethernet, eth-rx
+wave-eth-nlp	panel	10BASE-T Ethernet, eth-nlp
+wave-eth-flp	panel	10BASE-T Ethernet, eth-flp
+wave-eth-lp-rx	panel	10BASE-T Ethernet, eth-lp-rx
+wave-mii-tx	panel	10BASE-T Ethernet, mii-tx
+wave-crc32	panel	10BASE-T Ethernet, crc32
+wave-arp-udp-tx	panel	10BASE-T Ethernet, arp-udp-tx
+wave-mdio-start-up	panel	MDIO, start-up
+wave-mdio-ctrl-c22	panel	MDIO, mdio-ctrl-c22
+wave-mdio-ctrl-c45	panel	MDIO, mdio-ctrl-c45
+wave-mdio-phy-c22	panel	MDIO, mdio-phy-c22
+wave-mdio-phy-c45	panel	MDIO, mdio-phy-c45
+wave-can-start-up	panel	CAN, start-up
+wave-can-legacy	panel	CAN, can-legacy
+wave-can-2a-500k	panel	CAN, can-2a-500k
+wave-can-2b-500k	panel	CAN, can-2b-500k
+wave-can-1m	panel	CAN, can-1m
+wave-can-sjw	panel	CAN, can-sjw
+wave-can-triple	panel	CAN, can-triple
+wave-can-xcvr	panel	CAN, can-xcvr
+wave-can-listen	panel	CAN, can-listen
+wave-can-fd-listen	panel	CAN, can-fd-listen
+wave-jtag-start-up	panel	JTAG, start-up
+wave-jtag-ctrl-6m25	panel	JTAG, jtag-ctrl-6m25
+wave-jtag-ctrl-4m17	panel	JTAG, jtag-ctrl-4m17
+wave-jtag-tap	panel	JTAG, jtag-tap
+wave-swd-start-up	panel	SWD and SWO, start-up
+wave-swd-host	panel	SWD and SWO, swd-host
+wave-swd-host-8m3	panel	SWD and SWO, swd-host-8m3
+wave-swd-dp	panel	SWD and SWO, swd-dp
+wave-swd-dp-mdrop	panel	SWD and SWO, swd-dp-mdrop
+wave-swo-man	panel	SWD and SWO, swo-man
+wave-swo-man-pol	panel	SWD and SWO, swo-man-pol
+wave-swim-start-up	panel	SWIM, start-up
+wave-swim-low	panel	SWIM, swim-low
+wave-swim-high	panel	SWIM, swim-high
+wave-ps2-start-up	panel	PS/2, start-up
+wave-ps2-dev	panel	PS/2, ps2-dev
+wave-ps2-host	panel	PS/2, ps2-host
+wave-manchester-start-up	panel	Manchester and differential Manchester, start-up
+wave-manch-802.3	panel	Manchester and differential Manchester, manch-802.3
+wave-manch-inv	panel	Manchester and differential Manchester, manch-inv
+wave-manch-cvchk	panel	Manchester and differential Manchester, manch-cvchk
+wave-dman-tx-one0	panel	Manchester and differential Manchester, dman-tx-one0
+wave-dman-rx-one0	panel	Manchester and differential Manchester, dman-rx-one0
+wave-dman-tx-one1	panel	Manchester and differential Manchester, dman-tx-one1
+wave-dman-rx-one1	panel	Manchester and differential Manchester, dman-rx-one1
+wave-dali-start-up	panel	DALI, start-up
+wave-dali-mode	panel	DALI, dali
+wave-dali-gear	panel	DALI, dali-gear
+wave-cec-init	panel	HDMI CEC, cec-init
+wave-cec-fol	panel	HDMI CEC, cec-fol
+wave-j1850-start-up	panel	J1850, start-up
+wave-j1850-vpw	panel	J1850, j1850-vpw
+wave-j1850-pwm	panel	J1850, j1850-pwm
+wave-i2s-start-up	panel	I2S, start-up
+wave-i2s-tx	panel	I2S, i2s-tx
+wave-i2s-duplex	panel	I2S, i2s-duplex
+wave-spdif-start-up	panel	S/PDIF, start-up
+wave-spdif-tx-32000	panel	S/PDIF, spdif-tx-32000
+wave-spdif-rx-32000	panel	S/PDIF, spdif-rx-32000
+wave-spdif-tx-44100	panel	S/PDIF, spdif-tx-44100
+wave-spdif-rx-44100	panel	S/PDIF, spdif-rx-44100
+wave-spdif-tx-48000	panel	S/PDIF, spdif-tx-48000
+wave-spdif-rx-48000	panel	S/PDIF, spdif-rx-48000
+wave-tm1637-start-up	panel	TM1637, start-up
+wave-tm1637-mode	panel	TM1637, tm1637
+wave-irig-tx	panel	IRIG-B, irig-tx
+wave-irig-rx	panel	IRIG-B, irig-rx
+wave-ltc-start-up	panel	SMPTE LTC, start-up
+wave-ltc-tx-24	panel	SMPTE LTC, ltc-tx-24
+wave-ltc-rx-24	panel	SMPTE LTC, ltc-rx-24
+wave-ltc-tx-25	panel	SMPTE LTC, ltc-tx-25
+wave-ltc-rx-25	panel	SMPTE LTC, ltc-rx-25
+wave-ltc-tx-30	panel	SMPTE LTC, ltc-tx-30
+wave-ltc-rx-30	panel	SMPTE LTC, ltc-rx-30
+wave-ltc-tx-30df	panel	SMPTE LTC, ltc-tx-30df
+wave-ltc-rx-30df	panel	SMPTE LTC, ltc-rx-30df
+wave-spacewire-start-up	panel	SpaceWire, start-up
+wave-spw-tx-10m	panel	SpaceWire, spw-tx-10m
+wave-spw-tx-25m	panel	SpaceWire, spw-tx-25m
+wave-spw-rx	panel	SpaceWire, spw-rx
+wave-ws2812-start-up	panel	WS2812 and SK6812, start-up
+wave-ws2812-mode	panel	WS2812 and SK6812, ws2812
+wave-sk6812	panel	WS2812 and SK6812, sk6812
+wave-apa102-start-up	panel	APA102, start-up
+wave-apa102-mode	panel	APA102, apa102
+wave-dshot-start-up	panel	DShot, start-up
+wave-dshot150	panel	DShot, dshot150
+wave-dshot300	panel	DShot, dshot300
+wave-dshot600	panel	DShot, dshot600
+wave-pwm-start-up	panel	PWM, servo and PPM, start-up
+wave-pwm-50k	panel	PWM, servo and PPM, pwm-50k
+wave-servo	panel	PWM, servo and PPM, servo
+wave-ppm	panel	PWM, servo and PPM, ppm
+wave-quadrature-start-up	panel	Quadrature, start-up
+wave-quad-dec	panel	Quadrature, quad-dec
+wave-quad-gen	panel	Quadrature, quad-gen
+wave-stepdir-start-up	panel	Step and direction, start-up
+wave-stepdir-pre0	panel	Step and direction, stepdir-pre0
+wave-stepdir-pre1	panel	Step and direction, stepdir-pre1
+wave-stepdir-pre2	panel	Step and direction, stepdir-pre2
+wave-ir-start-up	panel	Infrared remote control, start-up
+wave-nec-rx	panel	Infrared remote control, nec-rx
+wave-ir-tx-36k	panel	Infrared remote control, ir-tx-36k
+wave-ir-tx-38k	panel	Infrared remote control, ir-tx-38k
+wave-ir-tx-40k	panel	Infrared remote control, ir-tx-40k
+wave-ir-rx-nec	panel	Infrared remote control, ir-rx-nec
+wave-ir-rx-rc5	panel	Infrared remote control, ir-rx-rc5
+wave-ir-rx-rc6	panel	Infrared remote control, ir-rx-rc6
+wave-ir-rx-sony	panel	Infrared remote control, ir-rx-sony
+wave-hcsr04-start-up	panel	HC-SR04, start-up
+wave-hcsr04-mode	panel	HC-SR04, hcsr04
+wave-hcsr04-dev	panel	HC-SR04, hcsr04-dev
+wave-1-wire-start-up	panel	1-Wire, start-up
+wave-onewire-std	panel	1-Wire, onewire-std
+wave-onewire-od	panel	1-Wire, onewire-od
+wave-onewire-dev	panel	1-Wire, onewire-dev
+wave-dht-start-up	panel	DHT22, start-up
+wave-dht22	panel	DHT22, dht22
+wave-dht22-dev	panel	DHT22, dht22-dev
+wave-hx711-start-up	panel	HX711, start-up
+wave-hx711-mode	panel	HX711, hx711
+wave-hx711-dev	panel	HX711, hx711-dev
+wave-ssi-start-up	panel	SSI and BiSS-C, start-up
+wave-ssi-enc-ctrl	panel	SSI and BiSS-C, ssi-enc-ctrl
+wave-ssi-enc-dev	panel	SSI and BiSS-C, ssi-enc-dev
+wave-sent-start-up	panel	SENT, start-up
+wave-sent-rx-3us	panel	SENT, sent-rx-3us
+wave-sent-tx-3us	panel	SENT, sent-tx-3us
+wave-sent-rx-90us	panel	SENT, sent-rx-90us
+wave-sent-tx-90us	panel	SENT, sent-tx-90us
+wave-psi5-start-up	panel	PSI5, start-up
+wave-psi5-tx-125k	panel	PSI5, psi5-tx-125k
+wave-psi5-rx-125k	panel	PSI5, psi5-rx-125k
+wave-psi5-tx-189k	panel	PSI5, psi5-tx-189k
+wave-psi5-rx-189k	panel	PSI5, psi5-rx-189k
+wave-psi5-tx-sync	panel	PSI5, psi5-tx-sync
+wave-wiegand-start-up	panel	Wiegand, start-up
+wave-wiegand-tx	panel	Wiegand, wiegand-tx
+wave-wiegand-rx	panel	Wiegand, wiegand-rx
+wave-meter-start-up	panel	Pulse and frequency meter, start-up
+wave-meter-pre0	panel	Pulse and frequency meter, meter-pre0
+wave-meter-pre1	panel	Pulse and frequency meter, meter-pre1
+wave-meter-ext	panel	Pulse and frequency meter, meter-ext
+wave-freq	panel	Pulse and frequency meter, freq
+wave-tdm-start-up	panel	TDM, start-up
+wave-tdm-mode	panel	TDM, tdm
+wave-lpc-start-up	panel	LPC, start-up
+wave-lpc-mode	panel	LPC, lpc
+wave-em4100-start-up	panel	EM4100, start-up
+wave-em4100-mode	panel	EM4100, em4100
+wave-em4100-inv	panel	EM4100, em4100-inv
+wave-qi-start-up	panel	Qi, start-up
+wave-qi-mode	panel	Qi, qi
+wave-maple-start-up	panel	Maple, start-up
+wave-maple-mode	panel	Maple, maple
+wave-multi-start-up	panel	Several protocols at once, start-up
+wave-multi-uart-echo	panel	Several protocols at once, multi-uart-echo
+wave-multi-uart-spi	panel	Several protocols at once, multi-uart-spi
+wave-multi-c2-full	panel	Several protocols at once, multi-c2-full
+wave-multi-can-uart	panel	Several protocols at once, multi-can-uart
+wave-multi-can2b-uart	panel	Several protocols at once, multi-can2b-uart
+wave-multi-listen-uart	panel	Several protocols at once, multi-listen-uart
+wave-multi-spi-pair-mon	panel	Several protocols at once, multi-spi-pair-mon
+wave-multi-uart-mon	panel	Several protocols at once, multi-uart-mon
+wave-multi-i2c-mon	panel	Several protocols at once, multi-i2c-mon
+wave-multi-i2c-pair	panel	Several protocols at once, multi-i2c-pair
+wave-multi-meter-freq	panel	Several protocols at once, multi-meter-freq
+wave-multi-jtag-pair	panel	Several protocols at once, multi-jtag-pair
+wave-multi-swd-pair	panel	Several protocols at once, multi-swd-pair
+wave-multi-ps2-pair	panel	Several protocols at once, multi-ps2-pair
+wave-multi-mdio-pair	panel	Several protocols at once, multi-mdio-pair
+wave-multi-lp-crc	panel	Several protocols at once, multi-lp-crc
+wave-fault-start-up	panel	Fault injection, start-up
+wave-fault-uart-tx	panel	Fault injection, fault-uart-tx
+wave-fault-spi-tgt	panel	Fault injection, fault-spi-tgt
+wave-fault-i2c-tgt	panel	Fault injection, fault-i2c-tgt
+wave-fault-can	panel	Fault injection, fault-can
+four_cases	diagram	When Cleo helps: hard IP and physical interface present or missing
+hard_ip_setup	diagram	Hard IP: mode setup
+hard_ip_tx	diagram	Hard IP: transmit
+hard_ip_rx	diagram	Hard IP: receive
+cleo_case_a	diagram	Case 3: hard IP missing, physical interface present (Cleo fills the IP)
+cleo_case_b	diagram	Case 4: hard IP and physical interface missing (Cleo plus a breakout Pmod)
+architecture_diagram	diagram	Cleo architecture: blocks and connections of the RTL
+how_a_protocol_runs	diagram	How a protocol runs on Cleo (any program, any engine)
+cleo_load	diagram	Cleo: how a protocol program is loaded and started
+cleo_tx	diagram	Cleo: transmit path inside the chip
+cleo_rx	diagram	Cleo: receive path inside the chip
+jtag_ctrl	diagram	JTAG controller (jtag_ctrl.s)
+uart	diagram	UART TX and RX (uart_tx.s on E0, uart_rx.s on E1)
+spi_ctrl	diagram	SPI controller (spi_ctrl.s on E0)
+spi_tgt	diagram	SPI target with a register table (spi_tgt.s on E0)
+i2c_ctrl	diagram	I2C controller (i2c_ctrl.s on E0)
+i2c_tgt	diagram	I2C target: Cleo plays the sensor (i2c_tgt.s on E0)
+swd_host	diagram	SWD host (swd_host.s on E0)
+mdio_ctrl	diagram	MDIO station, clause 22 and 45 (mdio_ctrl.s on E0)
+can	diagram	CAN 2.0A/B node with a transceiver (can2b.s, XCVR=1)
+ws2812	diagram	WS2812 / SK6812 LEDs (ws2812.s on E0)
+manchester	diagram	Manchester TX and RX (manchester.s: TX on E0, RX on E1)
+usb_ls	diagram	USB 2.0 low-speed device (usb_ls.s: TX on E0, RX on E1)
+eth_tx	diagram	10BASE-T transmit (eth_tx.s on E0, fed from memory by jspe_feed)
+eth_rx	diagram	10BASE-T receive (hardware block jspe_eth_rx, frames into a memory ring)
+ethernet_10baset	diagram	10BASE-T on Cleo: transmit is a program, receive has dedicated RTL
+bridge_uart_spi	diagram	Bridge UART RX → SPI controller TX (bridge_uart_spi.s on E1 and E0)
+bridge_i2c_uart	diagram	Bridge I2C target write → UART TX (bridge_i2c_uart.s on E0 and E1)
+monitor	diagram	SPI monitor: two engines listen, no pad is driven (spi_mon.s on E0 and E1)
+fault_injection	diagram	Fault injection: a fault word per engine, written by the host, read by the engine (uart_tx.s FAULTS=1)
+memory_data	diagram	Data in program memory: tables, buffers, rings and the feeder
+sensor_emulation	diagram	Sensor emulation: Cleo is the I2C sensor and stretches one chosen read
+use_sensor_wiring	diagram	Wiring: Sensor-driver bench: Cleo as the I2C sensor
+controller_reload	diagram	Controller in a system: a new program for each protocol, no reset
+use_reload_wiring	diagram	Wiring: Controller in a system: UART, SPI and I2C devices
+driver_test	diagram	Testing a driver or firmware with Cleo as the device
+bus_monitor	diagram	Bus monitor: Cleo listens and never drives
+protocol_bridge	diagram	Protocol bridge: two engines, the data never passes through the host
+fault_testing	diagram	Fault and robustness testing with -D FAULTS=1
+hil_ci	diagram	Scenario files: one YAML, run on ISS and RTL in CI, board plan ready
+i2c_schematic	diagram	Schematic: I2C, SMBus
+i2c_wiring	diagram	Wiring: I2C, SMBus
+spi_cs_schematic	diagram	Schematic: SPI with four chip selects (NCS=4)
+spi_cs_wiring	diagram	Wiring: SPI with four chip selects (NCS=4)
+qspi_schematic	diagram	Schematic: Quad SPI flash
+qspi_wiring	diagram	Wiring: Quad SPI flash
+sd_schematic	diagram	Schematic: SD card (SPI mode)
+sd_wiring	diagram	Wiring: SD card (SPI mode)
+rs485_schematic	diagram	Schematic: RS-485, Modbus RTU, DMX512, PROFIBUS
+rs485_wiring	diagram	Wiring: RS-485, Modbus RTU, DMX512, PROFIBUS
+rs232_schematic	diagram	Schematic: RS-232
+rs232_wiring	diagram	Wiring: RS-232
+lin_schematic	diagram	Schematic: LIN
+lin_wiring	diagram	Wiring: LIN
+midi_schematic	diagram	Schematic: MIDI
+midi_wiring	diagram	Wiring: MIDI
+irda_schematic	diagram	Schematic: IrDA SIR
+irda_wiring	diagram	Wiring: IrDA SIR
+hd_schematic	diagram	Schematic: Single-wire UART, UPDI, SDI-12
+hd_wiring	diagram	Wiring: Single-wire UART, UPDI, SDI-12
+iso7816_schematic	diagram	Schematic: ISO 7816 smart card
+iso7816_wiring	diagram	Wiring: ISO 7816 smart card
+can_schematic	diagram	Schematic: CAN with a transceiver (XCVR=1)
+can_wiring	diagram	Wiring: CAN with a transceiver (XCVR=1)
+can_bench_schematic	diagram	Schematic: CAN bench bus, no transceiver
+can_bench_wiring	diagram	Wiring: CAN bench bus, no transceiver
+j1850_schematic	diagram	Schematic: SAE J1850 (VPW, PWM)
+j1850_wiring	diagram	Wiring: SAE J1850 (VPW, PWM)
+ws2812_schematic	diagram	Schematic: WS2812, SK6812 strip at 5 V
+ws2812_wiring	diagram	Wiring: WS2812, SK6812 strip at 5 V
+buf5_schematic	diagram	Schematic: APA102, servo, PPM, DShot, SENT output at 5 V
+buf5_wiring	diagram	Wiring: APA102, servo, PPM, DShot, SENT output at 5 V
+onewire_schematic	diagram	Schematic: 1-Wire, DHT22
+onewire_wiring	diagram	Wiring: 1-Wire, DHT22
+cec_schematic	diagram	Schematic: HDMI-CEC
+cec_wiring	diagram	Wiring: HDMI-CEC
+ps2_schematic	diagram	Schematic: PS/2
+ps2_wiring	diagram	Wiring: PS/2
+od_one_schematic	diagram	Schematic: TM1637 display, SWIM
+od_one_wiring	diagram	Wiring: TM1637 display, SWIM
+swd_schematic	diagram	Schematic: SWD
+swd_wiring	diagram	Wiring: SWD
+mdio_schematic	diagram	Schematic: MDIO
+mdio_wiring	diagram	Wiring: MDIO
+mii_schematic	diagram	Schematic: MII transmit, 10 Mbit/s
+mii_wiring	diagram	Wiring: MII transmit, 10 Mbit/s
+lpc_schematic	diagram	Schematic: LPC bus, SEGA Maple
+lpc_wiring	diagram	Wiring: LPC bus, SEGA Maple
+ir_schematic	diagram	Schematic: Infrared remote control
+ir_wiring	diagram	Wiring: Infrared remote control
+div5_schematic	diagram	Schematic: HC-SR04, HX711, SENT, Wiegand input from 5 V parts
+div5_wiring	diagram	Wiring: HC-SR04, HX711, SENT, Wiegand input from 5 V parts
+wiegand_schematic	diagram	Schematic: Wiegand output to a 5 V panel
+wiegand_wiring	diagram	Wiring: Wiegand output to a 5 V panel
+dali_schematic	diagram	Schematic: DALI
+dali_wiring	diagram	Wiring: DALI
+psi5_schematic	diagram	Schematic: PSI5
+psi5_wiring	diagram	Wiring: PSI5
+i2s_schematic	diagram	Schematic: I2S
+i2s_wiring	diagram	Wiring: I2S
+spdif_schematic	diagram	Schematic: S/PDIF, SMPTE LTC, Differential Manchester
+spdif_wiring	diagram	Wiring: S/PDIF, SMPTE LTC, Differential Manchester
+rs422_schematic	diagram	Schematic: SSI and BiSS-C encoders, IRIG-B
+rs422_wiring	diagram	Wiring: SSI and BiSS-C encoders, IRIG-B
+spw_schematic	diagram	Schematic: SpaceWire
+spw_wiring	diagram	Wiring: SpaceWire
+rfid_schematic	diagram	Schematic: EM4100 RFID, Qi backchannel
+rfid_wiring	diagram	Wiring: EM4100 RFID, Qi backchannel
+usb_dev_schematic	diagram	Schematic: USB low speed, device
+usb_dev_wiring	diagram	Wiring: USB low speed, device
+usb_host_schematic	diagram	Schematic: USB low speed, host
+usb_host_wiring	diagram	Wiring: USB low speed, host
+eth_schematic	diagram	Schematic: 10BASE-T Ethernet
+eth_wiring	diagram	Wiring: 10BASE-T Ethernet
+i2c_rise	diagram	SPICE: I2C rise time for two pull-up values
+eth_tx_level	diagram	SPICE: 10BASE-T transmit level on 100 Ω
+ws2812_level	diagram	SPICE: WS2812 data level at a 5 V strip
+v01_lint	diagram	1 · Lint and structure: Verilator and yosys read every RTL file
+v02_isa_source	diagram	2 · One ISA source: isa.yaml generates every encoding
+v03_iss_tests	diagram	3 · ISS and toolchain tests: all 112 programs against independent bus models
+v04_bounds	diagram	4 · Static arming bound against the ISS sweep
+v05_block_tests	diagram	5 · RTL block tests: one cocotb test file per block
+v06_engine_lockstep	diagram	6 · Engine lockstep: one RTL engine against the ISS, clock by clock
+v07_system_lockstep	diagram	7 · System lockstep: the whole chip against the ISS at the pads
+v08_random	diagram	8 · Random regression: random programs (RND1) and random protocol traffic (RND2)
+v09_coverage	diagram	9 · Coverage: what the tests and proofs reach
+v10_formal	diagram	10 · Formal: every block proven against properties from the spec
+v11_mutation	diagram	11 · Mutation: do the formal properties catch real faults?
+v12_gate_level	diagram	12 · Gate level: the system tests on the post-layout netlist
+v13_sdf	diagram	13 · SDF simulation: the netlist with slow-corner delays
+v14_neteq	diagram	14 · Netlist equivalence: the post-route netlist computes the RTL
+v15_signoff	diagram	15 · Physical sign-off: timing, layout checks, power
+v16_power	diagram	16 · Power from real workloads, and IR drop
+v17_margin	diagram	17 · Timing margin: sweep two parameters, compare with the predicted boundary
+v18_sigrok	diagram	18 · sigrok cross-check: third-party decoders read the RTL pads
+v19a_openocd	diagram	19a · Interop: unmodified OpenOCD debugs Cleo over JTAG and SWD
+v19b_usbip	diagram	19b · Interop: the Linux kernel enumerates Cleo's USB device over USB/IP
+v19c_arp_tap	diagram	19c · Interop: Linux resolves Cleo's address with ARP over a TAP device
+v20_pio_model	diagram	20 · PIO host link: checked on a PIO model that two references agree with
+v21_scenario	diagram	21 · Scenario runner: one YAML file, checked, then run on the ISS, the RTL or a board
+v22_trial	diagram	22 · Flexibility trial: five protocols drawn by a public beacon, on the frozen chip
+v24_overview	diagram	24 · Every method, by the layer it checks
+layout_map	diagram	Labelled layout: where each block sits

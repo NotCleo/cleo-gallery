@@ -6,8 +6,8 @@
    "Concepts"
   ],
   [
-   "physical",
-   "Physical design"
+   "architecture",
+   "Architecture"
   ],
   [
    "how_it_runs",
@@ -22,18 +22,26 @@
    "Applications"
   ],
   [
-   "parts",
+   "wiring",
    "External parts and wiring"
+  ],
+  [
+   "software",
+   "Software"
   ],
   [
    "verification",
    "Verification"
+  ],
+  [
+   "implementation",
+   "Implementation"
   ]
  ],
  "folder_section": {
-  "schematics": "parts",
-  "schematics/spice": "parts",
-  "wiring": "parts"
+  "schematics": "wiring",
+  "schematics/spice": "wiring",
+  "wiring": "wiring"
  },
  "exclude": [],
  "highlights": [
@@ -60,44 +68,46 @@
   "four_cases": {
    "description": "Four boards, from \"IP and line parts present\" to \"both missing\". Cleo replaces the missing protocol IP; a breakout Pmod adds missing line parts.",
    "sources": [
-    "docs/INTERFACING.md"
+    "docs/WIRING.md"
    ]
   },
   "hard_ip_setup": {
    "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode registers (speed, framing, controller or target), interrupt and buffer settings, then sets the enable bit.",
    "sources": [
-    "docs/WRITEUP.md"
+    "docs/APPLICATIONS.md"
    ]
   },
   "hard_ip_tx": {
    "description": "Sending through hard IP: bytes go into a FIFO or by DMA, the block's state machine frames and times each bit, an interrupt asks for more.",
    "sources": [
-    "docs/WRITEUP.md"
+    "docs/APPLICATIONS.md"
    ]
   },
   "hard_ip_rx": {
    "description": "Receiving through hard IP: the block finds the frame start, samples and checks each bit, and hands bytes to the CPU through a FIFO or DMA.",
    "sources": [
-    "docs/WRITEUP.md"
+    "docs/APPLICATIONS.md"
    ]
   },
   "cleo_case_a": {
    "description": "Line parts present, IP missing: the host loads a protocol program into Cleo, then sends and receives plain bytes over the host link.",
    "sources": [
-    "docs/INTERFACING.md"
-   ]
+    "docs/WIRING.md"
+   ],
+   "title": "Case 3: hard IP missing, physical interface present (Cleo fills the IP)"
   },
   "cleo_case_b": {
    "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and Cleo does the rest: eth_tx.s Manchester-codes frames from memory, the jspe_eth_rx block decodes them and checks CRC-32.",
    "sources": [
-    "docs/ETHERNET_PMOD.md"
-   ]
+    "docs/WIRING.md"
+   ],
+   "title": "Case 4: hard IP and physical interface missing (Cleo plus a breakout Pmod)"
   },
   "cleo_load": {
    "description": "Loading a program: assemble on the PC, then the RP2350 syncs the link, writes and reads back memory, sets the pads and starts the engines together.",
    "section": "how_it_runs",
    "sources": [
-    "docs/HOST_INTERFACE.md"
+    "docs/SOFTWARE.md"
    ]
   },
   "cleo_tx": {
@@ -204,7 +214,7 @@
    "order": -1
   },
   "layout_map": {
-   "section": "physical",
+   "section": "implementation",
    "description": "The GDS picture of the die with the area of each block outlined, computed from the placed cells of the final layout. The labels give the block's name and cell count; the band on the top edge shows where the pins are.",
    "sources": [
     "scripts/layout_map.py",
@@ -218,7 +228,9 @@
     "src/tt_um_notcleo_jspe.v",
     "src/jspe_engine.v",
     "docs/ARCHITECTURE.md"
-   ]
+   ],
+   "section": "architecture",
+   "id": "architecture_diagram"
   },
   "ethernet_10baset": {
    "description": "Transmit and receive in one picture: a program on one engine sends frames from memory, four small receive blocks (the only protocol-specific RTL on the chip) store frames in a ring, and a Pmod carries only analog parts. Simulation only; the Pmod is not built.",
@@ -227,13 +239,13 @@
     "src/jspe_eth_rx.v",
     "src/jspe_eth_dpll.v",
     "docs/spec/programs/eth_tx.s",
-    "docs/ETHERNET_PMOD.md"
+    "docs/WIRING.md"
    ]
   },
   "sensor_emulation": {
    "order": -4,
    "sources": [
-    "docs/CAPABILITY.md",
+    "docs/APPLICATIONS.md",
     "docs/spec/programs/i2c_tgt.s",
     "test/test_usecases.py",
     "sw/tests/test_usecases.py",
@@ -247,7 +259,7 @@
   "controller_reload": {
    "order": -2,
    "sources": [
-    "docs/CAPABILITY.md",
+    "docs/APPLICATIONS.md",
     "host/jspe.py",
     "test/test_usecases.py",
     "sw/tests/test_usecases.py"
@@ -256,6 +268,20 @@
   "use_reload_wiring": {
    "section": "applications",
    "order": -1
+  },
+  "spice/eth_tx": {
+   "id": "eth_tx_level",
+   "sources": [
+    "docs/WIRING.md",
+    "diagrams/schematics/spice/eth_tx.cir"
+   ],
+   "bullets": [
+    "Question: does the Pmod's line driver reach the 2.2 to 2.8 V peak of the standard?",
+    "Typical values give 2.45 V, inside the range.",
+    "The worst corners do not: 1.88 V low and 2.86 V high. The 15 Ω resistors are therefore to be trimmed on the bench.",
+    "Same result as the hand calculation in the Ethernet Pmod design.",
+    "Extra, not required by the competition. Netlist: diagrams/schematics/spice/eth_tx.cir"
+   ]
   }
  },
  "extra": [
@@ -265,5 +291,25 @@
    "title": "Labelled layout: where each block sits",
    "steps": null
   }
- ]
+ ],
+ "doc_names": {
+  "docs/INTERFACING.md": "docs/WIRING.md",
+  "docs/WRITEUP.md": "docs/APPLICATIONS.md",
+  "docs/CAPABILITY.md": "docs/APPLICATIONS.md",
+  "docs/ETHERNET_PMOD.md": "docs/WIRING.md",
+  "docs/PROGRAMS.md": "docs/PROTOCOLS.md",
+  "docs/PROGRAMS_BY_PROTOCOL.md": "docs/PROTOCOLS.md",
+  "docs/ISA_REFERENCE.md": "docs/ISA.md",
+  "docs/HOST_INTERFACE.md": "docs/SOFTWARE.md",
+  "docs/CYCLES.md": "docs/TIMING.md",
+  "docs/COVERAGE.md": "docs/VERIFICATION.md",
+  "docs/MUTATION.md": "docs/VERIFICATION.md",
+  "docs/SDF_SIM.md": "docs/VERIFICATION.md",
+  "docs/NETLIST_EQUIV.md": "docs/VERIFICATION.md",
+  "docs/SIGROK.md": "docs/VERIFICATION.md",
+  "docs/INTEROP.md": "docs/VERIFICATION.md",
+  "docs/FLEXIBILITY_TRIAL.md": "docs/VERIFICATION.md",
+  "docs/IR_DROP.md": "docs/POWER.md",
+  "docs/MARGIN.md": "docs/TIMING.md"
+ }
 }

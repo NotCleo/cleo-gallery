@@ -16,6 +16,7 @@
   }
   * { box-sizing: border-box; }
   html { scroll-padding-top: 16px; }
+  figure, .panel, section, span[id] { scroll-margin-top: 8px; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   a { color: var(--accent); }
   @font-face { font-family: WaveUI; src: url(waves/fonts/ubuntu-latin-300.woff2) format("woff2"); font-weight: 300; font-display: swap; }
@@ -64,6 +65,16 @@
   .names .d, .names .t { font-style: italic; }
   .names .tint { background: #2e1e1e; }
   .lead { color: var(--muted); max-width: 80ch; }
+  .docs { font-size: 14px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+  .tbl { overflow-x: auto; margin: 0 0 16px; }
+  .sig { border-collapse: collapse; font-size: 14px; line-height: 1.45; width: 100%; min-width: 620px; }
+  .sig caption { text-align: left; font-weight: 600; padding: 4px 0; }
+  .sig th, .sig td { text-align: left; vertical-align: top; padding: 5px 14px 5px 0; border-bottom: 1px solid var(--line); }
+  .sig th { color: var(--muted); font-weight: 600; }
+  .sig td:nth-child(-n+2) { white-space: nowrap; }
+  .sig td:nth-child(3) { min-width: 150px; max-width: 300px; }
+  .sig small { display: block; color: var(--muted); white-space: normal; max-width: 220px; }
   figure .links { font-size: 14px; margin: 0 0 14px; }
   figure .links a { margin-right: 16px; display: inline-block; }
   figure .links a.back { display: none; }
@@ -88,7 +99,7 @@
 <div class="wrap">
   <header>
     <h1>Cleo diagram gallery</h1>
-    <p>Numbered flow diagrams of Cleo, a programmable protocol emulator chip: blocks, arrows and numbered steps on the arrows. The theme follows your system's light or dark setting; click a diagram to open it full size. Simulated <a href="#waveforms">waveforms</a> of every protocol follow the diagrams.</p>
+    <p>Numbered flow diagrams of Cleo, a programmable protocol emulator chip: blocks, arrows and numbered steps on the arrows. The theme follows your system's light or dark setting; click a diagram to open it full size. Simulated <a href="#waveforms">waveforms</a> of every protocol, with a table of its signals, follow the diagrams.</p>
     <p id="meta"></p>
     <section id="history" class="video">
       <h2>Project history</h2>
@@ -101,7 +112,81 @@
     <p class="sub"><a href="https://github.com/NotCleo/JS-PE">NotCleo/JS-PE</a></p>
     <details id="idx" open><summary>Index of diagrams</summary><div id="index"></div></details>
   </nav>
-  <main id="gallery"><p class="note">Loading manifest.json ...</p></main>
+  <main id="gallery">
+    <p class="note" id="loading">Loading the pictures ...</p>
+    <section id="getting-started">
+      <h2>Getting started</h2>
+      <p class="lead">Cleo is a chip that runs a bus protocol as a small program. To try one you need no hardware: write or pick a program, assemble it (the assembler checks the timing), and run it in the simulator and on the RTL. On the Tiny Tapeout demo board the same image is loaded over three pins.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/GETTING_STARTED.md">Getting started</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md">Software</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md">Protocols</a></p>
+      <pre><code>git clone https://github.com/NotCleo/JS-PE &amp;&amp; cd JS-PE
+mkdir -p build
+python3 sw/jspe_asm.py -D CLK_HZ=50000000 docs/spec/programs/uart_tx.s -o build/uart_tx   # assemble, timing checked
+python3 -m pytest -q sw/tests/test_uart.py -k tx_rates                                    # run it in the simulator</code></pre>
+    </section>
+    <section id="concepts">
+      <h2>Concepts</h2>
+      <p class="lead">When Cleo helps: a board has the protocol block and the line parts, only one of them, or neither.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md">Applications</a></p>
+    </section>
+    <section id="architecture">
+      <h2>Architecture</h2>
+      <p class="lead">Four equal engines share one 512 x 16 program memory. Each engine holds one instruction with a guard (a pin edge, a timer event, a FIFO level or a condition) and carries it out in the clock in which the guard becomes true. Only the 10BASE-T receiver is specific to a protocol.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md">Architecture</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/src/tt_um_notcleo_jspe.v">top module</a></p>
+    </section>
+    <section id="isa">
+      <h2>Instruction set</h2>
+      <p class="lead">16-bit instructions in 6 formats: 67 instructions and 15 configuration registers. Most instructions read <code>guard : operation</code>, for example <code>@tick : p0 &lt;- out</code>, which puts the next data bit on a pin when the bit timer ticks. One file, isa.yaml, generates the tables of the assembler and the simulator and the header of the RTL.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/ISA.md">Instruction set</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/spec/isa.yaml">isa.yaml</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/uart_tx.s">an example, uart_tx.s</a></p>
+    </section>
+    <section id="how_it_runs">
+      <h2>How a protocol runs</h2>
+    </section>
+    <section id="protocols">
+      <h2>Protocols</h2>
+      <p class="lead">The protocols of the brief and those added later, each as a program. The pins and what they do are listed with the <a href="#waveforms">waveforms</a>.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md">Protocols</a></p>
+    </section>
+    <section id="applications">
+      <h2>Applications</h2>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md">Applications</a></p>
+    </section>
+    <section id="wiring">
+      <h2>External parts and wiring</h2><span id="parts"></span>
+      <p class="lead">Schematic and wiring picture for each protocol that needs parts outside the chip. Nothing here has been built.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md">Wiring</a></p>
+    </section>
+    <section id="software">
+      <h2>Software</h2>
+      <p class="lead">On the PC: the assembler, a cycle-accurate simulator (ISS) and the tests. On the RP2350 of the demo board: a MicroPython loader, which syncs the link, loads an image and then moves bytes to and from the engines, and one small module per protocol family on top. The board code has run against the simulator only, not on hardware.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md">Software</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/sw/jspe_asm.py">assembler</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/sw/jspe_iss.py">simulator</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/host/jspe.py">loader</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/host/examples/README.md">host examples</a></p>
+    </section>
+    <section id="verification">
+      <h2>Verification</h2>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md">Verification</a></p>
+    </section>
+    <section id="implementation">
+      <h2>Implementation</h2><span id="physical"></span>
+      <p class="lead">The chip is laid out for Tiny Tapeout on the IHP SG13 CMOS5L 130 nm process: 8x4 tiles, rated at 50 MHz, with a 512 x 16 SRAM macro. The layout passes timing in three corners, DRC, LVS, the antenna check and the Tiny Tapeout precheck. There is no silicon yet.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/IMPLEMENTATION.md">Implementation</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/TIMING.md">Timing</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/AREA.md">Area</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/POWER.md">Power</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/AI_USAGE.md">AI usage</a></p>
+    </section>
+    <section id="waveforms">
+      <h2>Waveforms</h2>
+      <p class="lead">Simulation: pads of the chip from the instruction-set simulator (ISS), drawn from VCD files in the look of the Surfer viewer. First panel of each protocol: reset, program load over the host link and the first traffic, with long stretches cut out. Then one panel per mode with one transaction, decoded in the rows on top; time and clocks are counted from the start of the panel. Scroll a panel sideways to follow it. Slow buses are drawn at fewer pixels per clock and have an edge zoom below. The name after the protocol is the scenario in the timing document, which has the measured clock counts.</p>
+      <p class="lead">Above the panels of each protocol, a table names its signals. Pins are the default ones of the program. Directions are seen from Cleo: an open-drain pin only pulls low and needs a pull-up outside; high-Z means that the pin is released.</p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/WAVEFORMS.md">Waveforms</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/TIMING.md">Timing</a></p>
+      <div class="tbl" id="wave-host-link"><table class="sig">
+        <caption>In every panel: clock, reset and host link</caption>
+        <thead><tr><th>Signal</th><th>Pin</th><th>Direction</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>clk</td><td>clk</td><td>input</td><td>System clock, 50 MHz unless the panel says otherwise; drawn where the scale shows single clocks</td></tr>
+          <tr><td>rst_n</td><td>rst_n</td><td>input</td><td>Reset, low = reset</td></tr>
+          <tr><td>ena</td><td>ena</td><td>input</td><td>High while the design is selected on the Tiny Tapeout chip</td></tr>
+          <tr><td>H_RX</td><td>ui[3]</td><td>input</td><td>Host link, serial data from the host: program load, commands and bytes to send; idle high</td></tr>
+          <tr><td>H_TX</td><td>uo[4]</td><td>output</td><td>Host link, serial data to the host: received bytes, events and replies; idle high</td></tr>
+          <tr><td>H_RDY</td><td>uo[5]</td><td>output</td><td>Host link flow control, low = Cleo can take a byte</td></tr>
+        </tbody></table></div>
+    </section>
+  </main>
 </div>
 <script>
 const el = (tag, props = {}, ...kids) => {
@@ -140,27 +225,28 @@ function strip(s, name) {
   st.setAttribute("aria-label", name);
   return st;
 }
-function waveforms(waves, index, gallery, links) {
-  const sec = el("section", { id: "waveforms" }, el("h2", { textContent: "Waveforms" }),
-    el("p", { className: "lead", textContent: "Simulation: pads of the chip from the instruction-set simulator (ISS), drawn from VCD files in the look of the Surfer viewer. " +
-      "First panel of each protocol: reset, program load over the host link and the first traffic, with long stretches cut out. Then one panel per mode with one transaction, " +
-      "decoded in the rows on top; time and clocks are counted from the start of the panel. Scroll a panel sideways to follow it. Slow buses are drawn at fewer pixels per clock and have an edge zoom below. The name after the protocol is the scenario in " },
-      el("a", { href: "https://github.com/NotCleo/JS-PE/blob/main/docs/CYCLES.md", textContent: "CYCLES.md" }), ", which has the measured clock counts."));
-  index.append(el("h2", {}, el("a", { href: "#waveforms", textContent: "Waveforms" })));
+const signalTable = rows => el("div", { className: "tbl" }, el("table", { className: "sig" },
+  el("thead", {}, el("tr", {}, ...["Signal", "Pin", "Direction", "What it means"].map(t => el("th", { textContent: t })))),
+  el("tbody", {}, ...rows.map(r => el("tr", {}, el("td", {}, r.signal, ...(r.only ? [el("small", { textContent: "in " + r.only })] : [])),
+    el("td", { textContent: r.pin }), el("td", { textContent: r.direction }), el("td", { textContent: r.meaning }))))));
+const spots = ids => ids.map(id => el("span", { id }));
+function waveforms(waves, signals, links) {
+  const sec = document.getElementById("waveforms");
   let last = "";
   const ol = el("ol");
   for (const w of waves) {
-    const id = "wave-" + w.slug, a = el("a", { href: "#" + id, textContent: w.title });
+    const sg = signals[w.slug], id = sg.id, a = el("a", { href: "#" + id, textContent: w.title });
     links.set(id, a);
     ol.append(el("li", {}, a));
     if (w.section !== last) sec.append(el("p", { className: "lead" }, el("strong", { textContent: w.section })));
     last = w.section;
     const l = el("div", { className: "links" }, ...w.programs.map(p => el("a", { href: PROGS + p + ".s", textContent: "program: " + p + ".s" })),
       el("a", { href: "#index-top", className: "back", textContent: "Back to index" }));
-    const fig = el("figure", { id }, el("h3", { textContent: w.title }), l,
-      el("p", { className: "desc", textContent: w.panels.filter(p => p.win).length + (w.panels.filter(p => p.win).length > 1 ? " modes" : " mode") }));
-    for (const p of w.panels) {
-      const box = el("div", { className: "panel" }, el("div", { className: "bar", textContent: p.title }));
+    const fig = el("figure", { id }, ...spots(sg.also), el("h3", { textContent: w.title }), l,
+      el("p", { className: "desc", textContent: w.panels.filter(p => p.win).length + (w.panels.filter(p => p.win).length > 1 ? " modes" : " mode") }), signalTable(sg.signals));
+    for (const [n, p] of w.panels.entries()) {
+      const [pid, ...more] = sg.panels[n];
+      const box = el("div", { className: "panel", id: pid }, ...spots(more), el("div", { className: "bar", textContent: p.title }));
       for (const s of p.strips) {
         if (s.zoom) box.append(el("div", { className: "bar zoom", textContent: `Edge zoom: clocks ${s.at[0]} to ${s.at[1]} of the panel above, ${+s.px.toFixed(2)} px per clock` }));
         box.append(strip(s, p.title + (s.zoom ? ", edge zoom" : "")));
@@ -169,13 +255,11 @@ function waveforms(waves, index, gallery, links) {
     }
     sec.append(fig);
   }
-  index.append(ol);
-  gallery.append(sec);
+  return ol;
 }
 
-Promise.all([getJson("manifest.json"), getJson("waves/waves.json")]).then(([m, waves]) => {
+Promise.all([getJson("manifest.json"), getJson("waves/waves.json"), getJson("waves/signals.json")]).then(([m, waves, signals]) => {
   const index = document.getElementById("index"), gallery = document.getElementById("gallery");
-  gallery.replaceChildren();
   document.getElementById("meta").append(`${m.count} diagrams, more being added. Source: `,
     el("a", { href: "https://github.com/NotCleo/JS-PE", textContent: "NotCleo/JS-PE" }), ".");
   if (m.video) {
@@ -185,9 +269,10 @@ Promise.all([getJson("manifest.json"), getJson("waves/waves.json")]).then(([m, w
       el("p", {}, `Highlights: ${v.diagrams} diagrams, ${v.seconds} s. `, el("a", { href: v.src, download: "cleo_diagrams.mp4", textContent: "Download the MP4" }))));
   }
   const links = new Map(), pics = [];
+  const lists = {};
   for (const s of m.sections) {
-    index.append(el("h2", {}, el("a", { href: "#" + s.key, textContent: s.title })));
-    const sec = el("section", { id: s.key }, el("h2", { textContent: s.title }));
+    let sec = document.getElementById(s.key);
+    if (!sec) gallery.append(sec = el("section", { id: s.key }, el("h2", { textContent: s.title })));
     const ol = el("ol");
     for (const d of s.items) {
       const a = el("a", { href: "#" + d.id, textContent: d.title });
@@ -208,10 +293,12 @@ Promise.all([getJson("manifest.json"), getJson("waves/waves.json")]).then(([m, w
       fig.append(l, pic);
       sec.append(fig);
     }
-    index.append(ol);
-    gallery.append(sec);
+    lists[s.key] = ol;
   }
-  waveforms(waves, index, gallery, links);
+  lists.waveforms = waveforms(waves, signals, links);
+  for (const sec of gallery.querySelectorAll("section"))
+    index.append(el("h2", {}, el("a", { href: "#" + sec.id, textContent: sec.querySelector("h2").textContent })), ...(lists[sec.id] ? [lists[sec.id]] : []));
+  document.getElementById("loading").remove();
   const fitPics = () => pics.forEach(([a, d]) => { a.href = dark.matches ? d.dark : d.light; });
   fitPics();
   dark.addEventListener("change", fitPics);
@@ -224,9 +311,9 @@ Promise.all([getJson("manifest.json"), getJson("waves/waves.json")]).then(([m, w
     links.forEach((a, id) => a.classList.toggle("on", !!first && id === first.id));
   }, { rootMargin: "-10% 0px -60% 0px" });
   document.querySelectorAll("figure").forEach(f => io.observe(f));
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }).catch(err => {
-  document.getElementById("gallery").replaceChildren(el("p", { className: "note",
+  document.getElementById("loading").replaceWith(el("p", { className: "note",
     textContent: "Could not load the lists (" + err.message + "). Open the page over http, e.g. python3 -m http.server." }));
 });
 </script>

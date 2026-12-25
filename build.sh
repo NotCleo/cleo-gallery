@@ -6,7 +6,7 @@
 # Needs python3 and an ffmpeg with libx264 and drawtext (FFMPEG=/path/to/ffmpeg to choose one).
 # gallery.json: sections, per-diagram section, description and source links, excluded diagrams, video highlights.
 # Bullets (or the Note steps) and the free-text sources of _registry.json become each diagram's list and links.
-# JS-PE's diagrams/ lives on its "diagrams" branch until merged: point SRC at a checkout of that branch.
+# The sections themselves (title, intro, links) are in index.html; gallery.json says which diagram goes into which.
 set -euo pipefail
 cd "$(dirname "$0")"
 SRC=${1:-../JS-PE/diagrams}
@@ -22,6 +22,7 @@ import glob, json, os, re, shutil, struct, subprocess, sys
 src, jspe = sys.argv[1], sys.argv[2]
 cfg = json.load(open("gallery.json"))
 over = cfg["diagrams"]
+docs = cfg.get("doc_names", {})   # JS-PE docs under their new names
 
 def registry():
     for p in (f"{src}/_registry.json", f"{src}/build/_registry.json"):
@@ -76,6 +77,13 @@ def size(p):
     with open(p, "rb") as f:
         return struct.unpack(">II", f.read(24)[16:24])
 
+def text_fix(t):
+    # no em dash on the site, docs under their new names
+    t = re.sub(r"\s*\u2014\s*", ", ", t)
+    for a, b in docs.items():
+        t = t.replace(a, b)
+    return t
+
 def exists_in_jspe(path):
     if not os.path.isdir(f"{jspe}/.git") and not os.path.isfile(f"{jspe}/.git"):
         return None
@@ -90,7 +98,7 @@ order = [k for k, _ in cfg["sections"]]
 sections = {k: dict(key=k, title=t, items=[]) for k, t in cfg["sections"]}
 video, warn = [], []
 for r in reg:
-    o = over.get(r["name"], {})
+    o = over.get(r["folder"].split("/")[-1] + "/" + r["name"]) or over.get(r["name"], {})   # "spice/eth_tx": two pictures with one name
     key = re.sub(r"^\d+_", "", r["folder"])
     key = o.get("section") or cfg.get("folder_section", {}).get(key, key)
     if key not in sections:
@@ -106,18 +114,19 @@ for r in reg:
     text = r.get("sources") if isinstance(r.get("sources"), str) else ""
     paths = o.get("sources") or ([r["source"]] if r.get("source") else []) or text_sources(text) or \
         [f"docs/spec/programs/{p}" for p in dict.fromkeys(re.findall(r"\b(\w+\.s)\b", r["title"]))]
+    paths = list(dict.fromkeys(docs.get(p, p) for p in paths))
     for path in list(paths):
-        if exists_in_jspe(path.rstrip("/")) is False:
+        if path not in docs.values() and exists_in_jspe(path.rstrip("/")) is False:
             warn.append(f"{r['name']}: source {path} is not on JS-PE main, no link"); paths.remove(path)
     srcs = [dict(path=p, url=cfg["repo"].replace("/blob/", "/tree/") + p if p.endswith("/") else cfg["repo"] + p) for p in paths]
     srcs += [dict(path=f"CI run {n}", url=f"https://github.com/NotCleo/JS-PE/actions/runs/{n}") for n in re.findall(r"\brun (\d{9,})", text)]
     w, h = size(out["light"])
-    title = o.get("title") or r["title"]
-    bullets = o.get("bullets") or notes(r)
-    sections[key]["items"].append(dict(id=r["name"], title=title,
-                                       description=o.get("description") or r.get("description") or ("" if bullets else first_step(r)),
+    title = text_fix(o.get("title") or r["title"])
+    bullets = [text_fix(b) for b in o.get("bullets") or notes(r)]
+    sections[key]["items"].append(dict(id=o.get("id") or r["name"], title=title,
+                                       description=text_fix(o.get("description") or r.get("description") or ("" if bullets else first_step(r))),
                                        bullets=bullets, light=out["light"], dark=out["dark"], width=w, height=h, sources=srcs))
-    video.append((r["name"], out["light"], title))
+    video.append((o.get("id") or r["name"], out["light"], title))
 for sec in sections.values():
     sec["items"].sort(key=lambda it: over.get(it["id"], {}).get("order", 0))  # stable: registry order otherwise
 manifest_count = len(video)

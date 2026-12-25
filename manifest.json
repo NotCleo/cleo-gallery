@@ -6,7 +6,109 @@
    "title": "Concepts",
    "items": [
     {
-     "id": "architecture",
+     "id": "four_cases",
+     "title": "When Cleo helps: hard IP and physical interface present or missing",
+     "description": "Four boards, from \"IP and line parts present\" to \"both missing\". Cleo replaces the missing protocol IP; a breakout Pmod adds missing line parts.",
+     "bullets": [],
+     "light": "img/01_concepts/four_cases.light.png",
+     "dark": "img/01_concepts/four_cases.dark.png",
+     "width": 1840,
+     "height": 1256,
+     "sources": [
+      {
+       "path": "docs/WIRING.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+      }
+     ]
+    },
+    {
+     "id": "hard_ip_setup",
+     "title": "Hard IP: mode setup",
+     "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode registers (speed, framing, controller or target), interrupt and buffer settings, then sets the enable bit.",
+     "bullets": [],
+     "light": "img/01_concepts/hard_ip_setup.light.png",
+     "dark": "img/01_concepts/hard_ip_setup.dark.png",
+     "width": 1840,
+     "height": 1316,
+     "sources": [
+      {
+       "path": "docs/APPLICATIONS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md"
+      }
+     ]
+    },
+    {
+     "id": "hard_ip_tx",
+     "title": "Hard IP: transmit",
+     "description": "Sending through hard IP: bytes go into a FIFO or by DMA, the block's state machine frames and times each bit, an interrupt asks for more.",
+     "bullets": [],
+     "light": "img/01_concepts/hard_ip_tx.light.png",
+     "dark": "img/01_concepts/hard_ip_tx.dark.png",
+     "width": 1840,
+     "height": 1464,
+     "sources": [
+      {
+       "path": "docs/APPLICATIONS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md"
+      }
+     ]
+    },
+    {
+     "id": "hard_ip_rx",
+     "title": "Hard IP: receive",
+     "description": "Receiving through hard IP: the block finds the frame start, samples and checks each bit, and hands bytes to the CPU through a FIFO or DMA.",
+     "bullets": [],
+     "light": "img/01_concepts/hard_ip_rx.light.png",
+     "dark": "img/01_concepts/hard_ip_rx.dark.png",
+     "width": 1840,
+     "height": 1464,
+     "sources": [
+      {
+       "path": "docs/APPLICATIONS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md"
+      }
+     ]
+    },
+    {
+     "id": "cleo_case_a",
+     "title": "Case 3: hard IP missing, physical interface present (Cleo fills the IP)",
+     "description": "Line parts present, IP missing: the host loads a protocol program into Cleo, then sends and receives plain bytes over the host link.",
+     "bullets": [],
+     "light": "img/01_concepts/cleo_case_a.light.png",
+     "dark": "img/01_concepts/cleo_case_a.dark.png",
+     "width": 1840,
+     "height": 1772,
+     "sources": [
+      {
+       "path": "docs/WIRING.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+      }
+     ]
+    },
+    {
+     "id": "cleo_case_b",
+     "title": "Case 4: hard IP and physical interface missing (Cleo plus a breakout Pmod)",
+     "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and Cleo does the rest: eth_tx.s Manchester-codes frames from memory, the jspe_eth_rx block decodes them and checks CRC-32.",
+     "bullets": [],
+     "light": "img/01_concepts/cleo_case_b.light.png",
+     "dark": "img/01_concepts/cleo_case_b.dark.png",
+     "width": 1840,
+     "height": 1988,
+     "sources": [
+      {
+       "path": "docs/WIRING.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "architecture",
+   "title": "Architecture",
+   "items": [
+    {
+     "id": "architecture_diagram",
      "title": "Cleo architecture: blocks and connections of the RTL",
      "description": "Every block of the chip and the connections between them, drawn from the RTL: program load, run, pin I/O and Ethernet receive in 27 numbered steps.",
      "bullets": [
@@ -31,128 +133,6 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
       }
      ]
-    },
-    {
-     "id": "four_cases",
-     "title": "When Cleo helps: hard IP and physical interface present or missing",
-     "description": "Four boards, from \"IP and line parts present\" to \"both missing\". Cleo replaces the missing protocol IP; a breakout Pmod adds missing line parts.",
-     "bullets": [],
-     "light": "img/01_concepts/four_cases.light.png",
-     "dark": "img/01_concepts/four_cases.dark.png",
-     "width": 1840,
-     "height": 1256,
-     "sources": [
-      {
-       "path": "docs/INTERFACING.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTERFACING.md"
-      }
-     ]
-    },
-    {
-     "id": "hard_ip_setup",
-     "title": "Hard IP: mode setup",
-     "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode registers (speed, framing, controller or target), interrupt and buffer settings, then sets the enable bit.",
-     "bullets": [],
-     "light": "img/01_concepts/hard_ip_setup.light.png",
-     "dark": "img/01_concepts/hard_ip_setup.dark.png",
-     "width": 1840,
-     "height": 1316,
-     "sources": [
-      {
-       "path": "docs/WRITEUP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WRITEUP.md"
-      }
-     ]
-    },
-    {
-     "id": "hard_ip_tx",
-     "title": "Hard IP: transmit",
-     "description": "Sending through hard IP: bytes go into a FIFO or by DMA, the block's state machine frames and times each bit, an interrupt asks for more.",
-     "bullets": [],
-     "light": "img/01_concepts/hard_ip_tx.light.png",
-     "dark": "img/01_concepts/hard_ip_tx.dark.png",
-     "width": 1840,
-     "height": 1464,
-     "sources": [
-      {
-       "path": "docs/WRITEUP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WRITEUP.md"
-      }
-     ]
-    },
-    {
-     "id": "hard_ip_rx",
-     "title": "Hard IP: receive",
-     "description": "Receiving through hard IP: the block finds the frame start, samples and checks each bit, and hands bytes to the CPU through a FIFO or DMA.",
-     "bullets": [],
-     "light": "img/01_concepts/hard_ip_rx.light.png",
-     "dark": "img/01_concepts/hard_ip_rx.dark.png",
-     "width": 1840,
-     "height": 1464,
-     "sources": [
-      {
-       "path": "docs/WRITEUP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WRITEUP.md"
-      }
-     ]
-    },
-    {
-     "id": "cleo_case_a",
-     "title": "Case 3: hard IP missing, physical interface present — Cleo fills the IP",
-     "description": "Line parts present, IP missing: the host loads a protocol program into Cleo, then sends and receives plain bytes over the host link.",
-     "bullets": [],
-     "light": "img/01_concepts/cleo_case_a.light.png",
-     "dark": "img/01_concepts/cleo_case_a.dark.png",
-     "width": 1840,
-     "height": 1772,
-     "sources": [
-      {
-       "path": "docs/INTERFACING.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTERFACING.md"
-      }
-     ]
-    },
-    {
-     "id": "cleo_case_b",
-     "title": "Case 4: hard IP and physical interface missing — Cleo plus a breakout Pmod",
-     "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and Cleo does the rest: eth_tx.s Manchester-codes frames from memory, the jspe_eth_rx block decodes them and checks CRC-32.",
-     "bullets": [],
-     "light": "img/01_concepts/cleo_case_b.light.png",
-     "dark": "img/01_concepts/cleo_case_b.dark.png",
-     "width": 1840,
-     "height": 1988,
-     "sources": [
-      {
-       "path": "docs/ETHERNET_PMOD.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ETHERNET_PMOD.md"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "physical",
-   "title": "Physical design",
-   "items": [
-    {
-     "id": "layout_map",
-     "title": "Labelled layout: where each block sits",
-     "description": "The GDS picture of the die with the area of each block outlined, computed from the placed cells of the final layout. The labels give the block's name and cell count; the band on the top edge shows where the pins are.",
-     "bullets": [],
-     "light": "img/layout/layout_map.light.png",
-     "dark": "img/layout/layout_map.dark.png",
-     "width": 1800,
-     "height": 856,
-     "sources": [
-      {
-       "path": "scripts/layout_map.py",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/layout_map.py"
-      },
-      {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
-      }
-     ]
     }
    ]
   },
@@ -166,7 +146,7 @@
      "description": "",
      "bullets": [
       "Per protocol: Three things change: the program (.s file and -D options), the pads (PAD owner, pin, open drain, invert) and the external parts (docs/spec/PINS.md section 5).",
-      "Which program: Every program and its pads: the index under Protocols in DIAGRAMS.md (130 rows of docs/PROGRAMS_BY_PROTOCOL.md).",
+      "Which program: Every program and its pads: the index under Protocols in DIAGRAMS.md (130 rows of docs/PROTOCOLS.md).",
       "Status: All programs run in simulation (ISS, RTL); nothing has run on silicon."
      ],
      "light": "img/03_protocols/how_a_protocol_runs.light.png",
@@ -183,20 +163,16 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/host/jspe.py"
       },
       {
-       "path": "docs/PROGRAMS_BY_PROTOCOL.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS_BY_PROTOCOL.md"
-      },
-      {
-       "path": "docs/PROGRAMS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+       "path": "docs/PROTOCOLS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
        "path": "docs/spec/PINS.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
       },
       {
-       "path": "docs/HOST_INTERFACE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+       "path": "docs/SOFTWARE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
       }
      ]
     },
@@ -211,8 +187,8 @@
      "height": 1812,
      "sources": [
       {
-       "path": "docs/HOST_INTERFACE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+       "path": "docs/SOFTWARE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
       }
      ]
     },
@@ -528,8 +504,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/eth_tx.s"
       },
       {
-       "path": "docs/ETHERNET_PMOD.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ETHERNET_PMOD.md"
+       "path": "docs/WIRING.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
       }
      ]
     },
@@ -563,16 +539,16 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/host/examples/bridge.py"
       },
       {
-       "path": "docs/PROGRAMS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+       "path": "docs/PROTOCOLS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
        "path": "docs/spec/PINS.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
       },
       {
-       "path": "docs/HOST_INTERFACE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+       "path": "docs/SOFTWARE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
       }
      ]
     },
@@ -606,16 +582,16 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/host/examples/bridge.py"
       },
       {
-       "path": "docs/PROGRAMS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+       "path": "docs/PROTOCOLS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
        "path": "docs/spec/PINS.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
       },
       {
-       "path": "docs/HOST_INTERFACE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+       "path": "docs/SOFTWARE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
       }
      ]
     },
@@ -650,16 +626,16 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/host/monitor.py"
       },
       {
-       "path": "docs/PROGRAMS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+       "path": "docs/PROTOCOLS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
        "path": "docs/spec/PINS.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
       },
       {
-       "path": "docs/HOST_INTERFACE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+       "path": "docs/SOFTWARE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
       }
      ]
     },
@@ -694,16 +670,16 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/scenarios/fault_campaign_uart.yaml"
       },
       {
-       "path": "docs/PROGRAMS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+       "path": "docs/PROTOCOLS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
        "path": "docs/spec/PINS.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
       },
       {
-       "path": "docs/HOST_INTERFACE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+       "path": "docs/SOFTWARE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
       }
      ]
     },
@@ -750,16 +726,16 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/rx_ring.inc"
       },
       {
-       "path": "docs/PROGRAMS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+       "path": "docs/PROTOCOLS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
        "path": "docs/spec/PINS.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
       },
       {
-       "path": "docs/HOST_INTERFACE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+       "path": "docs/SOFTWARE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
       }
      ]
     }
@@ -787,8 +763,8 @@
      "height": 1644,
      "sources": [
       {
-       "path": "docs/CAPABILITY.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/CAPABILITY.md"
+       "path": "docs/APPLICATIONS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md"
       },
       {
        "path": "docs/spec/programs/i2c_tgt.s",
@@ -846,8 +822,8 @@
      "height": 1644,
      "sources": [
       {
-       "path": "docs/CAPABILITY.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/CAPABILITY.md"
+       "path": "docs/APPLICATIONS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md"
       },
       {
        "path": "host/jspe.py",
@@ -901,12 +877,8 @@
      "height": 1172,
      "sources": [
       {
-       "path": "docs/PROGRAMS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
-      },
-      {
-       "path": "docs/PROGRAMS_BY_PROTOCOL.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS_BY_PROTOCOL.md"
+       "path": "docs/PROTOCOLS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       }
      ]
     },
@@ -948,8 +920,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/can2b.s"
       },
       {
-       "path": "docs/PROGRAMS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+       "path": "docs/PROTOCOLS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
        "path": "docs/spec/PINS.md",
@@ -987,8 +959,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/MEMMAP.md"
       },
       {
-       "path": "docs/PROGRAMS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS.md"
+       "path": "docs/PROTOCOLS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       }
      ]
     },
@@ -1022,8 +994,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/scenarios/fault_campaign_uart.yaml"
       },
       {
-       "path": "docs/PROGRAMS_BY_PROTOCOL.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROGRAMS_BY_PROTOCOL.md"
+       "path": "docs/PROTOCOLS.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       }
      ]
     },
@@ -1045,8 +1017,8 @@
      "height": 1644,
      "sources": [
       {
-       "path": "docs/HOST_INTERFACE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+       "path": "docs/SOFTWARE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
       },
       {
        "path": "docs/spec/scenario_design.md",
@@ -1065,7 +1037,7 @@
    ]
   },
   {
-   "key": "parts",
+   "key": "wiring",
    "title": "External parts and wiring",
    "items": [
     {
@@ -2399,8 +2371,8 @@
      "height": 1336,
      "sources": [
       {
-       "path": "docs/ETHERNET_PMOD.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ETHERNET_PMOD.md"
+       "path": "docs/WIRING.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
       }
      ]
     },
@@ -2417,8 +2389,8 @@
      "height": 1090,
      "sources": [
       {
-       "path": "docs/ETHERNET_PMOD.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ETHERNET_PMOD.md"
+       "path": "docs/WIRING.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
       }
      ]
     },
@@ -2444,14 +2416,14 @@
      ]
     },
     {
-     "id": "eth_tx",
+     "id": "eth_tx_level",
      "title": "SPICE: 10BASE-T transmit level on 100 Ω",
-     "description": "10BASE-T transmit (31 words at 40 MHz): jspe_feed streams the frame from memory, the engine Manchester-codes it and sends link pulses between frames.",
+     "description": "",
      "bullets": [
       "Question: does the Pmod's line driver reach the 2.2 to 2.8 V peak of the standard?",
       "Typical values give 2.45 V, inside the range.",
       "The worst corners do not: 1.88 V low and 2.86 V high. The 15 Ω resistors are therefore to be trimmed on the bench.",
-      "Same result as the hand calculation in ETHERNET_PMOD section 3.",
+      "Same result as the hand calculation in the Ethernet Pmod design.",
       "Extra, not required by the competition. Netlist: diagrams/schematics/spice/eth_tx.cir"
      ],
      "light": "img/schematics/spice/eth_tx.light.png",
@@ -2460,8 +2432,12 @@
      "height": 788,
      "sources": [
       {
-       "path": "docs/spec/programs/eth_tx.s",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/eth_tx.s"
+       "path": "docs/WIRING.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+      },
+      {
+       "path": "diagrams/schematics/spice/eth_tx.cir",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/diagrams/schematics/spice/eth_tx.cir"
       }
      ]
     },
@@ -2594,8 +2570,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
       },
       {
-       "path": "docs/ISA_REFERENCE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ISA_REFERENCE.md"
+       "path": "docs/ISA.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ISA.md"
       },
       {
        "path": "sw/tests/test_bounds.py",
@@ -2704,10 +2680,6 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
       },
       {
-       "path": "docs/COVERAGE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/COVERAGE.md"
-      },
-      {
        "path": "test/test.py",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test.py"
       },
@@ -2735,10 +2707,6 @@
      "width": 1920,
      "height": 2004,
      "sources": [
-      {
-       "path": "docs/COVERAGE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/COVERAGE.md"
-      },
       {
        "path": "docs/VERIFICATION.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
@@ -2794,10 +2762,6 @@
      "width": 1920,
      "height": 1408,
      "sources": [
-      {
-       "path": "docs/MUTATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/MUTATION.md"
-      },
       {
        "path": "docs/VERIFICATION.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
@@ -2858,8 +2822,8 @@
      "height": 1592,
      "sources": [
       {
-       "path": "docs/SDF_SIM.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SDF_SIM.md"
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
       },
       {
        "path": ".github/workflows/sdf.yaml",
@@ -2893,8 +2857,8 @@
      "height": 1740,
      "sources": [
       {
-       "path": "docs/NETLIST_EQUIV.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/NETLIST_EQUIV.md"
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
       },
       {
        "path": "scripts/neteq.py",
@@ -2952,10 +2916,6 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/POWER.md"
       },
       {
-       "path": "docs/IR_DROP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/IR_DROP.md"
-      },
-      {
        "path": ".github/workflows/power.yaml",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/.github/workflows/power.yaml"
       },
@@ -2994,8 +2954,8 @@
      "height": 1788,
      "sources": [
       {
-       "path": "docs/MARGIN.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/MARGIN.md"
+       "path": "docs/TIMING.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/TIMING.md"
       },
       {
        "path": "docs/spec/margin_design.md",
@@ -3025,8 +2985,8 @@
      "height": 1768,
      "sources": [
       {
-       "path": "docs/SIGROK.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SIGROK.md"
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
       },
       {
        "path": "docs/spec/sigrok_check.md",
@@ -3061,8 +3021,8 @@
      "height": 1656,
      "sources": [
       {
-       "path": "docs/INTEROP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTEROP.md"
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
       },
       {
        "path": "test/interop_openocd.py",
@@ -3089,8 +3049,8 @@
      "height": 1732,
      "sources": [
       {
-       "path": "docs/INTEROP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTEROP.md"
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
       },
       {
        "path": "scripts/usbip_cleo.py",
@@ -3121,8 +3081,8 @@
      "height": 1820,
      "sources": [
       {
-       "path": "docs/INTEROP.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/INTEROP.md"
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
       },
       {
        "path": "docs/spec/arp_tap_design.md",
@@ -3152,8 +3112,8 @@
      "height": 1808,
      "sources": [
       {
-       "path": "docs/HOST_INTERFACE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+       "path": "docs/SOFTWARE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
       },
       {
        "path": "docs/spec/pio_link_design.md",
@@ -3192,8 +3152,8 @@
      "height": 1820,
      "sources": [
       {
-       "path": "docs/HOST_INTERFACE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/HOST_INTERFACE.md"
+       "path": "docs/SOFTWARE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
       },
       {
        "path": "docs/spec/scenario_design.md",
@@ -3237,8 +3197,8 @@
      "height": 1892,
      "sources": [
       {
-       "path": "docs/FLEXIBILITY_TRIAL.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/FLEXIBILITY_TRIAL.md"
+       "path": "docs/VERIFICATION.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
       },
       {
        "path": "sw/trial/draw.py",
@@ -3274,12 +3234,38 @@
      ]
     }
    ]
+  },
+  {
+   "key": "implementation",
+   "title": "Implementation",
+   "items": [
+    {
+     "id": "layout_map",
+     "title": "Labelled layout: where each block sits",
+     "description": "The GDS picture of the die with the area of each block outlined, computed from the placed cells of the final layout. The labels give the block's name and cell count; the band on the top edge shows where the pins are.",
+     "bullets": [],
+     "light": "img/layout/layout_map.light.png",
+     "dark": "img/layout/layout_map.dark.png",
+     "width": 1800,
+     "height": 856,
+     "sources": [
+      {
+       "path": "scripts/layout_map.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/layout_map.py"
+      },
+      {
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+      }
+     ]
+    }
+   ]
   }
  ],
  "video": {
   "src": "video/cleo_diagrams.mp4",
   "poster": "video/poster.jpg",
-  "diagrams": 18,
-  "seconds": 180
+  "diagrams": 17,
+  "seconds": 170
  }
 }
