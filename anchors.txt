@@ -618,6 +618,9 @@ eth_wiring	diagram	Wiring: 10BASE-T Ethernet
 i2c_rise	diagram	SPICE: I2C rise time for two pull-up values
 eth_tx_level	diagram	SPICE: 10BASE-T transmit level on 100 Ω
 ws2812_level	diagram	SPICE: WS2812 data level at a 5 V strip
+s01_toolchain	diagram	Toolchain: from a .s program to a checked image and its three users
+s02_host_stack	diagram	Host stack: from the PC through the RP2350 to a device
+s03_new_protocol	diagram	New protocol: from the template to the board, without a change to the chip
 v01_lint	diagram	1 · Lint and structure: Verilator and yosys read every RTL file
 v02_isa_source	diagram	2 · One ISA source: isa.yaml generates every encoding
 v03_iss_tests	diagram	3 · ISS and toolchain tests: all 112 programs against independent bus models

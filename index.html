@@ -117,7 +117,7 @@
     <section id="getting-started">
       <h2>Getting started</h2>
       <p class="lead">Cleo is a chip that runs a bus protocol as a small program. To try one you need no hardware: write or pick a program, assemble it (the assembler checks the timing), and run it in the simulator and on the RTL. On the Tiny Tapeout demo board the same image is loaded over three pins.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/GETTING_STARTED.md">Getting started</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md">Software</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md">Protocols</a></p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/template/README.md">Getting started</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md">Software</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md">Protocols</a></p>
       <pre><code>git clone https://github.com/NotCleo/JS-PE &amp;&amp; cd JS-PE
 mkdir -p build
 python3 sw/jspe_asm.py -D CLK_HZ=50000000 docs/spec/programs/uart_tx.s -o build/uart_tx   # assemble, timing checked
@@ -126,7 +126,7 @@ python3 -m pytest -q sw/tests/test_uart.py -k tx_rates                          
     <section id="concepts">
       <h2>Concepts</h2>
       <p class="lead">When Cleo helps: a board has the protocol block and the line parts, only one of them, or neither.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md">Applications</a></p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams">Architecture, concept diagrams</a></p>
     </section>
     <section id="architecture">
       <h2>Architecture</h2>
@@ -173,14 +173,14 @@ python3 -m pytest -q sw/tests/test_uart.py -k tx_rates                          
       <h2>Waveforms</h2>
       <p class="lead">Simulation: pads of the chip from the instruction-set simulator (ISS), drawn from VCD files in the look of the Surfer viewer. First panel of each protocol: reset, program load over the host link and the first traffic, with long stretches cut out. Then one panel per mode with one transaction, decoded in the rows on top; time and clocks are counted from the start of the panel. Scroll a panel sideways to follow it. Slow buses are drawn at fewer pixels per clock and have an edge zoom below. The name after the protocol is the scenario in the timing document, which has the measured clock counts.</p>
       <p class="lead">Above the panels of each protocol, a table names its signals. Pins are the default ones of the program. Directions are seen from Cleo: an open-drain pin only pulls low and needs a pull-up outside; high-Z means that the pin is released.</p>
-      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/WAVEFORMS.md">Waveforms</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/TIMING.md">Timing</a></p>
+      <p class="docs">Docs: <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/WAVEFORMS.md">Waveforms</a>, <a href="https://github.com/NotCleo/JS-PE/blob/main/docs/TIMING.md#5-cycle-counts-per-scenario">Timing</a></p>
       <div class="tbl" id="wave-host-link"><table class="sig">
         <caption>In every panel: clock, reset and host link</caption>
         <thead><tr><th>Signal</th><th>Pin</th><th>Direction</th><th>What it means</th></tr></thead>
         <tbody>
           <tr><td>clk</td><td>clk</td><td>input</td><td>System clock, 50 MHz unless the panel says otherwise; drawn where the scale shows single clocks</td></tr>
           <tr><td>rst_n</td><td>rst_n</td><td>input</td><td>Reset, low = reset</td></tr>
-          <tr><td>ena</td><td>ena</td><td>input</td><td>High while the design is selected on the Tiny Tapeout chip</td></tr>
+          <tr><td>ena</td><td>ena</td><td>input</td><td>Enable, high in normal use; no part of Cleo depends on it</td></tr>
           <tr><td>H_RX</td><td>ui[3]</td><td>input</td><td>Host link, serial data from the host: program load, commands and bytes to send; idle high</td></tr>
           <tr><td>H_TX</td><td>uo[4]</td><td>output</td><td>Host link, serial data to the host: received bytes, events and replies; idle high</td></tr>
           <tr><td>H_RDY</td><td>uo[5]</td><td>output</td><td>Host link flow control, low = Cleo can take a byte</td></tr>

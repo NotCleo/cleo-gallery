@@ -81,13 +81,39 @@ def text_fix(t):
     # no em dash on the site, docs under their new names
     t = re.sub(r"\s*\u2014\s*", ", ", t)
     for a, b in docs.items():
-        t = t.replace(a, b)
+        t = t.replace(a, b.split("#")[0])
     return t
+
+def anchor(head):
+    return re.sub(r"[^\w\- ]", "", head.strip().lower()).replace(" ", "-")   # as GitHub makes them
+
+def heads(path, memo={}):
+    if path not in memo:
+        t = subprocess.run(["git", "-C", jspe, "show", f"origin/main:{path}"], capture_output=True, text=True).stdout
+        memo[path] = re.findall(r"^#+ (.+)$", re.sub(r"^```.*?^```", "", t, flags=re.M | re.S), re.M)   # not the comments in code
+    return memo[path]
+
+def section_of(text, path, want=None):
+    # "docs/X.md section 13" in a source text -> the anchor of that heading; want: another section of the same file (gallery.json "doc_section")
+    m = re.search(re.escape(path) + r" sections? (\d+(?:\.\d+)*)", text)
+    for h in heads(path) if m else []:
+        if re.match(re.escape(want or m[1]) + r"\.? ", h):
+            return path + "#" + anchor(h)
+    if m:
+        sys.exit(f"{path} has no section {want or m[1]}")
+    return path
 
 def exists_in_jspe(path):
     if not os.path.isdir(f"{jspe}/.git") and not os.path.isfile(f"{jspe}/.git"):
         return None
     return subprocess.run(["git", "-C", jspe, "cat-file", "-e", f"origin/main:{path}"], capture_output=True).returncode == 0
+
+for new in docs.values():
+    file, _, sec = new.partition("#")
+    if exists_in_jspe(file) is False and file not in cfg.get("planned", []):
+        sys.exit(f"doc_names: {file} is not on JS-PE main")
+    if sec and heads(file) and sec not in map(anchor, heads(file)):
+        sys.exit(f"doc_names: {file} has no section #{sec}")
 
 # pictures of diagrams/ that the generator does not list (gallery.json "extra")
 # _parts.json: schematics, wiring guides and SPICE plots (gen/external.py)
@@ -114,9 +140,13 @@ for r in reg:
     text = r.get("sources") if isinstance(r.get("sources"), str) else ""
     paths = o.get("sources") or ([r["source"]] if r.get("source") else []) or text_sources(text) or \
         [f"docs/spec/programs/{p}" for p in dict.fromkeys(re.findall(r"\b(\w+\.s)\b", r["title"]))]
+    paths = [section_of(text, p, o.get("doc_section", {}).get(p)) if p.endswith(".md") else p for p in dict.fromkeys(paths)]
     paths = list(dict.fromkeys(docs.get(p, p) for p in paths))
     for path in list(paths):
-        if path not in docs.values() and exists_in_jspe(path.rstrip("/")) is False:
+        file, _, sec = path.partition("#")
+        if sec and heads(file) and sec not in map(anchor, heads(file)):
+            sys.exit(f"{r['name']}: {file} has no section #{sec}")
+        if file not in cfg.get("planned", []) and exists_in_jspe(file.rstrip("/")) is False:
             warn.append(f"{r['name']}: source {path} is not on JS-PE main, no link"); paths.remove(path)
     srcs = [dict(path=p, url=cfg["repo"].replace("/blob/", "/tree/") + p if p.endswith("/") else cfg["repo"] + p) for p in paths]
     srcs += [dict(path=f"CI run {n}", url=f"https://github.com/NotCleo/JS-PE/actions/runs/{n}") for n in re.findall(r"\brun (\d{9,})", text)]

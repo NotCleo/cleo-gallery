@@ -68,38 +68,39 @@
   "four_cases": {
    "description": "Four boards, from \"IP and line parts present\" to \"both missing\". Cleo replaces the missing protocol IP; a breakout Pmod adds missing line parts.",
    "sources": [
-    "docs/WIRING.md"
+    "docs/ARCHITECTURE.md#13-concept-diagrams"
    ]
   },
   "hard_ip_setup": {
    "description": "How a fixed protocol block in a SoC is set up today: the driver writes mode registers (speed, framing, controller or target), interrupt and buffer settings, then sets the enable bit.",
    "sources": [
-    "docs/APPLICATIONS.md"
+    "docs/ARCHITECTURE.md#13-concept-diagrams"
    ]
   },
   "hard_ip_tx": {
    "description": "Sending through hard IP: bytes go into a FIFO or by DMA, the block's state machine frames and times each bit, an interrupt asks for more.",
    "sources": [
-    "docs/APPLICATIONS.md"
+    "docs/ARCHITECTURE.md#13-concept-diagrams"
    ]
   },
   "hard_ip_rx": {
    "description": "Receiving through hard IP: the block finds the frame start, samples and checks each bit, and hands bytes to the CPU through a FIFO or DMA.",
    "sources": [
-    "docs/APPLICATIONS.md"
+    "docs/ARCHITECTURE.md#13-concept-diagrams"
    ]
   },
   "cleo_case_a": {
    "description": "Line parts present, IP missing: the host loads a protocol program into Cleo, then sends and receives plain bytes over the host link.",
    "sources": [
-    "docs/WIRING.md"
+    "docs/ARCHITECTURE.md#13-concept-diagrams"
    ],
    "title": "Case 3: hard IP missing, physical interface present (Cleo fills the IP)"
   },
   "cleo_case_b": {
    "description": "IP and line parts both missing, e.g. 10BASE-T: a Pmod carries only the analog parts, and Cleo does the rest: eth_tx.s Manchester-codes frames from memory, the jspe_eth_rx block decodes them and checks CRC-32.",
    "sources": [
-    "docs/WIRING.md"
+    "docs/ARCHITECTURE.md#13-concept-diagrams",
+    "docs/WIRING.md#4-ethernet-10base-t-pmod-simulation-only"
    ],
    "title": "Case 4: hard IP and physical interface missing (Cleo plus a breakout Pmod)"
   },
@@ -107,21 +108,22 @@
    "description": "Loading a program: assemble on the PC, then the RP2350 syncs the link, writes and reads back memory, sets the pads and starts the engines together.",
    "section": "how_it_runs",
    "sources": [
-    "docs/SOFTWARE.md"
+    "docs/ARCHITECTURE.md#106-load-image-and-procedure",
+    "host/jspe.py"
    ]
   },
   "cleo_tx": {
    "description": "Transmit path inside the chip: host bytes enter an engine's FIFO, and a guarded instruction changes the pad in the clock its timer or event fires.",
    "section": "how_it_runs",
    "sources": [
-    "docs/ARCHITECTURE.md"
+    "docs/ARCHITECTURE.md#2-data-paths"
    ]
   },
   "cleo_rx": {
    "description": "Receive path inside the chip: pad edges pass a 2-FF synchronizer, the engine samples bits into its shifter, and bytes and events return to the host.",
    "section": "how_it_runs",
    "sources": [
-    "docs/ARCHITECTURE.md"
+    "docs/ARCHITECTURE.md#2-data-paths"
    ]
   },
   "jtag_ctrl": {
@@ -218,7 +220,7 @@
    "description": "The GDS picture of the die with the area of each block outlined, computed from the placed cells of the final layout. The labels give the block's name and cell count; the band on the top edge shows where the pins are.",
    "sources": [
     "scripts/layout_map.py",
-    "docs/ARCHITECTURE.md"
+    "docs/AREA.md#4-cells-per-block-after-layout"
    ]
   },
   "architecture": {
@@ -227,7 +229,7 @@
    "sources": [
     "src/tt_um_notcleo_jspe.v",
     "src/jspe_engine.v",
-    "docs/ARCHITECTURE.md"
+    "docs/ARCHITECTURE.md#2-data-paths"
    ],
    "section": "architecture",
    "id": "architecture_diagram"
@@ -239,13 +241,13 @@
     "src/jspe_eth_rx.v",
     "src/jspe_eth_dpll.v",
     "docs/spec/programs/eth_tx.s",
-    "docs/WIRING.md"
+    "docs/WIRING.md#8-ethernet-pmod-parts-and-calculations"
    ]
   },
   "sensor_emulation": {
    "order": -4,
    "sources": [
-    "docs/APPLICATIONS.md",
+    "docs/APPLICATIONS.md#2-sensor-emulation-cleo-as-an-i2c-sensor",
     "docs/spec/programs/i2c_tgt.s",
     "test/test_usecases.py",
     "sw/tests/test_usecases.py",
@@ -259,7 +261,7 @@
   "controller_reload": {
    "order": -2,
    "sources": [
-    "docs/APPLICATIONS.md",
+    "docs/APPLICATIONS.md#3-controller-in-a-system-uart-spi-or-i2c-reloaded-as-needed",
     "host/jspe.py",
     "test/test_usecases.py",
     "sw/tests/test_usecases.py"
@@ -272,7 +274,7 @@
   "spice/eth_tx": {
    "id": "eth_tx_level",
    "sources": [
-    "docs/WIRING.md",
+    "docs/WIRING.md#10-spice-plots",
     "diagrams/schematics/spice/eth_tx.cir"
    ],
    "bullets": [
@@ -281,6 +283,81 @@
     "The worst corners do not: 1.88 V low and 2.86 V high. The 15 Ω resistors are therefore to be trimmed on the bench.",
     "Same result as the hand calculation in the Ethernet Pmod design.",
     "Extra, not required by the competition. Netlist: diagrams/schematics/spice/eth_tx.cir"
+   ]
+  },
+  "v22_trial": {
+   "sources": [
+    "docs/PROTOCOLS.md#8-flexibility-trial",
+    "sw/trial/draw.py",
+    "sw/trial/new_protocol.py"
+   ]
+  },
+  "v08_random": {
+   "doc_section": {
+    "docs/VERIFICATION.md": "10.3"
+   }
+  },
+  "v09_coverage": {
+   "doc_section": {
+    "docs/VERIFICATION.md": "10"
+   }
+  },
+  "v11_mutation": {
+   "doc_section": {
+    "docs/VERIFICATION.md": "11"
+   }
+  },
+  "v15_signoff": {
+   "doc_section": {
+    "docs/VERIFICATION.md": "4"
+   }
+  },
+  "driver_test": {
+   "sources": [
+    "docs/APPLICATIONS.md#4-driver-and-firmware-test-for-other-devices",
+    "docs/PROTOCOLS.md"
+   ]
+  },
+  "bus_monitor": {
+   "sources": [
+    "docs/APPLICATIONS.md#5-bus-monitor",
+    "docs/spec/programs/i2c_mon.s",
+    "docs/spec/programs/spi_mon.s",
+    "docs/spec/programs/uart_mon.s",
+    "docs/spec/programs/usb_sniff.s",
+    "docs/spec/programs/can2b.s",
+    "docs/PROTOCOLS.md",
+    "docs/spec/PINS.md"
+   ]
+  },
+  "protocol_bridge": {
+   "sources": [
+    "docs/APPLICATIONS.md#6-protocol-bridge",
+    "docs/spec/programs/bridge_uart_spi.s",
+    "docs/spec/programs/bridge_i2c_uart.s",
+    "docs/spec/MEMMAP.md",
+    "docs/PROTOCOLS.md"
+   ]
+  },
+  "fault_testing": {
+   "sources": [
+    "docs/APPLICATIONS.md#7-fault-and-robustness-testing",
+    "docs/spec/programs/fault_design.md",
+    "host/fault.py",
+    "scenarios/fault_campaign_uart.yaml",
+    "docs/PROTOCOLS.md"
+   ]
+  },
+  "eth_schematic": {
+   "sources": [
+    "docs/WIRING.md#9-schematics-and-wiring-guides",
+    "docs/spec/programs/eth_tx.s"
+   ]
+  },
+  "eth_wiring": {
+   "sources": [
+    "docs/WIRING.md#9-schematics-and-wiring-guides",
+    "docs/spec/programs/eth_tx.s"
    ]
   }
  },
@@ -293,23 +370,31 @@
   }
  ],
  "doc_names": {
-  "docs/INTERFACING.md": "docs/WIRING.md",
-  "docs/WRITEUP.md": "docs/APPLICATIONS.md",
-  "docs/CAPABILITY.md": "docs/APPLICATIONS.md",
-  "docs/ETHERNET_PMOD.md": "docs/WIRING.md",
-  "docs/PROGRAMS.md": "docs/PROTOCOLS.md",
-  "docs/PROGRAMS_BY_PROTOCOL.md": "docs/PROTOCOLS.md",
+  "docs/INTERFACING.md": "docs/WIRING.md#2-device-table",
+  "docs/ETHERNET_PMOD.md": "docs/WIRING.md#8-ethernet-pmod-parts-and-calculations",
+  "docs/CAPABILITY.md": "docs/PROTOCOLS.md#2-every-protocol",
+  "docs/PROTOCOL_MATRIX.md": "docs/PROTOCOLS.md#2-every-protocol",
+  "docs/PROGRAMS.md": "docs/PROTOCOLS.md#3-families",
+  "docs/PROGRAMS_BY_PROTOCOL.md": "docs/PROTOCOLS.md#3-families",
+  "docs/FLEXIBILITY_TRIAL.md": "docs/PROTOCOLS.md#8-flexibility-trial",
   "docs/ISA_REFERENCE.md": "docs/ISA.md",
-  "docs/HOST_INTERFACE.md": "docs/SOFTWARE.md",
-  "docs/CYCLES.md": "docs/TIMING.md",
-  "docs/COVERAGE.md": "docs/VERIFICATION.md",
-  "docs/MUTATION.md": "docs/VERIFICATION.md",
-  "docs/SDF_SIM.md": "docs/VERIFICATION.md",
-  "docs/NETLIST_EQUIV.md": "docs/VERIFICATION.md",
-  "docs/SIGROK.md": "docs/VERIFICATION.md",
-  "docs/INTEROP.md": "docs/VERIFICATION.md",
-  "docs/FLEXIBILITY_TRIAL.md": "docs/VERIFICATION.md",
-  "docs/IR_DROP.md": "docs/POWER.md",
-  "docs/MARGIN.md": "docs/TIMING.md"
- }
+  "docs/ISA_CARD.md": "docs/ISA.md#12-every-encoding",
+  "docs/HOST_INTERFACE.md": "docs/ARCHITECTURE.md#10-host-link-chip-side",
+  "docs/DESIGN_RATIONALE.md": "docs/ARCHITECTURE.md#11-why-this-design",
+  "docs/CYCLES.md": "docs/TIMING.md#5-cycle-counts-per-scenario",
+  "docs/IR_DROP.md": "docs/POWER.md#ir-drop-hand-estimate-verif_plan-9",
+  "docs/COVERAGE.md": "docs/VERIFICATION.md#10-coverage",
+  "docs/MUTATION.md": "docs/VERIFICATION.md#11-mutation",
+  "docs/NETLIST_EQUIV.md": "docs/VERIFICATION.md#12-netlist-equivalence",
+  "docs/SDF_SIM.md": "docs/VERIFICATION.md#13-gate-level-with-real-delays-sdf",
+  "docs/SIGROK.md": "docs/VERIFICATION.md#14-sigrok-cross-check",
+  "docs/INTEROP.md": "docs/VERIFICATION.md#15-interoperability-with-outside-software",
+  "docs/MARGIN.md": "docs/VERIFICATION.md#16-timing-margin",
+  "docs/GETTING_STARTED.md": "template/README.md",
+  "docs/DEMO_BOARD.md": "template/README.md",
+  "docs/REPO_MAP.md": "README.md"
+ },
+ "planned": [
+  "template/README.md"
+ ]
 }

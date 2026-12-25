@@ -1,5 +1,5 @@
 {
- "count": 143,
+ "count": 146,
  "sections": [
   {
    "key": "concepts",
@@ -16,8 +16,8 @@
      "height": 1256,
      "sources": [
       {
-       "path": "docs/WIRING.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
       }
      ]
     },
@@ -32,8 +32,8 @@
      "height": 1316,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md"
+       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
       }
      ]
     },
@@ -48,8 +48,8 @@
      "height": 1464,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md"
+       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
       }
      ]
     },
@@ -64,8 +64,8 @@
      "height": 1464,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md"
+       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
       }
      ]
     },
@@ -80,8 +80,8 @@
      "height": 1772,
      "sources": [
       {
-       "path": "docs/WIRING.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
       }
      ]
     },
@@ -96,8 +96,12 @@
      "height": 1988,
      "sources": [
       {
-       "path": "docs/WIRING.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+       "path": "docs/ARCHITECTURE.md#13-concept-diagrams",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#13-concept-diagrams"
+      },
+      {
+       "path": "docs/WIRING.md#4-ethernet-10base-t-pmod-simulation-only",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md#4-ethernet-10base-t-pmod-simulation-only"
       }
      ]
     }
@@ -129,8 +133,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/src/jspe_engine.v"
       },
       {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+       "path": "docs/ARCHITECTURE.md#2-data-paths",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#2-data-paths"
       }
      ]
     }
@@ -152,7 +156,7 @@
      "light": "img/03_protocols/how_a_protocol_runs.light.png",
      "dark": "img/03_protocols/how_a_protocol_runs.dark.png",
      "width": 1920,
-     "height": 2668,
+     "height": 2632,
      "sources": [
       {
        "path": "docs/ARCHITECTURE.md",
@@ -167,12 +171,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
-       "path": "docs/spec/PINS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
-      },
-      {
-       "path": "docs/SOFTWARE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
+       "path": "docs/spec/PINS.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
       }
      ]
     },
@@ -187,8 +187,12 @@
      "height": 1812,
      "sources": [
       {
-       "path": "docs/SOFTWARE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
+       "path": "docs/ARCHITECTURE.md#106-load-image-and-procedure",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#106-load-image-and-procedure"
+      },
+      {
+       "path": "host/jspe.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/jspe.py"
       }
      ]
     },
@@ -203,8 +207,8 @@
      "height": 1624,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+       "path": "docs/ARCHITECTURE.md#2-data-paths",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#2-data-paths"
       }
      ]
     },
@@ -219,8 +223,8 @@
      "height": 1532,
      "sources": [
       {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+       "path": "docs/ARCHITECTURE.md#2-data-paths",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#2-data-paths"
       }
      ]
     }
@@ -504,8 +508,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/eth_tx.s"
       },
       {
-       "path": "docs/WIRING.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+       "path": "docs/WIRING.md#8-ethernet-pmod-parts-and-calculations",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md#8-ethernet-pmod-parts-and-calculations"
       }
      ]
     },
@@ -543,12 +547,12 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
-       "path": "docs/spec/PINS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+       "path": "docs/spec/PINS.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
       },
       {
-       "path": "docs/SOFTWARE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
       }
      ]
     },
@@ -586,12 +590,12 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
-       "path": "docs/spec/PINS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+       "path": "docs/spec/PINS.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
       },
       {
-       "path": "docs/SOFTWARE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
       }
      ]
     },
@@ -630,12 +634,12 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
-       "path": "docs/spec/PINS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+       "path": "docs/spec/PINS.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
       },
       {
-       "path": "docs/SOFTWARE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
       }
      ]
     },
@@ -674,12 +678,12 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
-       "path": "docs/spec/PINS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+       "path": "docs/spec/PINS.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
       },
       {
-       "path": "docs/SOFTWARE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
       }
      ]
     },
@@ -730,12 +734,12 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       },
       {
-       "path": "docs/spec/PINS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md"
+       "path": "docs/spec/PINS.md#5-external-parts-pmod",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/PINS.md#5-external-parts-pmod"
       },
       {
-       "path": "docs/SOFTWARE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
+       "path": "docs/ARCHITECTURE.md",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
       }
      ]
     }
@@ -763,8 +767,8 @@
      "height": 1644,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md"
+       "path": "docs/APPLICATIONS.md#2-sensor-emulation-cleo-as-an-i2c-sensor",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#2-sensor-emulation-cleo-as-an-i2c-sensor"
       },
       {
        "path": "docs/spec/programs/i2c_tgt.s",
@@ -822,8 +826,8 @@
      "height": 1644,
      "sources": [
       {
-       "path": "docs/APPLICATIONS.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md"
+       "path": "docs/APPLICATIONS.md#3-controller-in-a-system-uart-spi-or-i2c-reloaded-as-needed",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#3-controller-in-a-system-uart-spi-or-i2c-reloaded-as-needed"
       },
       {
        "path": "host/jspe.py",
@@ -877,6 +881,10 @@
      "height": 1172,
      "sources": [
       {
+       "path": "docs/APPLICATIONS.md#4-driver-and-firmware-test-for-other-devices",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#4-driver-and-firmware-test-for-other-devices"
+      },
+      {
        "path": "docs/PROTOCOLS.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md"
       }
@@ -899,6 +907,10 @@
      "width": 1920,
      "height": 1412,
      "sources": [
+      {
+       "path": "docs/APPLICATIONS.md#5-bus-monitor",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#5-bus-monitor"
+      },
       {
        "path": "docs/spec/programs/i2c_mon.s",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/i2c_mon.s"
@@ -947,6 +959,10 @@
      "height": 1736,
      "sources": [
       {
+       "path": "docs/APPLICATIONS.md#6-protocol-bridge",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#6-protocol-bridge"
+      },
+      {
        "path": "docs/spec/programs/bridge_uart_spi.s",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/bridge_uart_spi.s"
       },
@@ -981,6 +997,10 @@
      "width": 1920,
      "height": 1616,
      "sources": [
+      {
+       "path": "docs/APPLICATIONS.md#7-fault-and-robustness-testing",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/APPLICATIONS.md#7-fault-and-robustness-testing"
+      },
       {
        "path": "docs/spec/programs/fault_design.md",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/fault_design.md"
@@ -1017,8 +1037,8 @@
      "height": 1644,
      "sources": [
       {
-       "path": "docs/SOFTWARE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
+       "path": "docs/SOFTWARE.md#6-cold-start-and-scenario-runner",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md#6-cold-start-and-scenario-runner"
       },
       {
        "path": "docs/spec/scenario_design.md",
@@ -2371,8 +2391,12 @@
      "height": 1336,
      "sources": [
       {
-       "path": "docs/WIRING.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+       "path": "docs/WIRING.md#9-schematics-and-wiring-guides",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md#9-schematics-and-wiring-guides"
+      },
+      {
+       "path": "docs/spec/programs/eth_tx.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/eth_tx.s"
       }
      ]
     },
@@ -2389,8 +2413,12 @@
      "height": 1090,
      "sources": [
       {
-       "path": "docs/WIRING.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+       "path": "docs/WIRING.md#9-schematics-and-wiring-guides",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md#9-schematics-and-wiring-guides"
+      },
+      {
+       "path": "docs/spec/programs/eth_tx.s",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/spec/programs/eth_tx.s"
       }
      ]
     },
@@ -2432,8 +2460,8 @@
      "height": 788,
      "sources": [
       {
-       "path": "docs/WIRING.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md"
+       "path": "docs/WIRING.md#10-spice-plots",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/WIRING.md#10-spice-plots"
       },
       {
        "path": "diagrams/schematics/spice/eth_tx.cir",
@@ -2465,6 +2493,124 @@
    ]
   },
   {
+   "key": "software",
+   "title": "Software",
+   "items": [
+    {
+     "id": "s01_toolchain",
+     "title": "Toolchain: from a .s program to a checked image and its three users",
+     "description": "",
+     "bullets": [
+      "Command: python3 sw/jspe_asm.py -D CLK_HZ=50000000 docs/spec/programs/uart_tx.s -o build/uart_tx",
+      "The lint is part of the simulator, not a step before the assembler: it needs a running program."
+     ],
+     "light": "img/05_software/s01_toolchain.light.png",
+     "dark": "img/05_software/s01_toolchain.dark.png",
+     "width": 1920,
+     "height": 2080,
+     "sources": [
+      {
+       "path": "docs/SOFTWARE.md#2-assembler",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md#2-assembler"
+      },
+      {
+       "path": "docs/ISA.md#7-assembler",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ISA.md#7-assembler"
+      },
+      {
+       "path": "sw/jspe_asm.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/jspe_asm.py"
+      },
+      {
+       "path": "sw/jspe_iss.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/jspe_iss.py"
+      },
+      {
+       "path": "sw/jspe_lint.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/jspe_lint.py"
+      },
+      {
+       "path": "test/test_uart.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/test/test_uart.py"
+      },
+      {
+       "path": "host/jspe.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/jspe.py"
+      }
+     ]
+    },
+    {
+     "id": "s02_host_stack",
+     "title": "Host stack: from the PC through the RP2350 to a device",
+     "description": "",
+     "bullets": [
+      "Host link pins on the board: H_RX = GPIO20, H_TX = GPIO37, H_RDY = GPIO38, UART1 of the RP2350.",
+      "scenario_board.py runs a plan written on the PC by host/scenario.py; it has not run on hardware."
+     ],
+     "light": "img/05_software/s02_host_stack.light.png",
+     "dark": "img/05_software/s02_host_stack.dark.png",
+     "width": 1920,
+     "height": 2236,
+     "sources": [
+      {
+       "path": "docs/SOFTWARE.md#5-host-library-hostjspepy",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md#5-host-library-hostjspepy"
+      },
+      {
+       "path": "docs/ARCHITECTURE.md#10-host-link-chip-side",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#10-host-link-chip-side"
+      },
+      {
+       "path": "host/jspe.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/jspe.py"
+      },
+      {
+       "path": "host/uart_layers.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/uart_layers.py"
+      },
+      {
+       "path": "host/scenario_board.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/host/scenario_board.py"
+      }
+     ]
+    },
+    {
+     "id": "s03_new_protocol",
+     "title": "New protocol: from the template to the board, without a change to the chip",
+     "description": "",
+     "bullets": [
+      "The RTL and the layout stay as they are: a protocol is a program."
+     ],
+     "light": "img/05_software/s03_new_protocol.light.png",
+     "dark": "img/05_software/s03_new_protocol.dark.png",
+     "width": 1920,
+     "height": 2056,
+     "sources": [
+      {
+       "path": "docs/SOFTWARE.md#8-trial-kit",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md#8-trial-kit"
+      },
+      {
+       "path": "sw/trial/new_protocol.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/trial/new_protocol.py"
+      },
+      {
+       "path": "sw/trial/template/",
+       "url": "https://github.com/NotCleo/JS-PE/tree/main/sw/trial/template/"
+      },
+      {
+       "path": "Makefile",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/Makefile"
+      },
+      {
+       "path": ".github/workflows/gds.yaml",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/.github/workflows/gds.yaml"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "key": "verification",
    "title": "Verification",
    "items": [
@@ -2483,8 +2629,8 @@
      "height": 1536,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
       },
       {
        "path": "Makefile",
@@ -2510,8 +2656,8 @@
      "height": 1556,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
       },
       {
        "path": "sw/gen_isa.py",
@@ -2538,8 +2684,8 @@
      "height": 1604,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
       },
       {
        "path": "sw/tests/",
@@ -2566,12 +2712,12 @@
      "height": 1892,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
       },
       {
-       "path": "docs/ISA.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ISA.md"
+       "path": "docs/ISA.md#8-static-arming-bound",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ISA.md#8-static-arming-bound"
       },
       {
        "path": "sw/tests/test_bounds.py",
@@ -2593,8 +2739,8 @@
      "height": 1400,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
       },
       {
        "path": "test/unit/",
@@ -2621,8 +2767,8 @@
      "height": 1612,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
       },
       {
        "path": "test/unit/jspe_engine/test_jspe_engine.py",
@@ -2648,8 +2794,8 @@
      "height": 1596,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#2-methods",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#2-methods"
       },
       {
        "path": "test/test.py",
@@ -2676,8 +2822,8 @@
      "height": 1888,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#103-random-regression-rnd2",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#103-random-regression-rnd2"
       },
       {
        "path": "test/test.py",
@@ -2708,8 +2854,8 @@
      "height": 2004,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#10-coverage",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#10-coverage"
       },
       {
        "path": "docs/spec/protocol_tests.yaml",
@@ -2732,8 +2878,8 @@
      "height": 1592,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#3-formal-results-per-block",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#3-formal-results-per-block"
       },
       {
        "path": "formal/RESULTS.md",
@@ -2763,8 +2909,8 @@
      "height": 1408,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#11-mutation",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#11-mutation"
       },
       {
        "path": "scripts/mutate.py",
@@ -2791,8 +2937,8 @@
      "height": 1656,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#8-gate-level-run",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#8-gate-level-run"
       },
       {
        "path": "test/Makefile",
@@ -2822,8 +2968,8 @@
      "height": 1592,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#13-gate-level-with-real-delays-sdf",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#13-gate-level-with-real-delays-sdf"
       },
       {
        "path": ".github/workflows/sdf.yaml",
@@ -2857,8 +3003,8 @@
      "height": 1740,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#12-netlist-equivalence",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#12-netlist-equivalence"
       },
       {
        "path": "scripts/neteq.py",
@@ -2889,8 +3035,8 @@
      "height": 1900,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#4-timing-physical-and-power-sign-off",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#4-timing-physical-and-power-sign-off"
       },
       {
        "path": "CI run 49389605957",
@@ -2954,8 +3100,8 @@
      "height": 1788,
      "sources": [
       {
-       "path": "docs/TIMING.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/TIMING.md"
+       "path": "docs/VERIFICATION.md#16-timing-margin",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#16-timing-margin"
       },
       {
        "path": "docs/spec/margin_design.md",
@@ -2985,8 +3131,8 @@
      "height": 1768,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#14-sigrok-cross-check",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#14-sigrok-cross-check"
       },
       {
        "path": "docs/spec/sigrok_check.md",
@@ -3021,8 +3167,8 @@
      "height": 1656,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#15-interoperability-with-outside-software",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#15-interoperability-with-outside-software"
       },
       {
        "path": "test/interop_openocd.py",
@@ -3049,8 +3195,8 @@
      "height": 1732,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#15-interoperability-with-outside-software",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#15-interoperability-with-outside-software"
       },
       {
        "path": "scripts/usbip_cleo.py",
@@ -3081,8 +3227,8 @@
      "height": 1820,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#15-interoperability-with-outside-software",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#15-interoperability-with-outside-software"
       },
       {
        "path": "docs/spec/arp_tap_design.md",
@@ -3112,8 +3258,8 @@
      "height": 1808,
      "sources": [
       {
-       "path": "docs/SOFTWARE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
+       "path": "docs/ARCHITECTURE.md#101-physical-layer",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md#101-physical-layer"
       },
       {
        "path": "docs/spec/pio_link_design.md",
@@ -3152,8 +3298,8 @@
      "height": 1820,
      "sources": [
       {
-       "path": "docs/SOFTWARE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md"
+       "path": "docs/SOFTWARE.md#6-cold-start-and-scenario-runner",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/SOFTWARE.md#6-cold-start-and-scenario-runner"
       },
       {
        "path": "docs/spec/scenario_design.md",
@@ -3197,12 +3343,16 @@
      "height": 1892,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/PROTOCOLS.md#8-flexibility-trial",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/PROTOCOLS.md#8-flexibility-trial"
       },
       {
        "path": "sw/trial/draw.py",
        "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/trial/draw.py"
+      },
+      {
+       "path": "sw/trial/new_protocol.py",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/sw/trial/new_protocol.py"
       },
       {
        "path": "CI run 51518109739",
@@ -3228,8 +3378,8 @@
      "height": 2804,
      "sources": [
       {
-       "path": "docs/VERIFICATION.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md"
+       "path": "docs/VERIFICATION.md#1-strategy-in-one-paragraph",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/VERIFICATION.md#1-strategy-in-one-paragraph"
       }
      ]
     }
@@ -3254,8 +3404,8 @@
        "url": "https://github.com/NotCleo/JS-PE/blob/main/scripts/layout_map.py"
       },
       {
-       "path": "docs/ARCHITECTURE.md",
-       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/ARCHITECTURE.md"
+       "path": "docs/AREA.md#4-cells-per-block-after-layout",
+       "url": "https://github.com/NotCleo/JS-PE/blob/main/docs/AREA.md#4-cells-per-block-after-layout"
       }
      ]
     }
