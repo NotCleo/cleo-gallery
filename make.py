@@ -4,6 +4,7 @@
 Each page sends the reader to the same path under NEW, with the ?query and the #anchor."""
 import html
 import pathlib
+import re
 import shutil
 
 OLD, NEW = "/cleo-gallery/", "/cleo/"
@@ -20,7 +21,7 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     paths = (OUT.parent / "paths.txt").read_text().split()
     for p in paths:
-        to = html.escape(HOST + NEW + p.removesuffix("index.html"))
+        to = html.escape(HOST + NEW + re.sub(r"(^|/)index\.html$", r"\1", p))
         f = OUT / p
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(PAGE.format(canonical=f'<link rel="canonical" href="{to}">', to=to, target=f'"{to}"',
